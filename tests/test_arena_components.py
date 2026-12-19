@@ -13,7 +13,7 @@ from sports.backtest import arena_score, scorecard
 from sports.backtest.arena import ArenaFolds
 from sports.contracts import fees
 from sports.contracts.metar import parse_metar_weather
-from sports.contracts.schemas import OBS_AVAILABILITY_LAG, PUBLISH_LAG_SECONDS
+from sports.contracts.schemas import M2_OBS_AVAILABILITY_LAG, OBS_AVAILABILITY_LAG, PUBLISH_LAG_SECONDS
 from sports.ingest import noaa
 from sports.ingest.iem import quarter_chunks
 from sports.models.common import bracket_outcome, event_codes, simplex_normalize
@@ -25,8 +25,11 @@ UTC = dt.timezone.utc
 # --------------------------------------------------------------------------
 # Step 1 contracts
 # --------------------------------------------------------------------------
-def test_observation_lags_are_the_milestone2_near_live_values():
+def test_observation_lags_milestone3_primary_and_milestone2_sensitivity():
+    # Milestone 3: HFMETAR 25 min, above the 23.8-min worst first-seen IEM latency (SPEC 4.6)
     assert {k: int(v.total_seconds()) for k, v in OBS_AVAILABILITY_LAG.items()} == {
+        "METAR": 1500, "SPECI": 1500, "HFMETAR": 1500}
+    assert {k: int(v.total_seconds()) for k, v in M2_OBS_AVAILABILITY_LAG.items()} == {
         "METAR": 1500, "SPECI": 1500, "HFMETAR": 900}
 
 

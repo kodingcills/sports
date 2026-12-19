@@ -61,6 +61,16 @@ LEVEL_2M = "2 m above ground"
 HRRR_BUCKET = "https://noaa-hrrr-bdp-pds.s3.amazonaws.com"
 NBM_BUCKET = "https://noaa-nbm-grib2-pds.s3.amazonaws.com"
 GEFS_BUCKET = "https://noaa-gefs-pds.s3.amazonaws.com"
+AIGFS_BUCKET = "https://noaa-nws-graphcastgfs-pds.s3.amazonaws.com"
+# Milestone 3: NOAA AIGFS (``aigfs.YYYYMMDD/CC/model/atmos/grib2/aigfs.tCCz.sfc.fFFF.grib2``), 6-hourly
+# TMP:2 m. Archive on S3 from 2026-04-16 (probe 2: 242 day prefixes to 2026-12-18; probe 4). With the
+# probe-2 publish lag (init + 1383.3 min) the D-1 cycles are the newest usable on climate date D, so the
+# pulled cycles are D-2 18Z and D-1 00/06/12/18Z, at valid 18Z on D and 00Z on D+1 (the two 6-hourly
+# steps bracketing the afternoon maximum). Days before the archive starts are not requested: their AIGFS
+# features are NaN with an explicit availability indicator (features.guidance).
+AIGFS_FIRST_INIT_DAY = dt.date(2026, 4, 16)
+AIGFS_CYCLES = ((-2, 18), (-1, 0), (-1, 6), (-1, 12), (-1, 18))
+AIGFS_VALID_ENDS_H = (18, 24)
 HRRR_CYCLES = (0, 3, 6, 9, 12, 15, 18, 21)
 HRRR_MAX_FXX = {0: 48, 6: 48, 12: 48, 18: 48}  # synoptic cycles; every other cycle runs to f18
 HRRR_VALID_HOURS = tuple(range(15, 25))  # 15Z..23Z on D and 24 == 00Z on D+1
@@ -135,6 +145,21 @@ def gefs_specs(day: dt.date) -> list[MessageSpec]:
                 key = f"gefs.{init:%Y%m%d}/{cyc:02d}/atmos/pgrb2sp25/{prefix}.t{cyc:02d}z.pgrb2s.0p25.f{fxx:03d}"
                 out.append(MessageSpec("GEFS", init, fxx, f"{GEFS_BUCKET}/{key}", key,
                                        (("TMAX", "TMAX", LEVEL_2M, tail),), member=member))
+    return out
+
+
+def aigfs_specs(day: dt.date) -> list[MessageSpec]:
+    out = []
+    for doff, cyc in AIGFS_CYCLES:
+        init = dt.datetime.combine(day + dt.timedelta(days=doff), dt.time(cyc), tzinfo=UTC)
+        if init.date() < AIGFS_FIRST_INIT_DAY:
+            continue
+        for end_h in AIGFS_VALID_ENDS_H:
+            valid = dt.datetime.combine(day, dt.time(0), tzinfo=UTC) + dt.timedelta(hours=end_h)
+            fxx = int((valid - init).total_seconds() // 3600)
+            key = f"aigfs.{init:%Y%m%d}/{cyc:02d}/model/atmos/grib2/aigfs.t{cyc:02d}z.sfc.f{fxx:03d}.grib2"
+            out.append(MessageSpec("AIGFS", init, fxx, f"{AIGFS_BUCKET}/{key}", key,
+                                   (("TMP", "TMP", LEVEL_2M, ""),)))
     return out
 
 
@@ -281,12 +306,16 @@ def rows_from_message(spec: MessageSpec, d: dict, stations: list[str]) -> list[N
     return out
 
 
+SPEC_BUILDERS = {"HRRR": hrrr_specs, "NBM_CORE": nbm_specs, "GEFS": gefs_specs, "AIGFS": aigfs_specs}
+
+
 def collect_nwp(
-    client: CachedClient, cities: list[City], days: list[dt.date], workers: int = 32
+    client: CachedClient, cities: list[City], days: list[dt.date], workers: int = 32,
+    sources: tuple[str, ...] = ("HRRR", "NBM_CORE", "GEFS"),
 ) -> tuple[list[NwpPointForecast], dict]:
     specs: dict[str, MessageSpec] = {}
     for d in days:
-        for s in hrrr_specs(d) + nbm_specs(d) + gefs_specs(d):
+        for s in [x for src in sources for x in SPEC_BUILDERS[src](d)]:
             specs.setdefault(s.cache_key, s)  # NBM D-1 12Z etc. are shared between days
     grid = GridIndex(cities, client.cache_path("nwp"))
     stations = [c.station_id for c in cities]

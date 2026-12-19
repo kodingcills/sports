@@ -59,9 +59,9 @@ def test_store_has_the_milestone2_sources(store):
     cycles = {r[0] for r in store.execute("SELECT DISTINCT hour(init_ts) FROM nwp_point_forecasts WHERE source = 'HRRR'").fetchall()}
     assert cycles == {0, 3, 6, 9, 12, 15, 18, 21}
     lags = {k: int(v.total_seconds()) for k, v in OBS_AVAILABILITY_LAG.items()}
-    assert lags == {"METAR": 1500, "SPECI": 1500, "HFMETAR": 900}
-    bad = store.execute("""SELECT count(*) FROM asos_observations WHERE epoch(available_at_ts) - epoch(obs_ts) <>
-                           CASE report_kind WHEN 'HFMETAR' THEN 900 ELSE 1500 END""").fetchone()[0]
+    assert lags == {"METAR": 1500, "SPECI": 1500, "HFMETAR": 1500}  # Milestone 3 (sports.ingest.m3 re-stamps)
+    bad = store.execute("""SELECT count(*) FROM asos_observations WHERE report_kind IN ('METAR', 'SPECI', 'HFMETAR')
+                           AND epoch(available_at_ts) - epoch(obs_ts) <> 1500""").fetchone()[0]
     assert bad == 0
 
 

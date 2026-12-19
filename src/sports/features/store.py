@@ -42,6 +42,9 @@ from sports.backtest.engine import MarketConfig, market_baseline
 from sports.contracts.metar import parse_metar_weather
 from sports.ingest.snapshots import _EVENTS_SQL, event_features, market_quotes
 
+from .guidance import (BRACKET_CLIFF_FEATURES, CLIFF_FEATURES, GUIDANCE_FEATURES, bracket_cliff_features,
+                       derive_guidance, guidance_event_features)
+
 KEY = ["event_ticker", "as_of_ts"]
 NWP_JUMP_H = 6
 # Onshore sectors (direction the wind blows FROM, degrees true): KNYC Atlantic /
@@ -213,16 +216,18 @@ def _obs(con, ev: str) -> pd.DataFrame:
 # --------------------------------------------------------------------------
 # Market microstructure
 # --------------------------------------------------------------------------
-def _quotes_at(con, spine: str, lag_h: int) -> pd.DataFrame:
+def _quotes_at(con, spine: str, lag_h: int, intervals: tuple[int, ...] = (1, 60)) -> pd.DataFrame:
+    """Latest candle known at as_of - lag_h (1-min and 60-min eligible, tie -> 60-min; see market_quotes)."""
     return con.execute(f"""
         SELECT s.snapshot_id, r.end_period_ts AS q_end,
                CAST(r.yes_bid_close AS DOUBLE) AS yes_bid, CAST(r.yes_ask_close AS DOUBLE) AS yes_ask,
                CAST(r.volume AS DOUBLE) AS volume, CAST(r.open_interest AS DOUBLE) AS open_interest
         FROM {spine} s JOIN kalshi_candles r
-          ON r.market_ticker = s.market_ticker AND r.period_interval_min = 60
+          ON r.market_ticker = s.market_ticker AND r.period_interval_min IN ({", ".join(map(str, intervals))})
          AND r.available_at_ts <= s.as_of_ts - INTERVAL {lag_h} HOUR
          AND r.yes_bid_close IS NOT NULL AND r.yes_ask_close IS NOT NULL
-        QUALIFY row_number() OVER (PARTITION BY s.snapshot_id ORDER BY r.end_period_ts DESC) = 1""").df()
+        QUALIFY row_number() OVER (PARTITION BY s.snapshot_id
+                                   ORDER BY r.end_period_ts DESC, r.period_interval_min DESC) = 1""").df()
 
 
 def _bracket_value(lo: pd.Series, hi: pd.Series) -> np.ndarray:
@@ -244,7 +249,8 @@ def _implied_moments(f: pd.DataFrame, pcol: str) -> pd.DataFrame:
 def _market(con, spine: str, mcfg: MarketConfig) -> pd.DataFrame:
     q = market_quotes(con, spine)
     q["_bval"] = _bracket_value(q["bracket_lo"], q["bracket_hi"])
-    v0 = _quotes_at(con, spine, 0)[["snapshot_id", "volume", "open_interest"]]
+    # volume / open interest keep the 60-min candle's meaning (hourly volume) for every snapshot kind
+    v0 = _quotes_at(con, spine, 0, intervals=(60,))[["snapshot_id", "volume", "open_interest"]]
     q = q.merge(v0, on="snapshot_id", how="left")
     base = market_baseline(q, mcfg)
     q["raw_mid"] = base["raw_mid"].to_numpy()
@@ -308,6 +314,13 @@ BRACKET_MARKET_FEATURES = [
     "quote_age_min", "volume", "open_interest", "b_rel_mkt", "b_z_mkt",
 ]
 MARKET_FEATURES = EVENT_FEATURES + MARKET_EVENT_FEATURES + BRACKET_FEATURES + BRACKET_MARKET_FEATURES
+# Milestone 3 (build_features(..., m3=True))
+M3_EVENT_FEATURES = EVENT_FEATURES + GUIDANCE_FEATURES + CLIFF_FEATURES
+M3_BRACKET_FEATURES = BRACKET_FEATURES + BRACKET_CLIFF_FEATURES
+FEATURE_SETS = {
+    "m2": {"event": EVENT_FEATURES, "bracket": BRACKET_FEATURES},
+    "m3": {"event": M3_EVENT_FEATURES, "bracket": M3_BRACKET_FEATURES},
+}
 CITY_CODES = {"KAUS": 0, "KDEN": 1, "KMDW": 2, "KMIA": 3, "KNYC": 4}
 
 
@@ -361,12 +374,19 @@ def _derive(f: pd.DataFrame) -> pd.DataFrame:
 
 
 def build_features(con: duckdb.DuckDBPyConnection, spine: str = "decision_snapshots",
-                   mcfg: MarketConfig = MarketConfig()) -> pd.DataFrame:
-    """One row per market snapshot (sorted by snapshot_id) with every feature group."""
+                   mcfg: MarketConfig = MarketConfig(), m3: bool = False) -> pd.DataFrame:
+    """One row per market snapshot (sorted by snapshot_id) with every feature group.
+
+    ``m3=True`` adds the Milestone-3 groups (``features.guidance``): station guidance (LAMP, GFS MOS,
+    NBS, NBE), AIGFS, multi-source consensus and exact 0.1 C -> whole F cliff features.
+    """
     ev_base = event_features(con, spine)  # Milestone-1 block: M_t, HRRR composite, NBM (also creates _snap_offsets)
     ev = _EVENTS_SQL.format(spine=spine)
     e = ev_base
-    for part in (_hrrr(con, ev), _nbm(con, ev), _gefs(con, ev), _obs(con, ev)):
+    parts = [_hrrr(con, ev), _nbm(con, ev), _gefs(con, ev), _obs(con, ev)]
+    if m3:
+        parts.append(guidance_event_features(con, ev))
+    for part in parts:
         if len(part.columns) > len(KEY):
             e = e.merge(part, on=KEY, how="left")
     for c in ("hrrr_c1_max_k", "hrrr_v18_k", "hrrr_v21_k", "hrrr_v24_k", "hrrr_now_k", "hrrr_jump_k",
@@ -376,9 +396,15 @@ def build_features(con: duckdb.DuckDBPyConnection, spine: str = "decision_snapsh
         if c not in e:
             e[c] = np.nan
     e = _derive(e)
+    if m3:
+        e = derive_guidance(e)
     q = _market(con, spine, mcfg)
     cols = ["event_ticker", "as_of_ts", "climate_date", "station_id"] + [c for c in EVENT_FEATURES if c != "local_hour"]
+    if m3:
+        cols += GUIDANCE_FEATURES + CLIFF_FEATURES
     diag = ["local_hour", "running_max_source", "hrrr_c1_init"]  # diagnostics, not model inputs
+    if m3:
+        diag += ["running_max_tenth_c"]
     out = q.merge(e[cols + diag], on=["event_ticker", "as_of_ts"], how="left",
                   suffixes=("", "_ev"))
     out = out.drop(columns=[c for c in out.columns if c.endswith("_ev")]).copy()
@@ -402,5 +428,7 @@ def build_features(con: duckdb.DuckDBPyConnection, spine: str = "decision_snapsh
     # reported high R >= nws_round(M_t): a bracket whose top is below that is already lost
     out["b_hi_minus_max"] = (hi + 0.5) - out["running_max_f"]
     out["b_dead"] = ((hi + 0.5) <= out["running_max_f"]).astype("float64").where(out["running_max_f"].notna(), 0.0)
+    if m3:
+        out = bracket_cliff_features(out)
     out = out.drop(columns=["_bval"])
     return out.sort_values("snapshot_id", kind="mergesort").reset_index(drop=True)

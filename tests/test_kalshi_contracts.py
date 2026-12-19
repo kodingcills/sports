@@ -363,7 +363,7 @@ def test_publish_lags_equal_probe2_recent_p99_plus_10_min():
              "AIGEFS_sfc_members": "AIGEFS"}
     with open(P2 / "02_lastmodified_lag_summary.csv", newline="") as f:
         recent = [r for r in csv.DictReader(f) if r["period"].startswith("recent")]
-    assert {names[r["product"]] for r in recent} == set(schemas.PUBLISH_LAG_SECONDS)
+    assert {names[r["product"]] for r in recent} == set(schemas.PUBLISH_LAG_SECONDS) - set(schemas.M3_GUIDANCE_SOURCES)
     for r in recent:
         src = names[r["product"]]
         assert schemas.PUBLISH_LAG_OBSERVED_P99_MIN[src] == float(r["p99"])
@@ -373,6 +373,22 @@ def test_publish_lags_equal_probe2_recent_p99_plus_10_min():
     with open(P2 / "02_lastmodified_recent_by_fxx.csv", newline="") as f:
         for r in csv.DictReader(f):
             assert schemas.PUBLISH_LAG_SECONDS[names[r["product"]]] >= float(r["max"]) * 60
+
+
+def test_guidance_publish_lags_follow_probe4_evidence():
+    """Milestone 3: p99 + 10 min (raised to the observed max), rounded up to the minute; GFS MOS a bound."""
+    import json
+    import math
+
+    ev = json.loads((P2.parents[1] / "probe-4-m3-guidance" / "evidence" / "summary.json").read_text())["lags"]
+    for src in ("LAMP", "NBS", "NBE"):
+        e = ev[src]
+        assert schemas.PUBLISH_LAG_OBSERVED_P99_MIN[src] == pytest.approx(e["p99_min"], abs=0.05)
+        want = math.ceil(max(e["p99_min"] + 10.0, e["max_min"]) - 1e-9) * 60
+        assert schemas.PUBLISH_LAG_SECONDS[src] == want, src
+        assert schemas.PUBLISH_LAG_SECONDS[src] >= e["max_min"] * 60
+    assert math.isnan(schemas.PUBLISH_LAG_OBSERVED_P99_MIN["GFS_MOS"])  # unmeasured, never invented
+    assert schemas.PUBLISH_LAG_SECONDS["GFS_MOS"] == 6 * 3600
 
 
 def _nwp(**kw):

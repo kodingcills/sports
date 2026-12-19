@@ -32,7 +32,7 @@ from dataclasses import asdict, dataclass
 import numpy as np
 import pandas as pd
 
-from sports.features.store import EVENT_FEATURES, MARKET_EVENT_FEATURES
+from sports.features.store import EVENT_FEATURES, FEATURE_SETS, MARKET_EVENT_FEATURES
 
 from .common import P_FLOOR
 
@@ -56,12 +56,17 @@ class MlxConfig:
     rps_weight: float = 1.0
     dist_weight: float = 0.3
     seed: int = 20261219
+    feature_set: str = "m2"  # "m3": Milestone-3 guidance / consensus / cliff event features
 
     def to_dict(self) -> dict:
         return asdict(self)
 
 
-def _event_tensors(df: pd.DataFrame, k_max: int):
+def ev_cols(feature_set: str) -> list[str]:
+    return FEATURE_SETS[feature_set]["event"] + MARKET_EVENT_FEATURES
+
+
+def _event_tensors(df: pd.DataFrame, k_max: int, feature_set: str = "m2"):
     """Pack market rows into [E, K] arrays (rows of an event ordered by bracket rank)."""
     df = df.sort_values(["event_ticker", "as_of_ts", "bracket_rank"], kind="mergesort")
     key = df["event_ticker"].astype(str) + "@" + df["as_of_ts"].astype(str)
@@ -71,7 +76,7 @@ def _event_tensors(df: pd.DataFrame, k_max: int):
     if E and pos.max() >= k_max:
         raise ValueError(f"event with more than {k_max} brackets")
     first = ~pd.Series(codes).duplicated().to_numpy()
-    ev = df.loc[first, EV_COLS].to_numpy(dtype="float64")
+    ev = df.loc[first, ev_cols(feature_set)].to_numpy(dtype="float64")
 
     def grid(values, fill):
         a = np.full((E, k_max), fill, dtype="float64")
@@ -237,14 +242,14 @@ class MlxDistNet:
         val = time_val_split(tr["climate_date"], self.cfg.val_frac)
         self.epochs = self.cfg.fallback_epochs
         if val.any() and (~val).any():
-            ta, _, _, _ = _event_tensors(tr[~val], k_max)
-            tv, _, _, _ = _event_tensors(tr[val], k_max)
+            ta, _, _, _ = _event_tensors(tr[~val], k_max, self.cfg.feature_set)
+            tv, _, _, _ = _event_tensors(tr[val], k_max, self.cfg.feature_set)
             ta = self._standardize(ta, fit=True)
             tv = self._standardize(tv, fit=False)
             losses = self._train(ta, self.cfg.max_epochs, tv)
             self.epochs = int(np.argmin(losses)) + 1
             self.val_curve = losses
-        t, _, _, _ = _event_tensors(tr, k_max)
+        t, _, _, _ = _event_tensors(tr, k_max, self.cfg.feature_set)
         t = self._standardize(t, fit=True)
         self.n_train_events = int(len(t["evz"]))
         self._train(t, self.epochs)
@@ -261,7 +266,8 @@ class MlxDistNet:
         if sub.empty:
             return out
         # the network is K-agnostic (per-bracket head + softmax), so the test grid may differ in size
-        t, idx, codes, pos = _event_tensors(sub, int(sub.groupby(["event_ticker", "as_of_ts"]).size().max()))
+        t, idx, codes, pos = _event_tensors(sub, int(sub.groupby(["event_ticker", "as_of_ts"]).size().max()),
+                                            self.cfg.feature_set)
         t = self._standardize(t, fit=False)
         z, _ = self.net(self._to_mx(t, np.arange(len(t["evz"]))))
         p = np.array(mx.softmax(z, axis=1))

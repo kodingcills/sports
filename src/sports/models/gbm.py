@@ -24,13 +24,24 @@ from dataclasses import asdict, dataclass
 import numpy as np
 import pandas as pd
 
-from sports.features.store import BRACKET_FEATURES, BRACKET_MARKET_FEATURES, EVENT_FEATURES, MARKET_EVENT_FEATURES
+from sports.features.store import (BRACKET_FEATURES, BRACKET_MARKET_FEATURES, EVENT_FEATURES, FEATURE_SETS,
+                                   MARKET_EVENT_FEATURES)
 
 from .common import event_codes, logit, sigmoid, simplex_normalize, time_val_split
 
 DIRECT_FEATURES = EVENT_FEATURES + BRACKET_FEATURES
 RESIDUAL_FEATURES = EVENT_FEATURES + MARKET_EVENT_FEATURES + BRACKET_FEATURES + BRACKET_MARKET_FEATURES
 CAT_FEATURES = ["station_id", "local_hour_cat"]
+
+
+def direct_features(feature_set: str) -> list[str]:
+    fs = FEATURE_SETS[feature_set]
+    return fs["event"] + fs["bracket"]
+
+
+def residual_features(feature_set: str) -> list[str]:
+    fs = FEATURE_SETS[feature_set]
+    return fs["event"] + MARKET_EVENT_FEATURES + fs["bracket"] + BRACKET_MARKET_FEATURES
 
 
 @dataclass(frozen=True)
@@ -47,6 +58,7 @@ class GbmConfig:
                             ("feature_fraction", 0.7), ("bagging_fraction", 0.8), ("bagging_freq", 1),
                             ("lambda_l2", 10.0))
     catboost: tuple = (("learning_rate", 0.05), ("depth", 6), ("l2_leaf_reg", 10.0), ("border_count", 128))
+    feature_set: str = "m2"  # "m3" adds guidance, consensus and exact-cliff features (Milestone 3)
 
     def to_dict(self) -> dict:
         d = asdict(self)
@@ -84,12 +96,12 @@ class LgbmDirect:
         self.cfg = cfg
 
     def fit(self, tr: pd.DataFrame) -> "LgbmDirect":
-        self.booster, self.n_rounds = _fit_lgb(tr[DIRECT_FEATURES], tr["y"].to_numpy(), None, tr["climate_date"],
-                                               self.cfg, self.cfg.lgbm_direct)
+        self.booster, self.n_rounds = _fit_lgb(tr[direct_features(self.cfg.feature_set)], tr["y"].to_numpy(), None,
+                                               tr["climate_date"], self.cfg, self.cfg.lgbm_direct)
         return self
 
     def predict(self, te: pd.DataFrame) -> np.ndarray:
-        p = self.booster.predict(te[DIRECT_FEATURES], num_threads=self.cfg.threads)
+        p = self.booster.predict(te[direct_features(self.cfg.feature_set)], num_threads=self.cfg.threads)
         return simplex_normalize(p, event_codes(te))
 
 
@@ -101,18 +113,19 @@ class LgbmResidual:
 
     def fit(self, tr: pd.DataFrame) -> "LgbmResidual":
         init = logit(tr["p_market"].to_numpy())
-        self.booster, self.n_rounds = _fit_lgb(tr[RESIDUAL_FEATURES], tr["y"].to_numpy(), init, tr["climate_date"],
-                                               self.cfg, self.cfg.lgbm_residual)
+        self.booster, self.n_rounds = _fit_lgb(tr[residual_features(self.cfg.feature_set)], tr["y"].to_numpy(), init,
+                                               tr["climate_date"], self.cfg, self.cfg.lgbm_residual)
         return self
 
     def predict(self, te: pd.DataFrame) -> np.ndarray:
-        raw = self.booster.predict(te[RESIDUAL_FEATURES], raw_score=True, num_threads=self.cfg.threads)
+        raw = self.booster.predict(te[residual_features(self.cfg.feature_set)], raw_score=True,
+                                   num_threads=self.cfg.threads)
         p = sigmoid(logit(te["p_market"].to_numpy()) + raw)
         return simplex_normalize(p, event_codes(te))
 
 
-def _cat_frame(df: pd.DataFrame) -> pd.DataFrame:
-    X = df[RESIDUAL_FEATURES].copy()
+def _cat_frame(df: pd.DataFrame, feature_set: str = "m2") -> pd.DataFrame:
+    X = df[residual_features(feature_set)].copy()
     X["station_id"] = df["station_id"].astype(str).to_numpy()
     X["local_hour_cat"] = df["local_hour"].astype(int).astype(str).to_numpy()
     return X
@@ -135,7 +148,7 @@ class CatBoostResidual:
     def fit(self, tr: pd.DataFrame) -> "CatBoostResidual":
         from catboost import Pool
 
-        X, y = _cat_frame(tr), tr["y"].to_numpy().astype(int)
+        X, y = _cat_frame(tr, self.cfg.feature_set), tr["y"].to_numpy().astype(int)
         base = logit(tr["p_market"].to_numpy())
         val = time_val_split(tr["climate_date"], self.cfg.val_frac)
         best = self.cfg.max_rounds // 4
@@ -151,6 +164,7 @@ class CatBoostResidual:
     def predict(self, te: pd.DataFrame) -> np.ndarray:
         from catboost import Pool
 
-        pool = Pool(_cat_frame(te), cat_features=CAT_FEATURES, baseline=logit(te["p_market"].to_numpy()))
+        pool = Pool(_cat_frame(te, self.cfg.feature_set), cat_features=CAT_FEATURES,
+                    baseline=logit(te["p_market"].to_numpy()))
         raw = self.model.predict(pool, prediction_type="RawFormulaVal", thread_count=self.cfg.threads)
         return simplex_normalize(sigmoid(raw), event_codes(te))

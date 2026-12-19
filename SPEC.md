@@ -1,16 +1,21 @@
 # Kalshi Weather Calibration Benchmark — v1 Specification
 
 Status: v1, synthesized from three probes run 2026-12-19, plus the Milestone 1
-pipeline (section 10) and the Milestone 2 multi-year store, feature store and
-hybrid arena (section 11). Decided policies: Gate G2 = pre-settlement CLI match
-(section 7); default taker-fee rounding = whole cent (section 4.5); observation
-availability lags HFMETAR 15 min, METAR/SPECI 25 min (section 4.6, Milestone 2).
+pipeline (section 10), the Milestone 2 multi-year store, feature store and
+hybrid arena (section 11), and Milestone 3 (section 12: frozen holdout, station
+guidance + AIGFS, event-driven snapshots, hurdle-BQN head, multinomial Kelly,
+live shadow daemon; probe 4). Decided policies: Gate G2 = pre-settlement CLI
+match (section 7); default taker-fee rounding = whole cent (section 4.5);
+observation availability lags HFMETAR 25 min, METAR/SPECI 25 min (section 4.6,
+Milestone 3; the Milestone-2 HFMETAR 15 min is the lag-sensitivity variant);
+frozen holdout 2026-08-21..2026-12-18, scored exactly once (section 12.1).
 
 | Probe | Path | Scope |
 |---|---|---|
 | P1 | `research/spikes/probe-1-kalshi/` | Kalshi public API, fees, settlement oracle vs NWS CLI |
 | P2 | `research/spikes/probe-2-weather-archive/` | NOAA NODD archives, publish lag, IEM ASOS/HFMETAR/DSM/CLI |
 | P3 | `research/spikes/probe-3-m4-math/` | M4 Pro stack, bracket-integration math |
+| P4 | `research/spikes/probe-4-m3-guidance/` | Milestone 3: station-guidance publish lags (LAMP, NBS, NBE), AIGFS archive depth |
 
 Every constant below cites its probe. `[UNVERIFIED]` marks something a probe
 flagged and did not resolve; those items are collected in §9. Design
@@ -159,6 +164,11 @@ qmd 2024-04-15 was written 27.91 h late.
 | RRFS 3 km CONUS | 119.2 | 156.0 | 159.7 | **169.7** | 10182 | yes |
 | AIGFS | 504.2 | 1356.5 | 1373.3 | **1383.3** | 82998 | no |
 | AIGEFS | 457.1 | 2277.7 | 5042.3 | **5052.3** | 303138 | no (re-copied; 24/80 recent cycle-fxx > 24 h) |
+| AIGFS (Milestone 3) | as above | | | | 82998 | yes, from 2026-04-16 (§12.2) |
+| LAMP (P4) | 36.0 | 38.0 | 38.0 | **48.0** | 2880 | yes (§12.2) |
+| NBS (P4) | 44.6 | 78.3 | 86.4 | **98** (observed max 97.5) | 5880 | yes |
+| NBE (P4) | 48.7 | 83.3 | 106.2 | **117** | 7020 | yes |
+| GFS MOS (P4) | — | — | unmeasured | **360 (bound)** | 21600 | yes, conservative bound |
 
 * The lag rises with forecast hour (HRRR f00 p50 51.4 min, f36 p50 93.2 min).
   P2 publishes per-fxx p50/p95/max but no per-fxx p99, so v1 uses one constant
@@ -299,7 +309,13 @@ round_up: "rounds up such that the fee + positionCost is rounded to a centicent"
 * IEM latency snapshot (one query, 15:17 UTC): latest METAR 24–26 min old,
   latest HFMETAR 32 min old. This is one snapshot, not a lag distribution; the
   ingester must set `available_at_ts` per row (see §9).
-* **Observation availability — Milestone 2 (current):** `available_at_ts = obs_ts + lag` with
+* **Observation availability — Milestone 3 (current):** HFMETAR **25 min (1,500 s)**,
+  METAR/SPECI 25 min (1,500 s). HFMETAR is raised above the largest first-seen IEM
+  latency the Milestone-1 sampler observed (23.8 min), so no optimistic feed-speed
+  assumption remains; the Milestone-2 value (900 s) is kept as
+  `schemas.M2_OBS_AVAILABILITY_LAG` and run as the lag-sensitivity variant (§12.1).
+  `python -m sports.ingest.m3` re-stamps every observation row with the current lag.
+* **Observation availability — Milestone 2 (superseded):** `available_at_ts = obs_ts + lag` with
   **HFMETAR 15 min (900 s)** and **METAR/SPECI 25 min (1,500 s)**
   (`schemas.OBS_AVAILABILITY_LAG`; the ingester enforces the exact lag on every
   row, tested on the real store).
@@ -499,6 +515,16 @@ New in this spec:
 25. The already-set atom is placed at the observed `M_t` in SOFT mode (the latent gap is ignored for the atom).
 26. `p_already_set`: rung 2 (EMOS, §10.4) fits a logistic model and reports the `p = 0` ablation; rungs 3–4 must supply their own.
 27. Bar 1/Bar 2 design parameters (log-loss clip, ECE bins, trading rule, size) are config, not probe facts.
+
+From Milestone 3 (§12):
+
+28. [UNVERIFIED] GFS MOS publish lag: no publish timestamp was readable; a 6-h bound is used (§12.2).
+29. LAMP's publish lag rests on 24 cycles of a single day (NOMADS retention); NBS/NBE on 7 days of recent S3
+    `LastModified` only (older objects may have been re-copied, as P2 found for other buckets).
+30. [UNVERIFIED] Kalshi 1-minute candles omit minutes without a book change; the latest candle at or before
+    `as_of` is treated as the book state (§12.3).
+31. The authenticated WebSocket feed of the shadow daemon is untested live (no key was used); the public REST
+    L2 path is the tested default (§12.7).
 
 ---
 
@@ -779,3 +805,148 @@ base model's walk-forward predictions and the stack's predictions must not
 change. `tests/test_real_data_arena.py` repeats it on a short fold grid and
 adds negative controls (observations by `obs_ts`, candles by period start,
 GEFS by `init_ts`). G2–G4 are unchanged.
+
+---
+
+## 12. Milestone 3: frozen holdout, alpha upgrades, live shadow daemon
+
+### 12.1 Frozen holdout and selection-bias controls (`backtest/holdout.py`, `backtest/m3_run.py`)
+
+* **Holdout:** climate dates **2026-08-21 .. 2026-12-18** (120 days) for the 5 core cities. **Development /
+  validation:** climate dates **<= 2026-08-20**. Every Milestone-3 feature, model, hyperparameter, ensemble
+  weight and trading threshold is fixed on development dates.
+* **Enforced in code.** `python -m sports.m3 dev` opens only `holdout.make_dev_store`: an in-memory copy with
+  every point-in-time row available after **2026-08-21 04:00 UTC** (before the 2026-08-21 LST day starts at any
+  station; KNYC first, 05:00 UTC) deleted and every market, candle, label, exception and snapshot of a later
+  climate date deleted; `assert_dev_store` / `assert_dev_frame` re-check it. `python -m sports.m3 holdout` is
+  the only code path that scores holdout dates. It refuses a dirty tree (G4), a frozen configuration
+  (`configs/m3_frozen.json`) whose model hash differs from the code, and an existing ledger entry
+  (`data/holdout_ledger.json`): the entry is written the moment the first holdout metric is computed, so the
+  holdout is **scored exactly once**.
+* **What is frozen.** Hyperparameters (pre-registered, never tuned), feature sets, the Kelly and ACI settings
+  (pre-registered), each model's flat edge threshold per variant (selected on development: best development
+  net P&L with >= 30 trades among 0.02/0.05/0.08/0.10), and the hybrid stack's weights (fitted at the first
+  holdout block on out-of-fold development predictions and never refitted). Inside the holdout the base models
+  keep their weekly walk-forward refit on labels known at each block start and the ACI temperature keeps its
+  online update: model mechanics, not selections.
+* **Fold grid.** Weekly blocks from 2024-12-19 + **92 days** warm-up (2025-03-21), so a block starts exactly on
+  2026-08-21 and none straddles the boundary; stack from +56 days; 1-day embargo; labels as §11.4.
+* **Variants** (each a full walk-forward of every model): spine fixed-clock or event-driven (§12.3) x HFMETAR
+  lag 25 min (primary) or 15 min (Milestone-2 value): `fixed_25m`, `event_25m`, `fixed_15m`, `event_15m`.
+* **Pre-registered primary:** hybrid stack, fixed-clock, HFMETAR 25 min, flat 1 contract at its
+  development-selected edge.
+* **Deflated Sharpe ratio** (`backtest/dsr.py`, Bailey & López de Prado 2014) of each holdout strategy's daily
+  net P&L, with N = every strategy configuration evaluated in Milestones 1-3 (Milestone 1: 3; Milestone 2:
+  6 models x (4 flat + 1 pre-registered + 168 grid + 4 maker) = 1,062; Milestone 3: every development
+  configuration plus every holdout row) and Var[SR] from the development trials. Bar 1 / Bar 2 CIs stay
+  date-clustered bootstraps (B = 2,000).
+* **Disclosure:** the holdout dates were inside the Milestone-1/2 out-of-sample windows, and the Milestone-2
+  architecture was chosen after seeing them; the holdout is untouched only with respect to Milestone-3 choices.
+
+### 12.2 Station guidance and AI-NWP (`ingest/mos.py`, `ingest/noaa.py`, `features/guidance.py`)
+
+* **IEM MOS archive** (`cgi-bin/request/mos.py`, anonymous): LAMP (`LAV`, runtimes 00/06/12/18Z, hourly TMP),
+  GFS MOS (`GFS`, 00/06/12/18Z: `n_x` daytime max in the 00Z column, 3-hourly TMP), NBS and NBE
+  (01/07/13/19Z: `txn` daytime max and `xnd` std dev in the 00Z column; NBS TMP). Stored in
+  `nwp_point_forecasts` (sources `LAMP`, `GFS_MOS`, `NBS`, `NBE`; Kelvin; spreads as K deltas) with
+  `init_ts = IEM runtime` and `available_at_ts = init_ts + lag` (§4.1 table). IEM labels the LAMP bulletin
+  issued at HH:30 with runtime HH:00 (P4 checked KNYC 2026-12-18 12:00 against NOMADS `lmp.t1230z`).
+  Quarter requests repeat a boundary runtime; duplicates are dropped (`quantile` is NULL, so the table's
+  UNIQUE key cannot catch them).
+* **Publish lags (P4, measured 2026-12-19, recent window only):** LAMP from the NOMADS listing write times
+  (24 cycles, one day; NOMADS keeps ~2 days), NBS/NBE from S3 `LastModified` of `blend_nbstx`/`blend_nbetx`
+  (166 cycles each, 7 days); constant = p99 + 10 min, raised to the observed maximum when larger, rounded up
+  to the minute. **GFS MOS is unmeasured** (NOMADS `com/gfs_mos` listings came back empty; IEM AFOS
+  `entered` equals the WMO header time): a conservative bound of 6 h (available at the next synoptic cycle
+  time) is used, and its observed-p99 column is NaN.
+* **AIGFS** (`noaa-nws-graphcastgfs-pds`, `aigfs.YYYYMMDD/CC/model/atmos/grib2/aigfs.tCCz.sfc.fFFF.grib2`,
+  TMP 2 m, 6-hourly) from its first S3 day, 2026-04-16 (some early files absent). With the P2 lag (1,383 min)
+  the D−1 cycles are the newest usable: cycles D−2 18Z and D−1 00/06/12/18Z at valid 18Z D and 00Z D+1.
+  Before the archive (or before a cycle is available) AIGFS features are NaN with `has_aigfs = 0`. AIGEFS is
+  not used (P2: re-copied objects, p99 lag > 3 days); experimental GraphCast-GFS is not used.
+* **ECMWF AIFS** (`python -m sports.ingest.aifs_daily`): the open-data archive keeps only a few days, so AIFS
+  cannot be backfilled; the logger fetches the `2t` message of each step by `.index` byte range, decodes the
+  station points and stores them in `aifs_point_forecasts` with `available_at_ts = first_seen_ts` (a measured
+  arrival). For daily live capture; not in the historical store.
+* **Features (`build_features(..., m3=True)`):** per source the newest available run's daytime max, remaining
+  max (LAMP/NBS), std dev (NBS/NBE), current-hour value (LAMP) and run-to-run jump; consensus over NBM / HRRR /
+  GEFS / LAMP / GFS MOS / NBS / NBE / AIGFS: mean, median, std, range, count, mean revision, remaining-max
+  consensus, upside over `M_t`, mean ensemble spread; availability indicators.
+
+### 12.3 Event-driven snapshots (`ingest/events.py`, `ingest/kalshi_minute.py`)
+
+* For each event and fixed anchor T (06/10/14/17 local), the event-driven snapshot is at
+  `as_of = floor_minute(a) + 2 min` (1-2 minutes after `a`), `a` = the first information arrival with
+  `as_of > T` and `as_of < T + 60 min`. Arrivals: `available_at_ts` of hourly METAR and SPECI rows and of each
+  new HRRR / NBM / LAMP cycle. GFS MOS and AIGFS are inputs but not triggers (their constants are bounds, not
+  arrival times); HFMETAR rows (every 5 min) are not triggers. The spine is point-in-time by construction and
+  is rebuilt on every perturbed store in G1.
+* **Quotes at arbitrary minutes:** Kalshi 1-minute candles (one 50-token call per market covering
+  [first anchor − 5 min, last anchor + 70 min] local; kept only within [anchor − 5, anchor + 65] min; cached
+  gzip-compressed). `market_quotes` takes the latest 1-min or 60-min candle at or before `as_of` (60-min on a
+  tie), so fixed-clock quotes are exactly the Milestone-2 quotes. Volume / open interest stay 60-minute.
+
+### 12.4 Models (`backtest/arena3.py`, `models/hurdle_bqn.py`)
+
+Same walk-forward rules as §11.4. Models: market, EMOS+ (Milestone-2 design), LightGBM residual, CatBoost
+residual and the Milestone-2 MLX net (all on the M3 feature set), **hurdle-BQN** (new) and the hybrid stack
+(log-linear pool of the six, per decision hour). LightGBM direct is dropped (no market input; worst Milestone-2
+rung).
+
+### 12.5 Physical target geometry (`models/hurdle_bqn.py`, `contracts/cli_rounding.py`)
+
+1. **Censored-at-`M_t` hurdle:** `T = M` with probability `pi`, else `T = M + E`, `E > 0`; so
+   `P(T < M) = 0` exactly, plus a documented sensor-spike epsilon (0.002) spread over brackets wholly below
+   `nws_round(M)` (8 of 3,639 Milestone-2 event-days, 0.22%, settled below it; §4.6).
+2. **Exact 0.1 °C → whole °F rounding:** `r(t) = (9t + 1625) // 50`; bracket `[lo, hi]` holds the reported value
+   iff `T in [e(lo), e(hi + 1))`, `e(k) = 9 (t_lo(k) − 0.5)/50 + 32`, `t_lo(k) = ceil((50k − 1625)/9)`; edges
+   differ from `k − 0.5` by up to 0.09 °F and each integer owns 5 or 6 tenths. Features: tenths of °C until the
+   reported value steps up, the °F gap, tenths owned, and per bracket the tenths needed to enter it, whether it
+   holds `nws_round(M)` at its top edge, and its exact edges.
+3. **Bernstein quantile network** for `E` (degree 8, monotone non-negative coefficients by cumulative
+   softplus), CDF from 33 quantile levels with a 0.25 °F logistic kernel re-based to `F_E(0) = 0`;
+   **residual over the market in log-odds** `z_i = a log p_mkt + b log p_dist + c_i(h, x_i)` with softmax
+   (simplex coherence; Dirichlet calibration with learned per-bracket offsets); loss CE + RPS + 0.3 CE(p_dist).
+4. **Online adaptive conformal calibration (ACI):** a temperature on the hurdle head's out-of-fold outputs,
+   `log tau += 0.05 (err_d − 0.2)` per labelled day in date order (labels known at each block start), with
+   `err_d` the expected miscoverage of the *randomised* 80% APS bracket set (exactly 20% for calibrated
+   forecasts; a non-randomised set over-covers and would push toward over-sharpening — found on a development
+   smoke run and fixed before any development scoring). The pre-ACI output is scored as a Bar-1 diagnostic.
+
+### 12.6 Bar 2: multinomial Kelly, synoptic cap, Baker-McHale (`backtest/kelly.py`, `backtest/m3_score.py`)
+
+* **Flat 1 contract** (primary conservative anchor): §1 rule at the frozen edge threshold.
+* **Depth-capped multinomial Kelly:** per event snapshot, maximise `sum_j p_j log W_j` over YES and NO sizes of
+  all brackets jointly (`scipy.optimize`, L-BFGS-B, analytic gradient; smooth fee inside the optimiser, exact
+  whole-cent fee on the rounded-down sizes for P&L), bankroll $50 notional per event snapshot (not compounded),
+  at most **10 contracts per bracket and side** (historical candles carry no depth), fresh quotes only.
+  **Baker-McHale shrinkage:** `p <- m + s (p − m)`, `s = E^2 / (E^2 + V)`, `E^2 = sum (p_i − m_i)^2`, `V = sum`
+  of across-model variances of the five base models' bracket probabilities. **Cross-city synoptic cap:**
+  positions of all cities at the same (climate date, anchor) are scaled down together until their summed
+  worst-case loss is <= $60.
+
+### 12.7 Live shadow daemon (`python -m sports.shadow`, `src/sports/shadow/`)
+
+Hard read-only paper mode: `ReadOnlySession` refuses every non-GET/HEAD request and every `/portfolio` path,
+and the package contains no order-placement code. Each cycle records Kalshi public L2 books (optional
+authenticated WebSocket with `KALSHI_API_KEY_ID` + `KALSHI_PRIVATE_KEY_PATH` when the optional `websockets` /
+`cryptography` packages exist; public REST otherwise), IEM METAR/SPECI/HFMETAR rows with **first-seen** times
+(a live latency measurement for §9 item 12), NBS runs, predictions of a free-data censored-normal model
+(NBS max/std dev, HARD-conditioned on the running max), **taker fills that walk the displayed depth** (exact
+whole-cent fee per level, at most 10 contracts per market and side per day, never beyond `p − theta`), and a
+**passive maker** (quotes strictly inside the spread, filled only when the opposite side crosses them) with the
+mandatory adverse-selection switch: every quote is cancelled and none placed during minutes **:51-:56** and
+within 3 minutes of a scheduled HRRR / NBM / LAMP drop. Output: `data/shadow.duckdb` (git-ignored).
+
+### 12.8 Commands
+
+```
+uv run python -m sports.ingest --cities NY CHI MIA AUS DEN --start-date 2024-12-19 --end-date 2026-12-18 --db data/sports.duckdb
+uv run python -m sports.ingest.m3 --db data/sports.duckdb        # guidance, AIGFS, 1-min candles, 25-min re-stamp
+uv run python -m sports.m3 dev --db data/sports.duckdb             # development only; writes configs/m3_frozen.json
+git commit configs/m3_frozen.json                                   # the holdout run requires a clean tree
+uv run python -m sports.m3 holdout --db data/sports.duckdb --report reports/milestone-3-alpha-and-shadow.md
+uv run python -m sports.shadow --once                               # one live paper cycle
+uv run python -m sports.ingest.aifs_daily                           # log the newest AIFS cycle
+uv run pytest
+```

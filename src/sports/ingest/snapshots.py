@@ -228,17 +228,28 @@ def _derive(f: pd.DataFrame) -> pd.DataFrame:
     return f
 
 
+QUOTE_INTERVALS_MIN = (1, 60)
+
+
 def market_quotes(con: duckdb.DuckDBPyConnection, spine: str = "decision_snapshots") -> pd.DataFrame:
-    """Latest closed 60-min candle per snapshot (available_at_ts <= as_of_ts)."""
+    """Latest closed candle per snapshot (available_at_ts <= as_of_ts).
+
+    Milestone 3: 1-minute candles (kept around each decision anchor, ``kalshi_minute``) and 60-minute
+    candles are both eligible; the one with the latest ``end_period_ts`` wins and a tie goes to the
+    60-minute candle. Every fixed-clock decision time is on the hour, where the 60-minute candle ending
+    at ``as_of_ts`` is the latest possible, so fixed-clock quotes are exactly the Milestone-2 quotes;
+    event-driven snapshots (arbitrary minutes) get the book as of their own minute.
+    """
     q = con.execute(f"""
-        SELECT s.snapshot_id, r.end_period_ts AS quote_end_ts,
+        SELECT s.snapshot_id, r.end_period_ts AS quote_end_ts, r.period_interval_min AS quote_interval_min,
                CAST(r.yes_bid_close AS DOUBLE) AS yes_bid, CAST(r.yes_ask_close AS DOUBLE) AS yes_ask,
                CAST(r.yes_bid_close AS VARCHAR) AS yes_bid_str, CAST(r.yes_ask_close AS VARCHAR) AS yes_ask_str
         FROM {spine} s JOIN kalshi_candles r
-          ON r.market_ticker = s.market_ticker AND r.period_interval_min = 60
+          ON r.market_ticker = s.market_ticker AND r.period_interval_min IN {QUOTE_INTERVALS_MIN}
          AND r.available_at_ts <= s.as_of_ts
          AND r.yes_bid_close IS NOT NULL AND r.yes_ask_close IS NOT NULL
-        QUALIFY row_number() OVER (PARTITION BY s.snapshot_id ORDER BY r.end_period_ts DESC) = 1""").df()
+        QUALIFY row_number() OVER (PARTITION BY s.snapshot_id
+                                   ORDER BY r.end_period_ts DESC, r.period_interval_min DESC) = 1""").df()
     sp = con.execute(f"""
         SELECT s.snapshot_id, s.market_ticker, s.event_ticker, s.station_id, s.climate_date, s.as_of_ts,
                m.strike_type, m.floor_strike, m.cap_strike

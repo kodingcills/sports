@@ -32,6 +32,9 @@ __all__ = [
     "OBS_AVAILABILITY_LAG",
     "OBS_LAG_MIN",
     "M1_OBS_AVAILABILITY_LAG",
+    "M2_OBS_AVAILABILITY_LAG",
+    "M3_GUIDANCE_SOURCES",
+    "M3_NWP_SOURCES",
     "PUBLISH_LAG_SAFETY_MIN",
     "PUBLISH_LAG_OBSERVED_P99_MIN",
     "PUBLISH_LAG_SECONDS",
@@ -70,6 +73,12 @@ PUBLISH_LAG_OBSERVED_P99_MIN: dict[str, float] = {
     "RRFS": 159.7,  # RRFS_3km_conus
     "AIGFS": 1373.3,  # AIGFS_sfc
     "AIGEFS": 5042.3,  # AIGEFS_sfc_members (24/80 recent cycle-fxx > 24 h)
+    # Milestone 3 station guidance (probe 4, research/spikes/probe-4-m3-guidance/evidence/summary.json,
+    # measured 2026-12-19): lag from the IEM ``runtime`` label to the product's write time.
+    "LAMP": 38.0,  # LAV: NOMADS listing of lmp.tHH30z.lavtxt.ascii, 24 cycles (p50 36.0, max 38.0)
+    "NBS": 86.4,  # S3 LastModified of blend_nbstx, 166 cycles (p50 44.6, max 97.5)
+    "NBE": 106.2,  # S3 LastModified of blend_nbetx, 166 cycles (p50 48.7, max 107.8)
+    "GFS_MOS": float("nan"),  # UNMEASURED (NaN): no publish timestamp was readable; bound below
 }
 PUBLISH_LAG_SECONDS: dict[str, int] = {
     "HRRR": 6468,  # 107.8 min
@@ -79,12 +88,24 @@ PUBLISH_LAG_SECONDS: dict[str, int] = {
     "RRFS": 10182,  # 169.7 min
     "AIGFS": 82998,  # 1383.3 min
     "AIGEFS": 303138,  # 5052.3 min
+    # Milestone 3: p99 + 10 min, raised to the observed maximum when that is larger (NBS), rounded up
+    # to the whole minute. GFS MOS (MAV) is a conservative bound, not a measurement: every cycle is
+    # treated as unavailable until the next synoptic cycle time (init + 6 h), well after the GFS
+    # itself finishes (probe 4: NOMADS com/gfs_mos returned empty listings and IEM AFOS 'entered'
+    # equals the WMO header time).
+    "LAMP": 2880,  # 48 min
+    "NBS": 5880,  # 98 min (observed max 97.5 > p99 + 10 = 96.4)
+    "NBE": 7020,  # 117 min
+    "GFS_MOS": 21600,  # 360 min (bound)
 }
 # Probe 2 DECISION names HRRR, GEFS 0.25, NBM core + qmd; RRFS is live in
 # parallel since 2026-08-12. AIGFS/AIGEFS have lag tables but are not v1
 # inputs (AIGEFS objects were re-copied; >24 h lags).
 V1_NWP_SOURCES = ("HRRR", "GEFS", "NBM_CORE", "NBM_QMD", "RRFS")
-NwpSource = Literal["HRRR", "GEFS", "NBM_CORE", "NBM_QMD", "RRFS", "AIGFS", "AIGEFS"]
+NwpSource = Literal["HRRR", "GEFS", "NBM_CORE", "NBM_QMD", "RRFS", "AIGFS", "AIGEFS", "LAMP", "NBS", "NBE", "GFS_MOS"]
+# Milestone 3 inputs added to the store (station guidance from the IEM MOS archive; AIGFS from NODD S3).
+M3_GUIDANCE_SOURCES = ("LAMP", "GFS_MOS", "NBS", "NBE")
+M3_NWP_SOURCES = ("HRRR", "GEFS", "NBM_CORE", "AIGFS") + M3_GUIDANCE_SOURCES
 
 # Probe 2: 1-min / 5-min ASOS (asos1min.py) lags ~5.5-5.6 days and is whole F;
 # contract: its available_at >= obs day + 6 days; never used live.
@@ -95,18 +116,17 @@ ASOS_MINUTE_MIN_DELAY = dt.timedelta(days=6)
 # available_at_ts = obs_ts + a fixed per-kind lag; the ingester enforces
 # available_at_ts - obs_ts == OBS_AVAILABILITY_LAG[report_kind] exactly.
 #
-# Milestone 2 (SPEC 4.6): near-live lags, HFMETAR 15 min (900 s) and
-# METAR/SPECI 25 min (1500 s), replacing the Milestone-1 ceilings of 120 min
-# and 90 min. Evidence from the Milestone-1 live sampler (2026-12-19
-# 16:12-16:51 UTC) and probe 2 (evidence/04_iem_*; one query at 15:17 UTC):
-# newest hourly METAR 24.4-26.4 min old at query time; 11 HFMETAR first-seen
-# arrivals at IEM with latency <= 23.8 min. These lags model a near-live feed:
-# 25 min matches the newest-METAR age, while 15 min is BELOW the largest
-# HFMETAR first-seen latency observed through IEM (23.8 min), so for HFMETAR it
-# is an assumption about feed speed, not a measured ceiling (SPEC 9, item 12).
+# Milestone 3 (SPEC 4.6, current): HFMETAR 25 min (1500 s), METAR/SPECI 25 min (1500 s).
+# HFMETAR is raised from the Milestone-2 900 s so that it sits ABOVE the largest first-seen IEM latency
+# observed by the Milestone-1 live sampler (23.8 min): no optimistic feed-speed assumption remains.
+# Evidence (Milestone 1 / probe 2): newest hourly METAR 24.4-26.4 min old at query time; 11 HFMETAR
+# first-seen arrivals at IEM with latency <= 23.8 min. The Milestone-2 near-live values are kept as
+# M2_OBS_AVAILABILITY_LAG for the 25 min vs 15 min HFMETAR lag-sensitivity run.
 # --------------------------------------------------------------------------
-OBS_LAG_MIN: dict[str, int] = {"METAR": 25, "SPECI": 25, "HFMETAR": 15}
+OBS_LAG_MIN: dict[str, int] = {"METAR": 25, "SPECI": 25, "HFMETAR": 25}
 OBS_AVAILABILITY_LAG: dict[str, dt.timedelta] = {k: dt.timedelta(minutes=v) for k, v in OBS_LAG_MIN.items()}
+M2_OBS_AVAILABILITY_LAG: dict[str, dt.timedelta] = {
+    "METAR": dt.timedelta(minutes=25), "SPECI": dt.timedelta(minutes=25), "HFMETAR": dt.timedelta(minutes=15)}
 # Milestone-1 values, kept for the record and for lag-sensitivity reruns.
 M1_OBS_AVAILABILITY_LAG: dict[str, dt.timedelta] = {
     "METAR": dt.timedelta(minutes=90), "SPECI": dt.timedelta(minutes=90), "HFMETAR": dt.timedelta(minutes=120)}
