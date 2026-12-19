@@ -154,7 +154,8 @@ def fit_predict_block(frame: pd.DataFrame, lab: pd.DataFrame, W: dt.date, W_end:
     m = fit_emos_plus(ev_tr, ev_tr["label_f"].to_numpy(dtype="float64"), cfg.emos)
     ev_te = test.drop_duplicates(KEY)
     out["p_emos_plus"] = predict_markets(m, ev_te, test).to_numpy()
-    diag["emos_plus"] = {"converged": m.converged, "nll": m.nll, "secs": round(time.time() - t, 2)}
+    diag["emos_plus"] = {"converged": m.converged, "message": m.message, "nit": m.nit, "nll": m.nll,
+                         "secs": round(time.time() - t, 2)}
     # LightGBM direct (no market input)
     t = time.time()
     ld = LgbmDirect(cfg.gbm).fit(train)

@@ -161,6 +161,10 @@ def run(db: str, *, allow_dirty: bool, report: str | None, json_out: str | None,
                  "first": {k: v for k, v in blk[0].items()} if blk else None,
                  "last": {k: v for k, v in blk[-1].items()} if blk else None,
                  "emos_converged_blocks": sum(1 for b in blk if b.get("emos_plus", {}).get("converged")),
+                 "emos_termination": {m: sum(1 for b in blk if b.get("emos_plus", {}).get("message") == m)
+                                      for m in sorted({b.get("emos_plus", {}).get("message", "") for b in blk})},
+                 "emos_iterations_median": float(np.median([b["emos_plus"]["nit"] for b in blk if "emos_plus" in b]))
+                 if blk else None,
                  "rounds_median": {m: float(np.median([r for r in v if r is not None])) if v else None
                                    for m, v in rounds.items()},
                  "stack_weights_last": diag["stack"][-1]["weights"] if diag["stack"] else None,

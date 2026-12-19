@@ -124,7 +124,9 @@ def render(r: dict) -> str:
     L.append("## Bar 1: proper scores (lower is better)\n")
     L.append(f"{ov['n_event_snapshots']:,} event snapshots, {ov['n_market_snapshots']:,} market snapshots, "
              f"{ov['n_dates']} climate dates. Δ = model − market, 95% CI from a date-clustered bootstrap "
-             f"(B = {b1['bootstrap']['B']:,}); 'better'/'worse' = the CI excludes 0.\n")
+             f"(B = {b1['bootstrap']['B']:,}); 'better'/'worse' = the CI excludes 0. The ECE difference is a "
+             "difference of a non-linear statistic (signed square root of the bias-corrected ECE²), so its "
+             "percentile interval need not contain the point estimate.\n")
     L.append("| Model | Brier | Log-loss | CRPS | ECE | Δ Brier [95% CI] | Δ Log-loss [95% CI] | Δ CRPS [95% CI] | Δ ECE [95% CI] |")
     L.append("|---|---|---|---|---|---|---|---|---|")
     for m in models:
@@ -231,9 +233,11 @@ def render(r: dict) -> str:
     L.append("## Walk-forward diagnostics\n")
     L.append(f"- {fd['n_blocks']} weekly blocks ({fd['n_stack_blocks']} with the stack); walk-forward wall clock "
              f"{fd['walk_forward_seconds']:,.0f} s on {r['machine']['cpu_count']} cores; every block's latest "
-             f"training date precedes its start: {fd['max_train_date_check']}; EMOS+ L-BFGS-B reported convergence in "
-             f"{fd['emos_converged_blocks']} of {fd['n_blocks']} blocks (the rest stopped at the 300-iteration cap; "
-             "their parameters are used as fitted).")
+             f"training date precedes its start: {fd['max_train_date_check']}; EMOS+ L-BFGS-B reported success in "
+             f"{fd['emos_converged_blocks']} of {fd['n_blocks']} blocks (termination messages: "
+             + "; ".join(f"'{k}' × {v}" for k, v in fd["emos_termination"].items())
+             + f"; median {fd['emos_iterations_median']:g} iterations, cap 300); every block's parameters are used "
+             "as fitted.")
     L.append("- Median early-stopped size per block: " + ", ".join(
         f"{NAMES[m]} {v:g}" for m, v in fd["rounds_median"].items() if v is not None) + " (trees / epochs).")
     if fd.get("stack_weights_last"):
@@ -247,10 +251,15 @@ def render(r: dict) -> str:
              "METAR/SPECI 1,500 s matches the newest-METAR age observed (24.4-26.4 min).")
     L.append("- Hyperparameters were fixed before this run and are recorded in the config hash; iteration/epoch "
              "counts are chosen per block by early stopping on the latest 15% of that block's training dates.")
-    L.append("- The MLX net's early stopping, dropout and zero-initialised residual head were added after a "
-             "development run on the Milestone-1 slice (2026-09-20..12-18, inside this scored window) showed "
-             "overfitting (training log-loss 0.06 vs validation 1.98 after 30 epochs). That was the only change "
-             "made after looking at data from the scored window, and it fixed a training failure, not a tuned value.")
+    L.append("- Development runs looked at data inside this scored window before this run: (1) on the "
+             "Milestone-1 slice (2026-09-20..12-18), after which the MLX net got early stopping, dropout and a "
+             "zero-initialised residual head (it was overfitting: training log-loss 0.06 vs validation 1.98 after "
+             "30 epochs); (2) two dirty-tree runs on a one-year store (scored 2026-03-31..12-18), after which these "
+             "bugs found by the new tests were fixed: GEFS features were all-NaN (pivot on absolute valid time), NBM "
+             "values at KMDW were read from a mirrored grid column (alternative row scanning; SPEC 11.2), and null "
+             "Kalshi strikes in Jan-Feb 2025 are now parsed from the subtitle; two report lines were also made more "
+             "precise (EMOS+ convergence detail, Kelly depth caveat). No hyperparameter, feature definition, model "
+             "architecture, fold rule or trading rule was changed after those runs.")
     L.append("- Kalshi market quotes are 60-min candle closes (no depth); the microprice proxy is the candle mid, "
              "renormalised across brackets (Milestone-1 rule, SPEC 1).")
     L.append("- Fractional-Kelly sizing can ask for thousands of contracts on cheap brackets (bounded only by the "

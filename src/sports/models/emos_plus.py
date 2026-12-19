@@ -82,6 +82,8 @@ class EmosPlusModel:
     n_train: int
     nll: float
     converged: bool
+    message: str = ""
+    nit: int = 0
 
     @staticmethod
     def layout(n_city: int) -> dict[str, slice]:
@@ -157,6 +159,7 @@ def fit_emos_plus(train_ev: pd.DataFrame, labels: np.ndarray, cfg: EmosPlusConfi
 
     res = minimize(obj, th0, method="L-BFGS-B", options={"maxiter": cfg.max_iter})
     model.theta, model.nll, model.converged = res.x, float(res.fun), bool(res.success)
+    model.message, model.nit = str(res.message), int(res.nit)
     return model
 
 
