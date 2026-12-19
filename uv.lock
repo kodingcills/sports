@@ -1625,6 +1625,7 @@ source = { editable = "." }
 dependencies = [
     { name = "catboost" },
     { name = "duckdb" },
+    { name = "eccodes" },
     { name = "lightgbm" },
     { name = "mlx" },
     { name = "numpy" },
@@ -1651,6 +1652,7 @@ grib = [
 requires-dist = [
     { name = "catboost" },
     { name = "duckdb" },
+    { name = "eccodes", specifier = ">=2.50.1" },
     { name = "lightgbm" },
     { name = "mlx" },
     { name = "numpy" },

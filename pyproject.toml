@@ -1,7 +1,7 @@
 [project]
 name = "sports"
 version = "0.1.0"
-description = "Kalshi weather calibration benchmark: data contracts, bracket math, and invariant tests"
+description = "Kalshi weather calibration benchmark: data contracts, point-in-time ingestion, EMOS baseline and walk-forward scorecard"
 requires-python = ">=3.12"
 dependencies = [
     "duckdb",
@@ -14,6 +14,7 @@ dependencies = [
     "pyarrow",
     "pydantic",
     "requests",
+    "eccodes>=2.50.1",
 ]
 
 [build-system]

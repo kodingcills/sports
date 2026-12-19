@@ -19,11 +19,16 @@ Probe 1 result over 9,569 settled event-days (23 series, 2025-01-01 to
 
 First-final match rate = 9,535 / 9,545 = 0.998952..., which probe 1 printed
 as "99.90%" but which is BELOW 0.999. Matching any CLI version issued before
-settlement = 9,540 / 9,545 = 0.999476... The gate therefore reports both and
-passes on the pre-settlement-version rate, which the contract terms allow
-(the Exchange may use a revision if it judges the first report materially
-erroneous), provided every non-auto-pass event-day is in the exceptions
-table. See SPEC.md, Gate G2.
+settlement = 9,540 / 9,545 = 0.999476...
+
+DECIDED (SPEC.md, Gate G2): the gate is the pre-settlement CLI match. An
+event-day passes when Kalshi's settled value equals any official
+non-preliminary NWS CLI version issued before Kalshi settlement; the gate
+requires that rate >= 0.999 over comparable event-days, and every revision,
+mismatch, missing-CLI and scalar case must be routed to
+``settlement_exceptions``. The first-final rate is always reported next to
+it. The contract terms allow this (the Exchange may use a revision if it
+judges the first report materially erroneous).
 """
 
 from __future__ import annotations
@@ -34,8 +39,9 @@ from typing import Mapping
 
 from .schemas import AUTO_PASS_STATUSES
 
-__all__ = ["ORACLE_GATE_THRESHOLD", "PROBE1_ORACLE_COUNTS", "OracleGateResult", "evaluate_oracle_gate"]
+__all__ = ["ORACLE_GATE_RULE", "ORACLE_GATE_THRESHOLD", "PROBE1_ORACLE_COUNTS", "OracleGateResult", "evaluate_oracle_gate"]
 
+ORACLE_GATE_RULE = "pre_settlement_cli_match"  # decided; see module docstring
 ORACLE_GATE_THRESHOLD = Fraction(999, 1000)
 
 PROBE1_ORACLE_COUNTS: dict[str, int] = {

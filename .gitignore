@@ -48,3 +48,10 @@ build/
 
 # Test tooling
 .hypothesis/
+
+# Benchmark store and raw caches (never committed)
+data/
+*.duckdb
+*.duckdb.wal
+*.parquet
+*.grib2

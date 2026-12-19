@@ -11,10 +11,14 @@ Fees (evidence/kalshi-fee-schedule.txt, evidence/fee_evidence.json)
     "round up = rounds up such that the fee + positionCost is rounded to a
     centicent" (formula text). The same schedule's "General Trading Fees
     Table" instead lists values equal to the fee rounded up to a whole cent
-    (e.g. 1 contract at $0.50 -> $0.02, not $0.0175). The two disagree; the
-    formula text (centicent) is the default here and ``unit=CENT`` reproduces
-    the table. Which unit Kalshi applied to historical fills is unverified
-    (user fills need auth; see SPEC.md, Open items).
+    (e.g. 1 contract at $0.50 -> $0.02, not $0.0175). The two disagree.
+
+    Decided (SPEC.md section 4.5): the default unit is the whole cent
+    (``CENT``). It reproduces all 21 rows of the schedule's example table and
+    never charges less than the centicent reading, so P&L computed with it is
+    the conservative one. ``unit=CENTICENT`` (formula text) stays available as
+    an explicit parameter for sensitivity runs. Which unit Kalshi applied to
+    historical fills is unverified (user fills need auth).
 """
 
 from __future__ import annotations
@@ -28,6 +32,7 @@ from typing import Any, Iterable, Literal, Mapping
 __all__ = [
     "CENT",
     "CENTICENT",
+    "DEFAULT_FEE_UNIT",
     "MAKER_FEE_RATE",
     "MAKER_MULTIPLIER_DEFAULT",
     "SETTLEMENT_FEE",
@@ -53,6 +58,7 @@ MAKER_MULTIPLIER_DEFAULT = Decimal(0)  # schedule: maker M "default is 0"
 SETTLEMENT_FEE = Decimal(0)  # schedule: "There is no settlement fee."
 CENTICENT = Decimal("0.0001")
 CENT = Decimal("0.01")
+DEFAULT_FEE_UNIT = CENT  # conservative; reproduces the schedule's example table
 
 _ONE = Decimal(1)
 _ZERO = Decimal(0)
@@ -91,12 +97,12 @@ def _quadratic_fee(rate: Decimal, price, contracts, multiplier, unit: Decimal) -
     return _ceil_to(raw + position_cost, unit) - position_cost
 
 
-def taker_fee(price, contracts, multiplier=TAKER_MULTIPLIER_WEATHER, *, unit: Decimal = CENTICENT) -> Decimal:
+def taker_fee(price, contracts, multiplier=TAKER_MULTIPLIER_WEATHER, *, unit: Decimal = DEFAULT_FEE_UNIT) -> Decimal:
     """Taker fee in dollars for ``contracts`` filled at ``price`` dollars."""
     return _quadratic_fee(TAKER_FEE_RATE, price, contracts, multiplier, unit)
 
 
-def maker_fee(price, contracts, multiplier=MAKER_MULTIPLIER_DEFAULT, *, unit: Decimal = CENTICENT) -> Decimal:
+def maker_fee(price, contracts, multiplier=MAKER_MULTIPLIER_DEFAULT, *, unit: Decimal = DEFAULT_FEE_UNIT) -> Decimal:
     """Maker fee; zero on weather series (maker multiplier default 0)."""
     return _quadratic_fee(MAKER_FEE_RATE, price, contracts, multiplier, unit)
 
@@ -122,7 +128,7 @@ def taker_round_trip_to_settlement(
     contracts,
     outcome_yes: bool,
     *,
-    unit: Decimal = CENTICENT,
+    unit: Decimal = DEFAULT_FEE_UNIT,
 ) -> TradePnl | None:
     """Buy ``side`` by crossing the spread, hold to settlement.
 

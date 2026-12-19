@@ -29,6 +29,10 @@ from .metar import HFMETAR_ABSENT_STATIONS
 
 __all__ = [
     "ASOS_MINUTE_MIN_DELAY",
+    "OBS_AVAILABILITY_LAG",
+    "OBS_LAG_CEILING_MIN",
+    "OBS_OBSERVED_MAX_AGE_MIN",
+    "OBS_SAFETY_MIN",
     "PUBLISH_LAG_SAFETY_MIN",
     "PUBLISH_LAG_OBSERVED_P99_MIN",
     "PUBLISH_LAG_SECONDS",
@@ -37,6 +41,8 @@ __all__ = [
     "V1_NWP_SOURCES",
     "AsosObservation",
     "CliReport",
+    "DsmReport",
+    "SettlementLabel",
     "DecisionSnapshot",
     "KalshiCandle",
     "KalshiMarket",
@@ -84,6 +90,25 @@ NwpSource = Literal["HRRR", "GEFS", "NBM_CORE", "NBM_QMD", "RRFS", "AIGFS", "AIG
 # Probe 2: 1-min / 5-min ASOS (asos1min.py) lags ~5.5-5.6 days and is whole F;
 # contract: its available_at >= obs day + 6 days; never used live.
 ASOS_MINUTE_MIN_DELAY = dt.timedelta(days=6)
+
+# --------------------------------------------------------------------------
+# Observation availability (IEM ingest). IEM exposes no per-row ingest time,
+# so available_at_ts = obs_ts + a conservative lag ceiling. Evidence (all
+# smaller than the ceilings): probe 2 evidence/04_iem_recent_latency.csv (one
+# query, 2026-12-19 15:17 UTC: newest METAR 24.4-26.4 min old, newest HFMETAR
+# 32.4 min old); Milestone-1 sampling on 2026-12-19 16:12-16:51 UTC (newest-row
+# age up to 43.7 min METAR, which includes the hourly cadence, and 40.7 min
+# HFMETAR; 11 HFMETAR first-seen arrivals with latency <= 23.8 min). The
+# ceilings are conservative defaults, not measured maxima; a longer latency
+# study is open (SPEC 9). The ingester enforces
+# available_at_ts - obs_ts == OBS_AVAILABILITY_LAG[report_kind] exactly.
+# --------------------------------------------------------------------------
+OBS_SAFETY_MIN = 30
+OBS_LAG_CEILING_MIN: dict[str, int] = {"METAR": 60, "SPECI": 60, "HFMETAR": 90}  # before the safety margin
+OBS_OBSERVED_MAX_AGE_MIN = OBS_LAG_CEILING_MIN  # backward-compatible name (values are ceilings, not observations)
+OBS_AVAILABILITY_LAG: dict[str, dt.timedelta] = {
+    k: dt.timedelta(minutes=v + OBS_SAFETY_MIN) for k, v in OBS_LAG_CEILING_MIN.items()
+}
 
 
 # --------------------------------------------------------------------------
@@ -288,6 +313,37 @@ class CliReport(_Row):
         return self
 
 
+class DsmReport(_Row):
+    """One ASOS Daily Summary Message record (whole F), every issuance kept.
+
+    Issuance time comes from the IEM AFOS zip filename / WMO header (probe 2:
+    fmt=text strips the headers). Intermediate issuances (e.g. "KMDW DS 1500
+    10/12") carry the local-standard-time stamp in ``as_of_lst_hhmm``.
+    """
+
+    pil: str = Field(pattern=r"^DSM[A-Z]{3}$")
+    station_id: StationId
+    summary_date: dt.date
+    issued_at_ts: UtcTs
+    is_intermediate: bool
+    as_of_lst_hhmm: str | None = Field(default=None, pattern=r"^\d{4}$")
+    max_f: int | None
+    max_time_lst_hhmm: str | None = Field(default=None, pattern=r"^\d{4}$")
+    raw_text: str
+    raw_text_sha256: Sha256
+    available_at_ts: UtcTs
+
+    @model_validator(mode="after")
+    def _check(self) -> "DsmReport":
+        if hashlib.sha256(self.raw_text.encode()).hexdigest() != self.raw_text_sha256:
+            raise ValueError("raw_text_sha256 does not match raw_text")
+        if self.available_at_ts < self.issued_at_ts:
+            raise ValueError("available_at_ts must be >= issued_at_ts")
+        if self.is_intermediate != (self.as_of_lst_hhmm is not None):
+            raise ValueError("intermediate DSMs carry as_of_lst_hhmm, finals do not")
+        return self
+
+
 # --------------------------------------------------------------------------
 # Kalshi
 # --------------------------------------------------------------------------
@@ -427,6 +483,40 @@ class SettlementException(_Row):
         return self
 
 
+class SettlementLabel(_Row):
+    """Oracle result for every settled event-day (auto-pass rows included).
+
+    ``label_f`` is the section 4.7 label: MAXIMUM of the first non-preliminary
+    CLI with a numeric value. Not a point-in-time source: it is read only to
+    score predictions, never as a feature.
+    """
+
+    event_ticker: str
+    series_ticker: str
+    station_id: StationId
+    climate_date: dt.date
+    oracle_status: OracleStatus
+    n_markets: int = Field(ge=0)
+    kalshi_settled_high: int | None
+    winning_bracket_lo: int | None
+    winning_bracket_hi: int | None
+    winning_market: str | None
+    cli_first_final_high: int | None
+    cli_first_final_issued_ts: UtcTs | None
+    label_f: int | None
+    settlement_ts: UtcTs | None
+    note: str = ""
+
+    @model_validator(mode="after")
+    def _check(self) -> "SettlementLabel":
+        p = parse_kalshi_ticker(self.event_ticker)
+        if p.climate_date != self.climate_date or p.series_ticker != self.series_ticker:
+            raise ValueError("climate_date/series_ticker must match the event ticker")
+        if self.label_f != self.cli_first_final_high:
+            raise ValueError("label_f is the first non-preliminary CLI MAXIMUM")
+        return self
+
+
 # --------------------------------------------------------------------------
 # Benchmark core (domain-agnostic)
 # --------------------------------------------------------------------------
@@ -497,6 +587,17 @@ class ScorecardRun(_Row):
     n_trades: int = Field(ge=0)
     fees_dollars: Decimal = Field(ge=Decimal(0))
     net_pnl_dollars: Decimal
+    fold_spec_json: str  # canonical JSON hashed into fold_spec_sha256
+    config_json: str  # canonical JSON hashed into config_sha256
+    details_json: str  # full scorecard (breakdowns, CIs, Bar 2 grid)
+
+    @model_validator(mode="after")
+    def _check(self) -> "ScorecardRun":
+        if hashlib.sha256(self.fold_spec_json.encode()).hexdigest() != self.fold_spec_sha256:
+            raise ValueError("fold_spec_sha256 must hash fold_spec_json")
+        if hashlib.sha256(self.config_json.encode()).hexdigest() != self.config_sha256:
+            raise ValueError("config_sha256 must hash config_json")
+        return self
 
 
 # --------------------------------------------------------------------------
@@ -596,6 +697,20 @@ _DDL: dict[str, str] = {
         CHECK (available_at_ts = end_period_ts),
         CHECK (yes_bid_close IS NULL OR yes_ask_close IS NULL OR yes_bid_close <= yes_ask_close),
         PRIMARY KEY (market_ticker, period_interval_min, end_period_ts)""",
+    "dsm_reports": """
+        pil VARCHAR NOT NULL,
+        station_id VARCHAR NOT NULL,
+        summary_date DATE NOT NULL,
+        issued_at_ts TIMESTAMP NOT NULL,
+        is_intermediate BOOLEAN NOT NULL,
+        as_of_lst_hhmm VARCHAR,
+        max_f INTEGER,
+        max_time_lst_hhmm VARCHAR,
+        raw_text VARCHAR NOT NULL,
+        raw_text_sha256 VARCHAR NOT NULL,
+        available_at_ts TIMESTAMP NOT NULL,
+        CHECK (available_at_ts >= issued_at_ts),
+        PRIMARY KEY (pil, summary_date, issued_at_ts, raw_text_sha256)""",
     "settlement_exceptions": """
         event_ticker VARCHAR PRIMARY KEY,
         series_ticker VARCHAR NOT NULL,
@@ -611,6 +726,22 @@ _DDL: dict[str, str] = {
         settlement_ts TIMESTAMP,
         note VARCHAR NOT NULL,
         reviewed BOOLEAN NOT NULL""",
+    "settlement_labels": """
+        event_ticker VARCHAR PRIMARY KEY,
+        series_ticker VARCHAR NOT NULL,
+        station_id VARCHAR NOT NULL,
+        climate_date DATE NOT NULL,
+        oracle_status VARCHAR NOT NULL,
+        n_markets INTEGER NOT NULL,
+        kalshi_settled_high INTEGER,
+        winning_bracket_lo INTEGER,
+        winning_bracket_hi INTEGER,
+        winning_market VARCHAR,
+        cli_first_final_high INTEGER,
+        cli_first_final_issued_ts TIMESTAMP,
+        label_f INTEGER,
+        settlement_ts TIMESTAMP,
+        note VARCHAR NOT NULL""",
     "decision_snapshots": f"""
         snapshot_id VARCHAR PRIMARY KEY,
         market_ticker VARCHAR NOT NULL,
@@ -661,7 +792,13 @@ _DDL: dict[str, str] = {
         market_ece_debiased DOUBLE NOT NULL,
         n_trades INTEGER NOT NULL,
         fees_dollars DECIMAL(18,4) NOT NULL,
-        net_pnl_dollars DECIMAL(18,4) NOT NULL""",
+        net_pnl_dollars DECIMAL(18,4) NOT NULL,
+        fold_spec_json VARCHAR NOT NULL,
+        config_json VARCHAR NOT NULL,
+        details_json VARCHAR NOT NULL""",
+    "ingest_meta": """
+        key VARCHAR PRIMARY KEY,
+        value VARCHAR NOT NULL""",
 }
 
 TABLES: dict[str, type[_Row] | None] = {
@@ -671,12 +808,15 @@ TABLES: dict[str, type[_Row] | None] = {
     "cli_reports": CliReport,
     "kalshi_markets": KalshiMarket,
     "kalshi_candles": KalshiCandle,
+    "dsm_reports": DsmReport,
     "settlement_exceptions": SettlementException,
+    "settlement_labels": SettlementLabel,
     "decision_snapshots": DecisionSnapshot,
     "model_predictions": ModelPrediction,
     "scorecard_runs": ScorecardRun,
+    "ingest_meta": None,
 }
-POINT_IN_TIME_TABLES = ("nwp_point_forecasts", "asos_observations", "cli_reports", "kalshi_candles")
+POINT_IN_TIME_TABLES = ("nwp_point_forecasts", "asos_observations", "cli_reports", "dsm_reports", "kalshi_candles")
 
 
 def create_tables(con) -> None:
@@ -697,7 +837,7 @@ def insert_rows(con, table: str, rows: list[_Row]) -> int:
     """Insert validated models; every row must be an instance of the table's model."""
     model = TABLES[table]
     if model is None:
-        raise ValueError(f"{table} is managed by create_tables")
+        raise ValueError(f"{table} is not a model-backed table")
     if not all(type(r) is model for r in rows):
         raise TypeError(f"{table} takes {model.__name__} rows only")
     if not rows:

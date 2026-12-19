@@ -70,14 +70,22 @@ def test_fee_schedule_table_is_reproduced_with_whole_cent_rounding():
         assert fees.taker_fee(price, 100, unit=fees.CENT) == fee100
 
 
-def test_default_unit_is_centicent_per_formula_text_and_differs_from_table():
-    # formula text: "rounds up such that the fee + positionCost is rounded to a centicent"
-    assert fees.taker_fee(Decimal("0.50"), 1) == Decimal("0.0175")
-    assert fees.taker_fee(Decimal("0.50"), 1, unit=fees.CENT) == Decimal("0.02")
-    assert fees.taker_fee(Decimal("0.01"), 1) == Decimal("0.0007")  # 0.000693 rounded up
-    assert fees.taker_fee(Decimal("0.05"), 100) == Decimal("0.3325")
-    assert fees.taker_fee(Decimal("0.05"), 100, unit=fees.CENT) == Decimal("0.34")
+def test_default_unit_is_whole_cent_and_centicent_stays_explicit():
+    # SPEC 4.5 (decided): default = whole cent, the schedule's example table.
+    assert fees.DEFAULT_FEE_UNIT == fees.CENT
+    assert fees.taker_fee(Decimal("0.50"), 1) == Decimal("0.02")
+    assert fees.taker_fee(Decimal("0.01"), 1) == Decimal("0.01")  # 0.000693 rounded up to a cent
+    assert fees.taker_fee(Decimal("0.05"), 100) == Decimal("0.34")
     assert fees.taker_fee("0.5", 100) == Decimal("1.75")
+    # formula text: "rounds up such that the fee + positionCost is rounded to a centicent"
+    assert fees.taker_fee(Decimal("0.50"), 1, unit=fees.CENTICENT) == Decimal("0.0175")
+    assert fees.taker_fee(Decimal("0.01"), 1, unit=fees.CENTICENT) == Decimal("0.0007")
+    assert fees.taker_fee(Decimal("0.05"), 100, unit=fees.CENTICENT) == Decimal("0.3325")
+    # the whole-cent default never charges less than the centicent reading
+    for c in range(0, 101):
+        price = Decimal(c) / 100
+        for n in (1, 7, 100):
+            assert fees.taker_fee(price, n) >= fees.taker_fee(price, n, unit=fees.CENTICENT)
 
 
 def test_fee_edges_and_zero_fees():
@@ -85,7 +93,8 @@ def test_fee_edges_and_zero_fees():
         assert fees.taker_fee(p, 10) == 0
     assert fees.taker_fee("0.37", 0) == 0
     assert fees.maker_fee("0.50", 100) == 0  # maker multiplier default 0
-    assert fees.maker_fee("0.50", 100, multiplier=1) == Decimal("0.4375")
+    assert fees.maker_fee("0.50", 100, multiplier=1) == Decimal("0.44")
+    assert fees.maker_fee("0.50", 100, multiplier=1, unit=fees.CENTICENT) == Decimal("0.4375")
     assert fees.SETTLEMENT_FEE == 0
     with pytest.raises(TypeError):
         fees.taker_fee(0.5, 1)  # floats refused
@@ -122,8 +131,10 @@ def test_fee_is_minimal_round_up_and_symmetric(price, contracts, unit):
 def test_spread_crossing_pnl():
     t = fees.taker_round_trip_to_settlement("yes", "0.30", "0.31", 10, outcome_yes=True)
     assert t.fill_price == Decimal("0.31") and t.cost == Decimal("3.10")
-    assert t.fee == fees.taker_fee("0.31", 10) == Decimal("0.1498")
-    assert t.net == Decimal("10") - Decimal("3.10") - Decimal("0.1498")
+    assert t.fee == fees.taker_fee("0.31", 10) == Decimal("0.15")  # whole-cent default
+    assert t.net == Decimal("10") - Decimal("3.10") - Decimal("0.15")
+    tc = fees.taker_round_trip_to_settlement("yes", "0.30", "0.31", 10, outcome_yes=True, unit=fees.CENTICENT)
+    assert tc.fee == Decimal("0.1498") and tc.net == Decimal("10") - Decimal("3.10") - Decimal("0.1498")
     n = fees.taker_round_trip_to_settlement("no", "0.30", "0.31", 10, outcome_yes=True)
     assert n.fill_price == Decimal("0.70") and n.payout == 0 and n.net == -(Decimal("7.00") + n.fee)
     # empty book side (candles carry yes_ask 1.0000 / yes_bid 0.0000)
