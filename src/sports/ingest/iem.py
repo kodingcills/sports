@@ -81,6 +81,30 @@ def afos_zip(client: CachedClient, pil: str, sdate: dt.date, edate: dt.date) -> 
     return [(n, z.read(n).decode("utf-8", "replace")) for n in sorted(z.namelist())]
 
 
+def quarter_chunks(lo: dt.date, hi_excl: dt.date) -> list[tuple[dt.date, dt.date]]:
+    """Split [lo, hi_excl) at calendar-quarter starts.
+
+    Interior chunks are whole quarters, so their cache files are reused when
+    the slice is extended; only the clipped first and last chunks change.
+    """
+    out, a = [], lo
+    while a < hi_excl:
+        q = (a.month - 1) // 3
+        nxt = dt.date(a.year + (q == 3), 1 if q == 3 else 3 * q + 4, 1)
+        b = min(nxt, hi_excl)
+        out.append((a, b))
+        a = b
+    return out
+
+
+def afos_products(client: CachedClient, pil: str, lo: dt.date, hi_excl: dt.date) -> list[tuple[str, str]]:
+    """``afos_zip`` over quarter chunks (IEM caps one request at 9,999 products)."""
+    out: list[tuple[str, str]] = []
+    for a, b in quarter_chunks(lo, hi_excl):
+        out += afos_zip(client, pil, a, b)
+    return out
+
+
 def _filename_ts(name: str) -> dt.datetime | None:
     m = _FNAME_TS_RE.search(name.rsplit("/", 1)[-1])
     return dt.datetime.strptime(m.group(1), "%Y%m%d%H%M").replace(tzinfo=UTC) if m else None
@@ -240,6 +264,27 @@ def asos_csv(client: CachedClient, city: City, kind: str, start: dt.date, end_ex
 
     key = f"iem/asos/{city.station_id}_{kind}_{start}_{end_excl}.csv"
     return client.get(key, f"{IEM}/cgi-bin/request/asos.py", params, validate=ok).decode()
+
+
+def asos_csv_chunks(client: CachedClient, city: City, kind: str, lo: dt.date, hi_excl: dt.date) -> list[str]:
+    """``asos_csv`` over quarter chunks (a 2-year 5-min HFMETAR request is ~200k rows)."""
+    return [asos_csv(client, city, kind, a, b) for a, b in quarter_chunks(lo, hi_excl)]
+
+
+def asos_rows_chunked(city: City, kind: str, texts: list[str]) -> tuple[list[AsosObservation], dict[str, int]]:
+    """``asos_rows`` per chunk, merged by ``obs_ts`` (first chunk wins on a boundary duplicate)."""
+    rows: dict[dt.datetime, AsosObservation] = {}
+    stats = {"rows": 0, "duplicates": 0, "no_tgroup": 0, "kind_mismatch": 0}
+    for t in texts:
+        rs, st = asos_rows(city, kind, t)
+        for k in stats:
+            stats[k] += st[k]
+        for r in rs:
+            if r.obs_ts in rows:
+                stats["duplicates"] += 1
+                continue
+            rows[r.obs_ts] = r
+    return [rows[k] for k in sorted(rows)], stats
 
 
 def asos_rows(city: City, kind: str, csv_text: str) -> tuple[list[AsosObservation], dict[str, int]]:

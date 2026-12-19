@@ -1,23 +1,32 @@
 """NWP point forecasts from NOAA NODD (anonymous S3) by .idx byte-range subsetting.
 
-Milestone-1 pull (per climate date D, all five cities share each message):
+Pull per climate date D (all five cities share each message):
 
 HRRR (``noaa-hrrr-bdp-pds``, ``hrrr.YYYYMMDD/conus/hrrr.tCCz.wrfsfcfFF.grib2``)
     ``TMP:2 m above ground`` at valid hours 15Z..23Z on D and 00Z on D+1
-    (10 hours spanning 08-19 local standard time across ET/CT/MT), from
-    cycles 06Z (f09-f18), 12Z (f03-f12) and 18Z on D (f00-f06; valid 18Z-00Z
-    only). 00Z is not pulled: with the 107.8-min publish lag it is never the
-    latest available HRRR cycle at any decision time (the earliest, 06:00
-    local, is >= 10Z, when 06Z is already available). DPT / wind / cloud are
-    not pulled: in the HRRR .idx they are separate non-adjacent messages
-    (another 1.2-2.4 MB each), so they are not "free" in the same range.
+    (10 hours spanning 08-19 local standard time across ET/CT/MT), from the
+    3-hourly cycles 00Z, 03Z, ..., 21Z on D (Milestone 2; Milestone 1 pulled
+    06Z/12Z/18Z only). With the 107.8-min publish lag the latest available
+    cycle at a decision time is at most 4 h 48 min old, and the cycle 6 h
+    before it is always pulled too, so the cycle-to-cycle jump (latest minus
+    the 6-h-earlier cycle) is defined at every decision time. Off-synoptic
+    cycles (03Z/09Z/15Z/21Z) run to f18 only, so 03Z covers valid hours up to
+    21Z. DPT / wind / cloud are not pulled: in the HRRR .idx they are separate
+    non-adjacent messages (another 1.2-2.4 MB each).
+
+GEFS 0.25 deg (``noaa-gefs-pds``, ``gefs.YYYYMMDD/CC/atmos/pgrb2sp25/ge{avg,spr}.tCCz.pgrb2s.0p25.fFFF``)
+    ``TMAX:2 m above ground`` 6-h max windows ending 18Z on D and 00Z on D+1,
+    from the ensemble-mean file (``geavg``, member ``mean``) and the ensemble
+    std-dev file (``gespr``, member ``spread``); cycles D-1 18Z, D 00Z, 06Z
+    and 12Z. Quantiles/skewness would need all 31 member files and are not
+    pulled.
 
 NBM core (``noaa-nbm-grib2-pds``, ``blend.YYYYMMDD/CC/core/blend.tCCz.core.fFFF.co.grib2``)
     ``TMAX:2 m above ground`` (12-h max ending 00Z on D+1, i.e. 12Z-00Z) and
     the adjacent ``TMAX ... ens std dev`` message (one contiguous range,
     ~4 MB): the NBM's own mean + spread. Cycles D-1 12Z (f036), D 00Z (f024),
-    D 06Z (f018), D 12Z (f012). Chosen over GEFS: GEFS needs 31 member
-    messages per lead for a spread; NBM ships the spread in one message.
+    D 06Z (f018), D 12Z (f012). Complements GEFS: NBM ships its own calibrated
+    spread in one message.
 
 Every row gets ``available_at_ts = init_ts + PUBLISH_LAG_SECONDS[source]``
 (probe-2 p99 + 10 min); the S3 ``Last-Modified`` of the range response is kept
@@ -51,25 +60,41 @@ LEVEL_2M = "2 m above ground"
 
 HRRR_BUCKET = "https://noaa-hrrr-bdp-pds.s3.amazonaws.com"
 NBM_BUCKET = "https://noaa-nbm-grib2-pds.s3.amazonaws.com"
-HRRR_CYCLES = (6, 12, 18)
+GEFS_BUCKET = "https://noaa-gefs-pds.s3.amazonaws.com"
+HRRR_CYCLES = (0, 3, 6, 9, 12, 15, 18, 21)
+HRRR_MAX_FXX = {0: 48, 6: 48, 12: 48, 18: 48}  # synoptic cycles; every other cycle runs to f18
 HRRR_VALID_HOURS = tuple(range(15, 25))  # 15Z..23Z on D and 24 == 00Z on D+1
 NBM_CYCLES = ((-1, 12), (0, 0), (0, 6), (0, 12))  # (day offset from D, cycle hour)
+GEFS_CYCLES = ((-1, 18), (0, 0), (0, 6), (0, 12))
+GEFS_WINDOW_ENDS_H = (18, 24)  # 6-h TMAX windows ending 18Z on D and 00Z on D+1
+GEFS_FILES = (("geavg", "mean", "ens mean"), ("gespr", "spread", "ens std dev"))
 _ECCODES_LOCK = threading.Lock()  # downloads run in parallel; GRIB decoding is serialised
+# Extraction version 2 (Milestone 2): NBM core GRIB2 uses alternative (boustrophedon) row scanning
+# (scanningMode 80, alternativeRowScanning = 1): every odd grid row is stored right-to-left, while the
+# lat/lon iterator used by codes_grib_find_nearest assumes standard order. Version 1 therefore read
+# stations on odd rows from a mirrored column (KMDW, row 857: NBM TMAX MAE 6-15 F vs the CLI; every
+# other city is on an even row). Version 2 sets swapScanningAlternativeRows = 1 before reading values.
+# HRRR (scanningMode 64) and GEFS (0) do not use alternative rows. Cached messages of the sources below
+# written by version 1 are re-extracted.
+EXTRACT_VERSION = 2
+REEXTRACT_V1_SOURCES = frozenset({"NBM_CORE"})
 
 
 @dataclass(frozen=True)
 class MessageSpec:
-    source: str  # HRRR | NBM_CORE
+    source: str  # HRRR | NBM_CORE | GEFS
     init_ts: dt.datetime
     fxx: int
     url: str
     s3_key: str
     # (var stored, idx var, idx level, idx tail selector); tail "" = deterministic message
     wanted: tuple[tuple[str, str, str, str], ...]
+    member: str = "det"  # "det", or GEFS "mean" / "spread"
 
     @property
     def cache_key(self) -> str:
-        return f"nwp/{self.source}/{self.init_ts:%Y%m%d}/{self.init_ts:%H}/f{self.fxx:03d}.json"
+        src = self.source if self.member == "det" else f"{self.source}_{self.member}"
+        return f"nwp/{src}/{self.init_ts:%Y%m%d}/{self.init_ts:%H}/f{self.fxx:03d}.json"
 
 
 def hrrr_specs(day: dt.date) -> list[MessageSpec]:
@@ -78,7 +103,7 @@ def hrrr_specs(day: dt.date) -> list[MessageSpec]:
         init = dt.datetime.combine(day, dt.time(cyc), tzinfo=UTC)
         for vh in HRRR_VALID_HOURS:
             fxx = vh - cyc
-            if not 0 <= fxx <= 48:
+            if not 0 <= fxx <= HRRR_MAX_FXX.get(cyc, 18):
                 continue
             key = f"hrrr.{init:%Y%m%d}/conus/hrrr.t{cyc:02d}z.wrfsfcf{fxx:02d}.grib2"
             out.append(MessageSpec("HRRR", init, fxx, f"{HRRR_BUCKET}/{key}", key,
@@ -96,6 +121,20 @@ def nbm_specs(day: dt.date) -> list[MessageSpec]:
         out.append(MessageSpec("NBM_CORE", init, fxx, f"{NBM_BUCKET}/{key}", key,
                                (("TMAX", "TMAX", LEVEL_2M, ""),
                                 ("TMAX_ENS_STD_DEV", "TMAX", LEVEL_2M, "ens std dev"))))
+    return out
+
+
+def gefs_specs(day: dt.date) -> list[MessageSpec]:
+    out = []
+    for doff, cyc in GEFS_CYCLES:
+        init = dt.datetime.combine(day + dt.timedelta(days=doff), dt.time(cyc), tzinfo=UTC)
+        for end_h in GEFS_WINDOW_ENDS_H:
+            end = dt.datetime.combine(day, dt.time(0), tzinfo=UTC) + dt.timedelta(hours=end_h)
+            fxx = int((end - init).total_seconds() // 3600)
+            for prefix, member, tail in GEFS_FILES:
+                key = f"gefs.{init:%Y%m%d}/{cyc:02d}/atmos/pgrb2sp25/{prefix}.t{cyc:02d}z.pgrb2s.0p25.f{fxx:03d}"
+                out.append(MessageSpec("GEFS", init, fxx, f"{GEFS_BUCKET}/{key}", key,
+                                       (("TMAX", "TMAX", LEVEL_2M, tail),), member=member))
     return out
 
 
@@ -178,7 +217,8 @@ def extract_message(client: CachedClient, spec: MessageSpec, grid: GridIndex, st
     path = client.cache_path(spec.cache_key)
     if path.exists() and not client.refresh:
         d = json.loads(path.read_text())
-        if all(s in d["values"][n] for n, *_ in spec.wanted for s in stations) or d.get("missing"):
+        stale = spec.source in REEXTRACT_V1_SOURCES and d.get("extract_version", 1) < EXTRACT_VERSION
+        if d.get("missing") or (not stale and all(s in d["values"][n] for n, *_ in spec.wanted for s in stations)):
             client._bump("cache_hits")
             return None if d.get("missing") else d
     import eccodes
@@ -208,6 +248,9 @@ def extract_message(client: CachedClient, spec: MessageSpec, grid: GridIndex, st
         with _ECCODES_LOCK:
             gid = eccodes.codes_new_from_message(blob[a:b])
             try:
+                alt_rows = int(eccodes.codes_get(gid, "alternativeRowScanning"))
+                if alt_rows:
+                    eccodes.codes_set(gid, "swapScanningAlternativeRows", 1)  # standard order for values
                 pts = grid.lookup(gid)
                 vals = eccodes.codes_get_values(gid)
                 short = eccodes.codes_get(gid, "shortName")
@@ -216,6 +259,7 @@ def extract_message(client: CachedClient, spec: MessageSpec, grid: GridIndex, st
             finally:
                 eccodes.codes_release(gid)
     d = {"s3_key": spec.s3_key, "range": rng, "bytes": len(blob), "last_modified": last_mod, "values": values,
+         "extract_version": EXTRACT_VERSION,
          "idx_lines": [f"{rec['n']}:{rec['start']}:{rec['var']}:{rec['level']}:{rec['fcst']}:{rec['tail']}"
                        for _, rec in sel]}
     _atomic_write(path, json.dumps(d, sort_keys=True).encode())
@@ -228,7 +272,7 @@ def rows_from_message(spec: MessageSpec, d: dict, stations: list[str]) -> list[N
     for name, *_ in spec.wanted:
         for s in stations:
             out.append(NwpPointForecast(
-                source=spec.source, member="det", station_id=s, init_ts=spec.init_ts, fxx=spec.fxx,
+                source=spec.source, member=spec.member, station_id=s, init_ts=spec.init_ts, fxx=spec.fxx,
                 valid_ts=spec.init_ts + dt.timedelta(hours=spec.fxx), var=name, level=LEVEL_2M, quantile=None,
                 value=d["values"][name][s], s3_key=spec.s3_key, s3_last_modified_ts=lm,
                 publish_lag_s=PUBLISH_LAG_SECONDS[spec.source],
@@ -238,16 +282,17 @@ def rows_from_message(spec: MessageSpec, d: dict, stations: list[str]) -> list[N
 
 
 def collect_nwp(
-    client: CachedClient, cities: list[City], days: list[dt.date], workers: int = 16
+    client: CachedClient, cities: list[City], days: list[dt.date], workers: int = 32
 ) -> tuple[list[NwpPointForecast], dict]:
     specs: dict[str, MessageSpec] = {}
     for d in days:
-        for s in hrrr_specs(d) + nbm_specs(d):
+        for s in hrrr_specs(d) + nbm_specs(d) + gefs_specs(d):
             specs.setdefault(s.cache_key, s)  # NBM D-1 12Z etc. are shared between days
     grid = GridIndex(cities, client.cache_path("nwp"))
     stations = [c.station_id for c in cities]
     rows: list[NwpPointForecast] = []
-    stats = {"messages_planned": len(specs), "messages_ok": 0, "messages_missing": 0, "range_bytes": 0}
+    stats = {"messages_planned": len(specs), "messages_ok": 0, "messages_missing": 0, "range_bytes": 0,
+             "by_source": {}}
     ordered = [specs[k] for k in sorted(specs)]
     with cf.ThreadPoolExecutor(workers) as ex:
         for spec, d in zip(ordered, ex.map(lambda s: extract_message(client, s, grid, stations), ordered)):
@@ -257,5 +302,7 @@ def collect_nwp(
                 continue
             stats["messages_ok"] += 1
             stats["range_bytes"] += int(d.get("bytes", 0))
+            k = spec.source if spec.member == "det" else f"{spec.source}_{spec.member}"
+            stats["by_source"][k] = stats["by_source"].get(k, 0) + 1
             rows += rows_from_message(spec, d, stations)
     return rows, stats

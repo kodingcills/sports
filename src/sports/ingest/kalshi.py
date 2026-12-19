@@ -27,6 +27,7 @@ import concurrent.futures as cf
 import datetime as dt
 import json
 import logging
+import re
 from decimal import Decimal
 from typing import Any, Iterable
 
@@ -79,8 +80,43 @@ def list_series_markets(client: CachedClient, series: str, tier: str) -> list[di
             return out
 
 
+_SUB_BETWEEN = re.compile(r"^(-?\d+)° to (-?\d+)°$")
+_SUB_ABOVE = re.compile(r"^(-?\d+)° or above$")
+_SUB_BELOW = re.compile(r"^(-?\d+)° or below$")
+
+
+def strike_from_subtitle(ticker: str, yes_sub_title: str | None) -> tuple[str, float | None, float | None]:
+    """(strike_type, floor_strike, cap_strike) from ``yes_sub_title`` when the API leaves them null.
+
+    Observed on 125 event-days of Jan-Feb 2025 (one market per event, always
+    the YES market). Same semantics as the API fields (SPEC 4.3): "70° to 71°"
+    -> between 70..71; "84° or above" -> greater, floor 83 (YES iff R >= 84);
+    "53° or below" -> less, cap 54 (YES iff R <= 53). The ticker's strike code
+    must agree (B70.5, T83, T54), otherwise this raises.
+    """
+    t = (yes_sub_title or "").strip()
+    code = ticker.rsplit("-", 1)[1]
+    if m := _SUB_BETWEEN.match(t):
+        lo, hi = int(m.group(1)), int(m.group(2))
+        out, want = ("between", float(lo), float(hi)), f"B{(lo + hi) / 2:g}"
+    elif m := _SUB_ABOVE.match(t):
+        f = int(m.group(1)) - 1
+        out, want = ("greater", float(f), None), f"T{f}"
+    elif m := _SUB_BELOW.match(t):
+        c = int(m.group(1)) + 1
+        out, want = ("less", None, float(c)), f"T{c}"
+    else:
+        raise ValueError(f"{ticker}: cannot parse yes_sub_title {yes_sub_title!r}")
+    if code != want:
+        raise ValueError(f"{ticker}: subtitle {yes_sub_title!r} implies strike code {want}, ticker has {code}")
+    return out
+
+
 def market_row(m: dict, tier: str) -> KalshiMarket:
     """Validated ``KalshiMarket`` from an API market object."""
+    if not m.get("strike_type") and m.get("floor_strike") is None and m.get("cap_strike") is None:
+        st, fl, cp = strike_from_subtitle(m["ticker"], m.get("yes_sub_title"))
+        m = {**m, "strike_type": st, "floor_strike": fl, "cap_strike": cp}
     return KalshiMarket(
         ticker=m["ticker"],
         event_ticker=m["event_ticker"],

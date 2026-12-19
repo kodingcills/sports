@@ -55,3 +55,6 @@ data/
 *.duckdb.wal
 *.parquet
 *.grib2
+
+# Library training artefacts
+catboost_info/

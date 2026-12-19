@@ -1,8 +1,10 @@
 # Kalshi Weather Calibration Benchmark — v1 Specification
 
 Status: v1, synthesized from three probes run 2026-12-19, plus the Milestone 1
-pipeline (section 10). Decided policies: Gate G2 = pre-settlement CLI match (section 7);
-default taker-fee rounding = whole cent (section 4.5).
+pipeline (section 10) and the Milestone 2 multi-year store, feature store and
+hybrid arena (section 11). Decided policies: Gate G2 = pre-settlement CLI match
+(section 7); default taker-fee rounding = whole cent (section 4.5); observation
+availability lags HFMETAR 15 min, METAR/SPECI 25 min (section 4.6, Milestone 2).
 
 | Probe | Path | Scope |
 |---|---|---|
@@ -151,7 +153,7 @@ qmd 2024-04-15 was written 27.91 h late.
 | Source | p50 min | p95 min | p99 min | **p99 + 10 min** | `PUBLISH_LAG_SECONDS` | v1 input |
 |---|---|---|---|---|---|---|
 | HRRR sfc | 66.3 | 94.3 | 97.8 | **107.8** | 6468 | yes |
-| GEFS 0.25° (last member) | 237.4 | 250.2 | 253.0 | **263.0** | 15780 | yes |
+| GEFS 0.25° (last member) | 237.4 | 250.2 | 253.0 | **263.0** | 15780 | yes (Milestone 2: `geavg`/`gespr` TMAX) |
 | NBM core | 94.6 | 102.0 | 229.2 | **239.2** | 14352 | yes |
 | NBM qmd | 447.4 | 481.7 | 514.1 | **524.1** | 31446 | yes |
 | RRFS 3 km CONUS | 119.2 | 156.0 | 159.7 | **169.7** | 10182 | yes |
@@ -280,7 +282,15 @@ round_up: "rounds up such that the fee + positionCost is rounded to a centicent"
   values at whole °C; after it, 0 of 600. Over the whole slice one event-day
   still has a label below `nws_round(M_t)`: KXHIGHNY-26NOV13 (hourly METAR
   T-group max 48.0 °F, 17:00 DSM 52 °F, preliminary CLI 52, final CLI 47,
-  Kalshi settled 47), a source-data disagreement, not a parsing error.
+  Kalshi settled 47), a source-data disagreement, not a parsing error. On the Milestone-2 store (3,639 labelled
+  event-days, 2024-12-19..2026-12-18) there are 8 such event-days (0.22%), all
+  inspected and all source disagreements: DSM max spikes at odd hours that the
+  CLI excluded (KXHIGHCHI-25OCT09: DSM 75 °F at 08:53 LST vs T-groups/CLI 63;
+  KXHIGHMIA-25NOV11; KXHIGHCHI-25AUG20; KXHIGHMIA-25DEC30), sensor readings
+  rejected after the fact (KXHIGHNY-24DEC29: final DSM max missing, CLI 60 vs
+  T-groups 68–69 °F), and CLI-vs-observation disagreements (KXHIGHNY-26NOV13,
+  KXHIGHNY-26AUG27, KXHIGHNY-25DEC03). They stay in the scored set
+  (`tests/test_real_data_leakage.py`, `KNOWN_LABEL_BELOW_RUNNING_MAX`).
 * **1-min / 5-min ASOS** (`asos1min.py`): whole °F only, latest record
   ~5.5–5.6 days behind query time. **Offline backfill/validation only**:
   `available_at_ts ≥ obs day + 6 days`, never used in live snapshots.
@@ -289,16 +299,29 @@ round_up: "rounds up such that the fee + positionCost is rounded to a centicent"
 * IEM latency snapshot (one query, 15:17 UTC): latest METAR 24–26 min old,
   latest HFMETAR 32 min old. This is one snapshot, not a lag distribution; the
   ingester must set `available_at_ts` per row (see §9).
-* **Observation availability (Milestone 1, conservative defaults):**
-  `available_at_ts = obs_ts + lag`, with **METAR/SPECI 90 min** and **HFMETAR
-  120 min** (`schemas.OBS_AVAILABILITY_LAG` = ceiling 60/60/90 min + 30 min
-  safety). These are deliberately conservative ceilings, not measured maxima.
-  Every observation collected is below them: probe 2 (newest METAR 24.4–26.4
-  min, HFMETAR 32.4 min old); a sampling run on 2026-12-19 16:12–16:51 UTC
-  (newest-row age up to 43.7 min for METAR, which includes the hourly
-  cadence, and 40.7 min for HFMETAR; 11 HFMETAR first-seen arrivals with
-  latency ≤ 23.8 min). The ingester enforces the exact lag on every row
-  (tested on the real store). A longer latency study could tighten them (§9).
+* **Observation availability — Milestone 2 (current):** `available_at_ts = obs_ts + lag` with
+  **HFMETAR 15 min (900 s)** and **METAR/SPECI 25 min (1,500 s)**
+  (`schemas.OBS_AVAILABILITY_LAG`; the ingester enforces the exact lag on every
+  row, tested on the real store).
+  * *Why:* Milestone 1 used conservative ceilings (METAR/SPECI 90 min, HFMETAR
+    120 min), which delayed every observation by 1.5–2 h relative to what the
+    market sees and handicapped every weather model at the decision times that
+    matter most (intraday). Milestone 2 models a near-live feed.
+  * *Evidence (all observed samples, no new study):* probe 2 (one query,
+    2026-12-19 15:17 UTC): newest hourly METAR 24.4–26.4 min old, newest
+    HFMETAR 32.4 min old; Milestone-1 live sampler (2026-12-19 16:12–16:51 UTC):
+    11 HFMETAR first-seen arrivals at IEM with latency ≤ 23.8 min, newest-row
+    age up to 43.7 min (METAR, includes the hourly cadence) and 40.7 min
+    (HFMETAR).
+  * *Caveat, stated plainly:* 25 min for METAR/SPECI matches the newest-METAR
+    age observed. **15 min for HFMETAR is below the largest first-seen IEM
+    latency the sampler saw (23.8 min)**, so for HFMETAR it is an assumption
+    that the live feed is faster than IEM polling, not a measured ceiling. Any
+    HFMETAR row that in reality arrived 15–24 min after `obs_ts` is used up to
+    9 min early. The Milestone-1 values are kept as
+    `schemas.M1_OBS_AVAILABILITY_LAG` for sensitivity reruns.
+  * *Milestone 1 (superseded):* METAR/SPECI 90 min, HFMETAR 120 min
+    (ceiling 60/60/90 min + 30 min safety).
 * DSM: whole °F (`471440/` = 47 at 14:40), intraday intermediates exist;
   issuance time only via `fmt=zip` filenames or `afos/list.json` `entered`
   (`fmt=text` strips headers for LGA/MDW/MIA).
@@ -395,6 +418,9 @@ P3 timing (one synthetic fold, 10,000 × 60): every rung fits in ≤ 2.2 s, so
 compute does not constrain the ladder. These numbers describe P3's synthetic
 data, not weather skill.
 
+Milestone 2 implements rungs 2–4 plus a stacked rung 5 as the hybrid arena
+(§11.4); every rung is scored on the same out-of-sample snapshots.
+
 ---
 
 ## 7. Verification gates
@@ -451,7 +477,7 @@ From P2:
 
 10. [UNVERIFIED] Isolated single-day `LastModified` rewrites between monthly samples (the every-day scan did not complete). Irrelevant to availability, which never uses `LastModified`.
 11. [UNVERIFIED] Whether rewritten HRRR ≤ 2020-06 objects are byte-identical to the originals.
-12. [UNVERIFIED] IEM METAR/HFMETAR revision after first ingest and the full IEM ingest-lag distribution. Milestone 1 uses conservative ceilings (METAR/SPECI 90 min, HFMETAR 120 min, §4.6) above every sample taken (≤ 43.7 min newest-row age; ≤ 23.8 min first-seen HFMETAR latency over ~40 min of sampling); a multi-day study could tighten them.
+12. [UNVERIFIED] IEM METAR/HFMETAR revision after first ingest and the full IEM ingest-lag distribution. Milestone 2 uses near-live lags (METAR/SPECI 25 min, HFMETAR 15 min, §4.6); the HFMETAR value is below the largest first-seen latency sampled (23.8 min over ~40 min of sampling). A multi-day latency study (ideally against a faster feed than IEM) is still open.
 13. [UNVERIFIED] DSM archive depth before 2025 for LGA/MDW/MIA.
 14. [UNVERIFIED] Whether KNYC 1-min gaps (0 rows on 2023-12-15) are systematic.
 15. [UNVERIFIED] Whether RRFS replaces HRRR later (both live as of 2026-12-19).
@@ -532,6 +558,8 @@ dates 2026-09-20 to 2026-12-18 (crosses the 2026-10-24T00:00Z historical cutoff)
     adjacent `TMAX … ens std dev` message (one range, ~4 MB): cycles D−1 12Z
     (f036), D 00Z (f024), D 06Z (f018), D 12Z (f012). NBM is used instead of
     GEFS because it ships a spread in a single message (GEFS needs 31 members).
+    (Milestone 2 adds GEFS mean/spread files and 3-hourly HRRR cycles, §11.2,
+    and corrects the NBM row-scanning bug that affected KMDW here.)
   * `available_at_ts = init_ts + PUBLISH_LAG_SECONDS[source]`; the range
     response's `Last-Modified` is stored as audit only.
 
@@ -587,3 +615,167 @@ predictions), and G4 (clean tree unless `--allow-dirty`, which is recorded in
 the config). Only if all pass are `scorecard_runs` (one row per model) and
 `model_predictions` written. `dataset_sha256` hashes the content of the input
 tables (not the DuckDB file, which changes when results are written).
+
+---
+
+## 11. Milestone 2: multi-year store, feature store, hybrid arena
+
+### 11.1 Ingestion at scale (`python -m sports.ingest`)
+
+```
+uv run python -m sports.ingest --cities NY CHI MIA AUS DEN \
+    --start-date <START> --end-date 2026-12-18 --db data/sports.duckdb --summary-json data/ingest_summary.json
+uv run python -m sports.arena --db data/sports.duckdb --report reports/milestone-2-hybrid-arena.md
+uv run pytest
+```
+
+The three source groups (Kalshi, IEM, NOAA NODD) run concurrently (different
+hosts), each with its own rate limit, against the same on-disk cache as
+Milestone 1. IEM ASOS and AFOS requests are split at calendar-quarter starts
+(`iem.quarter_chunks`), so interior chunks are reused when the slice is
+extended; Kalshi candles are cached per market and NWP point values per GRIB
+message. Extending the slice therefore only fetches the new dates.
+
+**Measured cold-cache throughput (2026-12-19, this machine):**
+
+| Source | Requests | Volume | Wall clock | Rate / limit |
+|---|---|---|---|---|
+| Kalshi historical candles (`/historical/markets/{t}/candlesticks`) | 19,085 (8,250 for 2025-12-19..2026-12-18, then 10,835 for 2024-12-19..2025-12-18; 1,105 more were already cached: 990 by Milestone 1, 115 by the benchmark) | 218.8 MB | 83 min 42 s (2,171 s + 2,851 s) | 3.80 calls/s sustained, 0 retries |
+| NOAA NODD HRRR + NBM + GEFS (730 days) | 122,476 (64,240 GRIB messages + idx) | 72.7 GB byte ranges | 22 min 50 s | 48 connections, 0 retries |
+| IEM ASOS (METAR/SPECI/HFMETAR) + AFOS (CLI/DSM), 2 years | 216 | 134 MB | 9 min 22 s | 0.4 req/s, 0 retries |
+
+* **Kalshi is the bottleneck.** Every historical-tier candle call costs 50
+  tokens (`x-ratelimit-cost: 50`) from a 600-token bucket
+  (`x-ratelimit-limit: 600`) that refills at ~200 tokens/s, independent of the
+  requested window or interval (measured: 60-min/2-day, 60-min/3-h, 1440-min
+  and 1-min windows all cost 50). The sustained ceiling is therefore ~4 calls/s;
+  a 20 req/s burst got 51 × 200 and 149 × 429 in 10 s. There is no batch or
+  event-level candle endpoint for the historical tier (`/historical/markets/candlesticks`
+  and event candlesticks return 404 / empty for settled-before-cutoff markets).
+  The ingester runs at `pipeline.KALSHI_CANDLE_RATE = 3.8` calls/s and honours
+  `x-ratelimit-reset` on a 429. One year of the 5 series is ~9,240 historical
+  markets (~40 min cold); two years ~20,200 (~89 min cold).
+* Decision rule applied (task brief): two years would take > 25 min cold, so
+  the guaranteed target was one full year (2025-12-19..2026-12-18), fetched
+  first (36 min). The earlier year was then fetched in the background while the
+  feature store and models were built; it completed with 0 retries, so the
+  Milestone-2 store holds the full 730 days (2024-12-19..2026-12-18,
+  `ingest_meta.slice`). With a warm cache the 730-day ingest itself is a few
+  minutes (table writes and snapshot features only).
+* Additional cold-cache cost after the NBM fix (below): re-extracting 2,920
+  NBM messages took 1,049 s (10.3 GB, 1 retry); `swapScanningAlternativeRows`
+  makes each NBM decode ~4× slower.
+
+### 11.2 NWP pulled (`noaa.py`)
+
+| Product | Files per climate date D | Variable | `available_at_ts` |
+|---|---|---|---|
+| HRRR | cycles 00, 03, …, 21Z on D (off-synoptic cycles to f18), valid 15Z..00Z: 68 messages | `TMP:2 m` | `init + 6,468 s` |
+| NBM core | D−1 12Z, D 00/06/12Z: 4 messages | `TMAX:2 m` + `ens std dev` (12Z–00Z) | `init + 14,352 s` |
+| GEFS 0.25° | D−1 18Z, D 00/06/12Z × windows ending 18Z and 00Z × {`geavg` mean, `gespr` spread}: 16 messages | `TMAX:2 m` 6-h max | `init + 15,780 s` |
+
+GEFS quantiles/skewness would need all 31 member files per lead and are not
+pulled. Rows carry `member = det | mean | spread`.
+
+**Correction (Milestone 2): NBM alternative row scanning.** NBM core GRIB2
+messages use boustrophedon storage (`scanningMode = 80`,
+`alternativeRowScanning = 1`): every odd grid row is stored right-to-left,
+while the lat/lon iterator behind `codes_grib_find_nearest` assumes standard
+order. Milestone 1 (extraction version 1) therefore read stations on odd grid
+rows from a mirrored column. Only KMDW is on an odd row (row 857 of the
+2,345 × 1,597 grid; NYC 860, MIA 170, AUS 332, DEN 774): its NBM TMAX had a
+6–15 °F monthly MAE against the CLI high (other stations 1–3 °F), e.g.
+2025-12-19 NBM 49.2 °F vs CLI 24 °F, and the Milestone-1 EMOS used those KMDW
+values. Version 2 sets `swapScanningAlternativeRows = 1` before reading values
+(KMDW then reads 25.0 °F that day) and re-extracts every cached version-1 NBM
+message (`noaa.EXTRACT_VERSION`, `REEXTRACT_V1_SOURCES`). HRRR
+(`scanningMode = 64`) and GEFS (`0`) do not use alternative rows.
+`tests/test_real_data_arena.py` checks that NBM, HRRR and GEFS each stay within
+5 °F MAE of the label at every station.
+
+**Correction (Milestone 2 development): GEFS feature assembly.** A first
+version pivoted GEFS windows on absolute `valid_ts`, which differs between
+events, so `gefs_mean_f` came out all-NaN on the multi-event store; it now
+pivots on the window position relative to the climate date. Found by the
+real-data feature tests before any official run.
+
+### 11.3 Feature store (`src/sports/features/store.py`)
+
+`build_features(con)` returns one row per market snapshot. Every source is read
+through `available_at_ts <= as_of_ts`; nothing is aggregated across snapshots;
+METAR weather groups are parsed from each row's own `raw_text`
+(`metar.parse_metar_weather`), so no derived table escapes the G1 perturbation.
+
+* **NWP:** NBM mean/spread and jump vs the previous NBM cycle; HRRR composite
+  day max and remaining max (§10.3), latest-cycle max, afternoon trajectory
+  (valid 18Z/21Z/00Z) and 18→21Z slope, **cycle-to-cycle jump** (latest cycle
+  minus the cycle 6 h earlier, over the valid hours both cover); GEFS mean and
+  spread of the 12Z–00Z TMAX (max of the two 6-h windows) and its 6-h jump;
+  HRRR − NBM, GEFS − NBM, across-model mean/std, |HRRR − NBM| / NBM sd, GEFS
+  spread / NBM sd; forecast upside over `M_t`; age of the newest HRRR/NBM/GEFS
+  input (time since its `available_at_ts`).
+* **Intraday physics:** `M_t` (§4.6 rule), current temperature (newest
+  T-group), 1-h and 3-h heating rates (hourly T-groups, ±20/±30 min matching),
+  dew point and depression, wind speed/gust, sin/cos direction, onshore flag and
+  component (KNYC 130–230°, KMDW 30–130°, KMIA 60–160°, ≥ 3 kt), sky-cover
+  fraction (okta midpoints), HRRR nowcast error (obs − HRRR at the current
+  hour), hours to a fixed 15:00 LST climatological peak, sin/cos day of year,
+  distance from `M_t` to the next/previous whole-°F rounding cliff.
+* **Kalshi microstructure:** bid, ask, raw mid, spread, one-sided flag,
+  normalised microprice (§1 rule), 1-h and 3-h momentum (the same rule
+  evaluated with candles available at as_of − 1 h / − 3 h), candle volume and
+  open interest, bracket-sum overround (Σ ask − 1, Σ mid − 1), market-implied
+  mean/std (bracket centres; open tails at edge ∓ 1 °F), NWP − market mean,
+  bracket position relative to market/NWP/`M_t`, and a "dead bracket" flag
+  (top edge ≤ `M_t`).
+
+### 11.4 Hybrid arena (`src/sports/models/`, `src/sports/backtest/arena*.py`)
+
+| Model | Rung | Definition |
+|---|---|---|
+| `market` | 1 | normalised candle mid (§1) |
+| `emos_plus` | 2 | §10.4 EMOS mixture with richer `mu`/`sigma`/`p_already_set` inputs (NBM, HRRR, GEFS, cycle jumps, nowcast error, physics) |
+| `lgbm_direct` | 3 | LightGBM binary per bracket, weather + bracket features only, simplex-normalised |
+| `lgbm_residual` | 3 | LightGBM with `init_score = logit p_market`: `logit p = logit p_market + f(weather, microstructure)`, simplex-normalised |
+| `catboost_residual` | 3 | CatBoost oblivious trees, `baseline = logit p_market`, city and decision hour as categorical features |
+| `mlx_dist_net` | 4 | MLX MLP on `Device(gpu, 0)`: censored-normal distribution head (EMOS mixture) + per-bracket residual head, `z = α log p_market + β log p_dist + c`, softmax; loss CE + RPS + 0.3 × CE(p_dist) |
+| `hybrid_stack` | 5 | out-of-fold log-linear pool of all six, weights per decision hour, ridge to the market (Dirichlet calibration without class biases; temperature nested) |
+
+**Walk-forward (identical for every model):** weekly blocks from
+`base_start = data_start + warm-up` (60 days for a one-year slice, 90 days
+for ≥ 600 days); training rows `climate_date < block_start − 1 day`
+(asserted per block), labels = first non-preliminary CLI known at
+`block_start 00:00 UTC`. Iteration/epoch counts come from early stopping on the
+latest 15% of each block's training dates, then a refit on the whole block
+fold. The stack starts `meta_warmup` (42 / 56 days) after `base_start` on the
+same grid and trains on base predictions that were themselves out of fold.
+Every model is scored on the same snapshots (§1 common set, window
+`[stack_start, end]`). Seeds and thread counts are fixed; blocks run in
+parallel processes and their results do not depend on the process layout.
+
+### 11.5 Bar 2 extensions (`arena_score.py`)
+
+* Flat: the §1 rule for every arena model at θ ∈ {0.02, 0.05, 0.08, 0.10},
+  whole cent (default) and centicent fees.
+* Selective (fresh two-sided quotes only): a **pre-registered** configuration
+  (θ = 0.05, spread ≤ $0.05, all hours, 0.25 × Kelly, $1,000 notional bankroll
+  not compounded, ≤ $50 cost per event snapshot) on the whole window and the
+  test half; and a **validation-selected** configuration: a 168-point grid
+  scored on the first half of the scored dates, best validation net P&L
+  (≥ 30 trades) reported on the second half only.
+* Maker sensitivity (diagnostic only): midpoint fill, zero fee, two-sided
+  quotes, 1 contract; ignores queue position and adverse selection.
+* Money: integer units of $1/20,000 (half-centicents), so two-sided midpoints
+  and every fee are exact; the flat selective path reproduces the Milestone-1
+  Decimal simulator exactly (tested).
+
+### 11.6 Gates
+
+G1 runs on the real store over the feature store **and** the whole arena: copy
+the store, drop snapshots after the cutoff (default `stack_start + 10 days`,
+23:00 UTC), randomise or delete every later row of the five point-in-time
+tables (3 trials); the digest of all features, the market microprice, every
+base model's walk-forward predictions and the stack's predictions must not
+change. `tests/test_real_data_arena.py` repeats it on a short fold grid and
+adds negative controls (observations by `obs_ts`, candles by period start,
+GEFS by `init_ts`). G2–G4 are unchanged.

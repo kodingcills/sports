@@ -29,6 +29,29 @@ CUTOFF = dt.datetime(2026, 10, 23, 23, 0, tzinfo=UTC)  # inside the evaluation w
 
 pytestmark = pytest.mark.skipif(not DB.exists(), reason="data/sports.duckdb not built (python -m sports.ingest)")
 
+KNOWN_LABEL_BELOW_RUNNING_MAX = frozenset({
+    # KNYC hourly METAR T-groups reach 48.0 F and the 17:00 DSM says 52 F; final CLI (and Kalshi) 47 F.
+    "KXHIGHNY-26NOV13",
+    # KNYC 19:51Z METAR T-group 26.7 C (80.06 F) in heavy rain, preliminary CLI 81 and DSM 81; final CLI and
+    # Kalshi 77 F.
+    "KXHIGHNY-26AUG27",
+    # KMIA 16:00 LST intermediate DSM says 70 F; every hourly T-group peaks at 20.0 C (68.0 F); final CLI 68 F and
+    # Kalshi's winning bracket is "68 or below".
+    "KXHIGHMIA-25DEC30",
+    # KMDW every DSM (incl. final) says 75 F at 08:53 LST; T-groups peak at 63.0 F; the DSM daytime group, the CLI
+    # and Kalshi say 63 (sensor spike excluded from the CLI).
+    "KXHIGHCHI-25OCT09",
+    # KMIA DSM says 77 F at 06:01 LST; DSM daytime group, T-groups (68.0 F) and CLI say 68.
+    "KXHIGHMIA-25NOV11",
+    # KMDW DSM says 79 F at 08:13 LST; T-groups peak at 77.0 F; preliminary CLI 79 then 77; final CLI 77.
+    "KXHIGHCHI-25AUG20",
+    # KNYC intermediate DSMs say 72 F and T-groups reach 68-69 F, but the final DSM blanks the max (M/M//M/) and the
+    # CLI says 60 (the day's sensor readings were evidently rejected).
+    "KXHIGHNY-24DEC29",
+    # KNYC in-day 6-hour max group 41.0 F and DSM 41; first final CLI 40, revised to 41 the next afternoon.
+    "KXHIGHNY-25DEC03",
+})
+
 
 @pytest.fixture(scope="module")
 def store(tmp_path_factory):
@@ -147,6 +170,8 @@ def test_hfmetar_tgroups_are_whole_degree_c_and_running_max_is_consistent_with_l
     m = m[m["running_max_f"].notna()]
     below = m[m["label_f"] < m["running_max_f"].map(lambda v: nws_round(v))]
     assert len(m) > 1000
-    # One known source-data anomaly: on 2026-11-13 KNYC hourly METAR T-groups reach 48.0 F and the 17:00 DSM
-    # says 52 F, but the final CLI (and Kalshi's settlement) is 47 F. Every other snapshot is consistent.
-    assert set(below["event_ticker"]) <= {"KXHIGHNY-26NOV13"}
+    # Known source-data disagreements (the final CLI, which Kalshi settled on, is below an earlier official
+    # product or observation); each was inspected, none is a parsing error, and all stay in the scored set.
+    found = frozenset(below["event_ticker"])
+    assert found <= KNOWN_LABEL_BELOW_RUNNING_MAX, sorted(found - KNOWN_LABEL_BELOW_RUNNING_MAX)
+    assert len(found) <= 0.002 * lab["event_ticker"].nunique() + 1

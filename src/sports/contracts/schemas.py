@@ -30,9 +30,8 @@ from .metar import HFMETAR_ABSENT_STATIONS
 __all__ = [
     "ASOS_MINUTE_MIN_DELAY",
     "OBS_AVAILABILITY_LAG",
-    "OBS_LAG_CEILING_MIN",
-    "OBS_OBSERVED_MAX_AGE_MIN",
-    "OBS_SAFETY_MIN",
+    "OBS_LAG_MIN",
+    "M1_OBS_AVAILABILITY_LAG",
     "PUBLISH_LAG_SAFETY_MIN",
     "PUBLISH_LAG_OBSERVED_P99_MIN",
     "PUBLISH_LAG_SECONDS",
@@ -92,23 +91,25 @@ NwpSource = Literal["HRRR", "GEFS", "NBM_CORE", "NBM_QMD", "RRFS", "AIGFS", "AIG
 ASOS_MINUTE_MIN_DELAY = dt.timedelta(days=6)
 
 # --------------------------------------------------------------------------
-# Observation availability (IEM ingest). IEM exposes no per-row ingest time,
-# so available_at_ts = obs_ts + a conservative lag ceiling. Evidence (all
-# smaller than the ceilings): probe 2 evidence/04_iem_recent_latency.csv (one
-# query, 2026-12-19 15:17 UTC: newest METAR 24.4-26.4 min old, newest HFMETAR
-# 32.4 min old); Milestone-1 sampling on 2026-12-19 16:12-16:51 UTC (newest-row
-# age up to 43.7 min METAR, which includes the hourly cadence, and 40.7 min
-# HFMETAR; 11 HFMETAR first-seen arrivals with latency <= 23.8 min). The
-# ceilings are conservative defaults, not measured maxima; a longer latency
-# study is open (SPEC 9). The ingester enforces
+# Observation availability. IEM exposes no per-row ingest time, so
+# available_at_ts = obs_ts + a fixed per-kind lag; the ingester enforces
 # available_at_ts - obs_ts == OBS_AVAILABILITY_LAG[report_kind] exactly.
+#
+# Milestone 2 (SPEC 4.6): near-live lags, HFMETAR 15 min (900 s) and
+# METAR/SPECI 25 min (1500 s), replacing the Milestone-1 ceilings of 120 min
+# and 90 min. Evidence from the Milestone-1 live sampler (2026-12-19
+# 16:12-16:51 UTC) and probe 2 (evidence/04_iem_*; one query at 15:17 UTC):
+# newest hourly METAR 24.4-26.4 min old at query time; 11 HFMETAR first-seen
+# arrivals at IEM with latency <= 23.8 min. These lags model a near-live feed:
+# 25 min matches the newest-METAR age, while 15 min is BELOW the largest
+# HFMETAR first-seen latency observed through IEM (23.8 min), so for HFMETAR it
+# is an assumption about feed speed, not a measured ceiling (SPEC 9, item 12).
 # --------------------------------------------------------------------------
-OBS_SAFETY_MIN = 30
-OBS_LAG_CEILING_MIN: dict[str, int] = {"METAR": 60, "SPECI": 60, "HFMETAR": 90}  # before the safety margin
-OBS_OBSERVED_MAX_AGE_MIN = OBS_LAG_CEILING_MIN  # backward-compatible name (values are ceilings, not observations)
-OBS_AVAILABILITY_LAG: dict[str, dt.timedelta] = {
-    k: dt.timedelta(minutes=v + OBS_SAFETY_MIN) for k, v in OBS_LAG_CEILING_MIN.items()
-}
+OBS_LAG_MIN: dict[str, int] = {"METAR": 25, "SPECI": 25, "HFMETAR": 15}
+OBS_AVAILABILITY_LAG: dict[str, dt.timedelta] = {k: dt.timedelta(minutes=v) for k, v in OBS_LAG_MIN.items()}
+# Milestone-1 values, kept for the record and for lag-sensitivity reruns.
+M1_OBS_AVAILABILITY_LAG: dict[str, dt.timedelta] = {
+    "METAR": dt.timedelta(minutes=90), "SPECI": dt.timedelta(minutes=90), "HFMETAR": dt.timedelta(minutes=120)}
 
 
 # --------------------------------------------------------------------------
@@ -553,7 +554,7 @@ class ModelPrediction(_Row):
     snapshot_id: str
     market_ticker: str
     model_name: str
-    baseline_rung: Literal[1, 2, 3, 4]  # 1 market, 2 EMOS, 3 GBDT, 4 MLX
+    baseline_rung: Literal[1, 2, 3, 4, 5]  # 1 market, 2 EMOS, 3 GBDT, 4 MLX, 5 hybrid stack
     p_yes: Prob
     family: Literal["normal", "skewnormal"] | None = None
     loc_f: Finite | None = None
@@ -573,7 +574,7 @@ class ScorecardRun(_Row):
     config_sha256: Sha256
     created_at: UtcTs
     model_name: str
-    baseline_rung: Literal[1, 2, 3, 4]
+    baseline_rung: Literal[1, 2, 3, 4, 5]
     n_events: int = Field(ge=0)
     n_markets: int = Field(ge=0)
     brier: Finite
@@ -760,7 +761,7 @@ _DDL: dict[str, str] = {
         snapshot_id VARCHAR NOT NULL,
         market_ticker VARCHAR NOT NULL,
         model_name VARCHAR NOT NULL,
-        baseline_rung INTEGER NOT NULL CHECK (baseline_rung BETWEEN 1 AND 4),
+        baseline_rung INTEGER NOT NULL CHECK (baseline_rung BETWEEN 1 AND 5),
         p_yes DOUBLE NOT NULL CHECK (p_yes >= 0 AND p_yes <= 1),
         family VARCHAR CHECK (family IN ('normal','skewnormal')),
         loc_f DOUBLE,

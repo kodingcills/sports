@@ -116,7 +116,9 @@ class CachedClient:
             last = r
             if r.status_code == 429 or r.status_code >= 500:
                 self._bump("retries")
-                ra = r.headers.get("Retry-After")
+                # Kalshi sends x-ratelimit-reset (seconds until the token bucket refills);
+                # other hosts may send Retry-After; otherwise exponential backoff.
+                ra = r.headers.get("Retry-After") or r.headers.get("x-ratelimit-reset")
                 wait = float(ra) if ra and ra.replace(".", "", 1).isdigit() else min(60.0, 2.0 * 2**attempt)
                 self.limiter.penalize(wait)
                 time.sleep(wait)

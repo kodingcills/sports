@@ -174,10 +174,10 @@ def test_idx_selection_hrrr_and_nbm_spread_are_one_adjacent_range():
 def test_nwp_specs_cover_afternoon_and_rows_use_publish_lag_not_last_modified():
     day = dt.date(2026, 11, 15)
     h = noaa.hrrr_specs(day)
-    assert len(h) == 27
+    assert len(h) == 68  # Milestone 2: 3-hourly cycles (Milestone 1: 27 from 06/12/18Z)
     valid = {s.init_ts + dt.timedelta(hours=s.fxx) for s in h}
     assert valid == {dt.datetime(2026, 11, 15, 15, tzinfo=UTC) + dt.timedelta(hours=k) for k in range(10)}
-    assert {s.init_ts.hour for s in h} == {6, 12, 18}
+    assert {s.init_ts.hour for s in h} == {0, 3, 6, 9, 12, 15, 18, 21}
     n = noaa.nbm_specs(day)
     assert [(s.init_ts, s.fxx) for s in n] == [
         (dt.datetime(2026, 11, 14, 12, tzinfo=UTC), 36), (dt.datetime(2026, 11, 15, 0, tzinfo=UTC), 24),
