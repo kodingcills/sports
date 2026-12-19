@@ -1,0 +1,61 @@
+Package            Version
+------------------ ----------
+annotated-types    0.8.0
+catboost           1.2.10
+certifi            2026.11.20
+charset-normalizer 3.5.3
+contourpy          1.4.0
+cycler             0.12.1
+duckdb             2.0.1
+fonttools          4.69.1
+graphviz           0.21
+hypothesis         6.177.1
+idna               3.22
+iniconfig          2.3.1
+kiwisolver         1.5.1
+lightgbm           4.7.0
+matplotlib         3.11.2
+mlx                0.33.0
+mlx-metal          0.33.0
+narwhals           2.31.0
+numpy              2.5.5
+packaging          26.4
+pandas             3.1.2
+pillow             13.0.0
+plotly             7.2.0
+pluggy             1.7.0
+pyarrow            26.0.1
+pydantic           2.14.4
+pydantic-core      2.50.5
+pygments           2.21.0
+pyparsing          3.3.4
+pytest             9.2.0
+python-dateutil    4.0.0
+requests           2.34.2
+scipy              1.18.1
+six                1.17.0
+sortedcontainers   2.4.0
+typing-extensions  4.16.0
+typing-inspection  0.4.5
+tzdata             2026.6
+urllib3            2.8.1
+
+--- uv tree (depth 1) ---
+Resolved 54 packages in 3ms
+sports v0.0.0
+├── catboost v1.2.10
+├── duckdb v2.0.1
+├── lightgbm v4.7.0
+├── mlx v0.33.0
+├── numpy v2.5.5
+├── pandas v3.1.2
+├── pyarrow v26.0.1
+├── pydantic v2.14.4
+├── requests v2.34.2
+├── scipy v1.18.1
+├── hypothesis v6.177.1 (group: dev)
+└── pytest v9.2.0 (group: dev)
+
+--- uv python pin ---
+3.12
+Python 3.12.13

@@ -1,0 +1,7 @@
+# Hypothesis 'explore' profile (random, 600 examples/property) found one real defect on its first failing run:
+# test_zero_mass_strictly_below_running_max_and_floor_form[skewnormal]
+# bracket_math.NumericalPrecisionError: quad failed on [-2.2250738585072034e-308, 10.0]: value=1.3644642984069442, err=0.0029473718006080424
+# example: PredictiveDist(loc=0.0, scale=0.05, skew=3.0), grid [<=0, >=1], running_max=-1.1125369292536e-309, hard
+# cause: the skew-normal split point z=0 lay ~2e-308 from the integration lower bound; fixed by dropping split points within 1e-12*scale of an endpoint
+# regression test: test_regression_denormal_running_max_next_to_split_point
+# post-fix: 6 consecutive random explore runs: 50 passed each (13.9-14.9 s)

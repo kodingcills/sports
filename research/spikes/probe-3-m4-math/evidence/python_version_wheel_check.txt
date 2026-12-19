@@ -1,0 +1,48 @@
+=== core stack, python 3.14, --no-build (wheels only) ===
+Resolved 39 packages in 9ms
+Installed 39 packages in 119ms
+ + catboost==1.2.10
+ + duckdb==2.0.1
+ + hypothesis==6.177.1
+ + lightgbm==4.7.0
+ + mlx==0.33.0
+ + numpy==2.5.5
+ + pandas==3.1.2
+ + pyarrow==26.0.1
+ + pydantic==2.14.4
+ + pytest==9.2.0
+ + requests==2.34.2
+ + scipy==1.18.1
+exit: 
+=== core stack, python 3.13, --no-build (wheels only) ===
+Resolved 39 packages in 7ms
+Installed 39 packages in 124ms
+ + catboost==1.2.10
+ + duckdb==2.0.1
+ + hypothesis==6.177.1
+ + lightgbm==4.7.0
+ + mlx==0.33.0
+ + numpy==2.5.5
+ + pandas==3.1.2
+ + pyarrow==26.0.1
+ + pydantic==2.14.4
+ + pytest==9.2.0
+ + requests==2.34.2
+ + scipy==1.18.1
+exit: 
+=== core stack, python 3.12, --no-build (wheels only) ===
+Resolved 39 packages in 7ms
+Installed 39 packages in 126ms
+ + catboost==1.2.10
+ + duckdb==2.0.1
+ + hypothesis==6.177.1
+ + lightgbm==4.7.0
+ + mlx==0.33.0
+ + numpy==2.5.5
+ + pandas==3.1.2
+ + pyarrow==26.0.1
+ + pydantic==2.14.4
+ + pytest==9.2.0
+ + requests==2.34.2
+ + scipy==1.18.1
+exit: 

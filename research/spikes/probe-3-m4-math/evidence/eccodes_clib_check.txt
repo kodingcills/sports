@@ -1,0 +1,18 @@
+=== eccodes C-library provenance (py3.12 throwaway venv) ===
+.venv/lib/python3.12/site-packages/eccodeslib/lib/libeccodes.dylib
+.venv/lib/python3.12/site-packages/eccodeslib/lib/libeccodes_memfs.dylib
+.venv/lib/python3.12/site-packages/pygrib/.dylibs/libeccodes.dylib
+.venv/lib/python3.12/site-packages/eccodeslib/lib/libeccodes.dylib: Mach-O 64-bit dynamically linked shared library arm64
+.venv/lib/python3.12/site-packages/eccodeslib/lib/libeccodes.dylib:
+	@rpath/libeccodes.dylib (compatibility version 0.0.0, current version 0.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	@rpath/libopenjp2.7.dylib (compatibility version 7.0.0, current version 2.5.2)
+	@rpath/libeccodes_memfs.dylib (compatibility version 0.0.0, current version 0.0.0)
+	@rpath/libeckit_geo.dylib (compatibility version 0.0.0, current version 0.0.0)
+	@rpath/libpng16.16.dylib (compatibility version 75.0.0, current version 75.0.0)
+	/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.12)
+--- GRIB sample encode/decode smoke test (no download) ---
+platform arm64
+sample grib2 OK; edition 2 Ni 16
+pygrib import OK 2.1.8
+--- is Homebrew eccodes needed? brew list eccodes:

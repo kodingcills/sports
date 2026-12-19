@@ -1,0 +1,322 @@
+{
+  "fold": {
+    "n_train": 10000,
+    "n_test": 2000,
+    "n_features": 60,
+    "dtype": "float32",
+    "seed": 20260101,
+    "dgp": "see module docstring"
+  },
+  "repeats": 3,
+  "threads": {
+    "N_THREADS_lightgbm_catboost": 10,
+    "OMP_NUM_THREADS_env": 10,
+    "os.cpu_count": 14,
+    "perf_cores": 10,
+    "efficiency_cores": 4
+  },
+  "platform": {
+    "machine": "arm64",
+    "python": "3.12.13",
+    "mac_ver": "27.0"
+  },
+  "oracle_true_params_test": {
+    "rmse": 1.94893,
+    "nll": 1.99348,
+    "crps": 1.04301
+  },
+  "summary": {
+    "emos": {
+      "fit_s_median": 0.0371,
+      "predict_s_median": 0.0002,
+      "peak_rss_mb_max": 114.9,
+      "metrics_last": {
+        "rmse": 2.55752,
+        "nll": 2.32373,
+        "crps": 1.40543
+      }
+    },
+    "lightgbm": {
+      "fit_s_median": 2.1777,
+      "predict_s_median": 0.0059,
+      "peak_rss_mb_max": 210.3,
+      "metrics_last": {
+        "rmse": 2.12572,
+        "nll": 2.84978,
+        "crps": 1.23485
+      }
+    },
+    "catboost": {
+      "fit_s_median": 1.0955,
+      "predict_s_median": 0.0008,
+      "peak_rss_mb_max": 235.4,
+      "metrics_last": {
+        "rmse": 2.08724,
+        "nll": 2.18106,
+        "crps": 1.14761
+      }
+    },
+    "mlx": {
+      "fit_s_median": 0.6432,
+      "predict_s_median": 0.001,
+      "peak_rss_mb_max": 137.4,
+      "metrics_last": {
+        "rmse": 2.16665,
+        "nll": 2.25106,
+        "crps": 1.18257
+      }
+    }
+  },
+  "runs": {
+    "emos": [
+      {
+        "model": "emos",
+        "fit_s": 0.0371,
+        "predict_s": 0.00024,
+        "metrics": {
+          "rmse": 2.55752,
+          "nll": 2.32373,
+          "crps": 1.40543
+        },
+        "peak_rss_mb": 114.9,
+        "rss_after_data_before_model_mb": 55.2,
+        "pid": 11965,
+        "optimizer": "scipy L-BFGS-B, analytic gradient, float64",
+        "n_params": 122,
+        "iterations": 221,
+        "converged": true,
+        "train_nll": 2.3124767787167557,
+        "threads": "numpy/Accelerate default (not pinned)",
+        "peak_rss_mb_usr_bin_time": 115.2,
+        "repeat": 0
+      },
+      {
+        "model": "emos",
+        "fit_s": 0.0371,
+        "predict_s": 0.00023,
+        "metrics": {
+          "rmse": 2.55752,
+          "nll": 2.32373,
+          "crps": 1.40543
+        },
+        "peak_rss_mb": 114.8,
+        "rss_after_data_before_model_mb": 55.0,
+        "pid": 11998,
+        "optimizer": "scipy L-BFGS-B, analytic gradient, float64",
+        "n_params": 122,
+        "iterations": 221,
+        "converged": true,
+        "train_nll": 2.3124767787167557,
+        "threads": "numpy/Accelerate default (not pinned)",
+        "peak_rss_mb_usr_bin_time": 115.2,
+        "repeat": 1
+      },
+      {
+        "model": "emos",
+        "fit_s": 0.0373,
+        "predict_s": 0.00027,
+        "metrics": {
+          "rmse": 2.55752,
+          "nll": 2.32373,
+          "crps": 1.40543
+        },
+        "peak_rss_mb": 114.9,
+        "rss_after_data_before_model_mb": 55.3,
+        "pid": 12062,
+        "optimizer": "scipy L-BFGS-B, analytic gradient, float64",
+        "n_params": 122,
+        "iterations": 221,
+        "converged": true,
+        "train_nll": 2.3124767787167557,
+        "threads": "numpy/Accelerate default (not pinned)",
+        "peak_rss_mb_usr_bin_time": 115.2,
+        "repeat": 2
+      }
+    ],
+    "lightgbm": [
+      {
+        "model": "lightgbm",
+        "fit_s": 2.1686,
+        "predict_s": 0.00593,
+        "metrics": {
+          "rmse": 2.12572,
+          "nll": 2.84978,
+          "crps": 1.23485
+        },
+        "peak_rss_mb": 210.3,
+        "rss_after_data_before_model_mb": 55.2,
+        "pid": 11967,
+        "loss": "L2, 500 trees, 31 leaves, lr 0.05",
+        "num_threads": 10,
+        "lightgbm": "4.7.0",
+        "nll_sigma": "constant = train residual RMSE (optimistic: in-sample)",
+        "peak_rss_mb_usr_bin_time": 210.3,
+        "repeat": 0
+      },
+      {
+        "model": "lightgbm",
+        "fit_s": 2.1939,
+        "predict_s": 0.00598,
+        "metrics": {
+          "rmse": 2.12572,
+          "nll": 2.84978,
+          "crps": 1.23485
+        },
+        "peak_rss_mb": 208.1,
+        "rss_after_data_before_model_mb": 55.3,
+        "pid": 12012,
+        "loss": "L2, 500 trees, 31 leaves, lr 0.05",
+        "num_threads": 10,
+        "lightgbm": "4.7.0",
+        "nll_sigma": "constant = train residual RMSE (optimistic: in-sample)",
+        "peak_rss_mb_usr_bin_time": 208.1,
+        "repeat": 1
+      },
+      {
+        "model": "lightgbm",
+        "fit_s": 2.1777,
+        "predict_s": 0.00593,
+        "metrics": {
+          "rmse": 2.12572,
+          "nll": 2.84978,
+          "crps": 1.23485
+        },
+        "peak_rss_mb": 209.0,
+        "rss_after_data_before_model_mb": 55.2,
+        "pid": 12076,
+        "loss": "L2, 500 trees, 31 leaves, lr 0.05",
+        "num_threads": 10,
+        "lightgbm": "4.7.0",
+        "nll_sigma": "constant = train residual RMSE (optimistic: in-sample)",
+        "peak_rss_mb_usr_bin_time": 209.0,
+        "repeat": 2
+      }
+    ],
+    "catboost": [
+      {
+        "model": "catboost",
+        "fit_s": 1.0955,
+        "predict_s": 0.00079,
+        "metrics": {
+          "rmse": 2.08724,
+          "nll": 2.18106,
+          "crps": 1.14761
+        },
+        "peak_rss_mb": 234.6,
+        "rss_after_data_before_model_mb": 55.2,
+        "pid": 11982,
+        "loss": "RMSEWithUncertainty (mean, variance), 500 iters, depth 6, lr 0.05",
+        "thread_count": 10,
+        "catboost": "1.2.10",
+        "peak_rss_mb_usr_bin_time": 235.0,
+        "repeat": 0
+      },
+      {
+        "model": "catboost",
+        "fit_s": 1.0989,
+        "predict_s": 0.00079,
+        "metrics": {
+          "rmse": 2.08724,
+          "nll": 2.18106,
+          "crps": 1.14761
+        },
+        "peak_rss_mb": 233.5,
+        "rss_after_data_before_model_mb": 55.2,
+        "pid": 12042,
+        "loss": "RMSEWithUncertainty (mean, variance), 500 iters, depth 6, lr 0.05",
+        "thread_count": 10,
+        "catboost": "1.2.10",
+        "peak_rss_mb_usr_bin_time": 233.9,
+        "repeat": 1
+      },
+      {
+        "model": "catboost",
+        "fit_s": 1.0879,
+        "predict_s": 0.0008,
+        "metrics": {
+          "rmse": 2.08724,
+          "nll": 2.18106,
+          "crps": 1.14761
+        },
+        "peak_rss_mb": 235.4,
+        "rss_after_data_before_model_mb": 55.2,
+        "pid": 12090,
+        "loss": "RMSEWithUncertainty (mean, variance), 500 iters, depth 6, lr 0.05",
+        "thread_count": 10,
+        "catboost": "1.2.10",
+        "peak_rss_mb_usr_bin_time": 235.7,
+        "repeat": 2
+      }
+    ],
+    "mlx": [
+      {
+        "model": "mlx",
+        "fit_s": 0.6933,
+        "predict_s": 0.00107,
+        "metrics": {
+          "rmse": 2.16665,
+          "nll": 2.25106,
+          "crps": 1.18257
+        },
+        "peak_rss_mb": 136.3,
+        "rss_after_data_before_model_mb": 55.2,
+        "pid": 11996,
+        "device": "Device(gpu, 0)",
+        "arch": "60-128-128-2 ReLU, Adam lr 2e-3, 40 epochs, batch 256 (1,600 steps), one mx.eval per step",
+        "mlx_peak_memory_mb": 5.3,
+        "metal_available": true,
+        "predict_warm_s": 0.00022,
+        "fit_includes_first_step_kernel_build": true,
+        "peak_rss_mb_usr_bin_time": 136.6,
+        "repeat": 0
+      },
+      {
+        "model": "mlx",
+        "fit_s": 0.6392,
+        "predict_s": 0.001,
+        "metrics": {
+          "rmse": 2.16665,
+          "nll": 2.25106,
+          "crps": 1.18257
+        },
+        "peak_rss_mb": 136.4,
+        "rss_after_data_before_model_mb": 55.0,
+        "pid": 12060,
+        "device": "Device(gpu, 0)",
+        "arch": "60-128-128-2 ReLU, Adam lr 2e-3, 40 epochs, batch 256 (1,600 steps), one mx.eval per step",
+        "mlx_peak_memory_mb": 5.3,
+        "metal_available": true,
+        "predict_warm_s": 0.00023,
+        "fit_includes_first_step_kernel_build": true,
+        "peak_rss_mb_usr_bin_time": 136.7,
+        "repeat": 1
+      },
+      {
+        "model": "mlx",
+        "fit_s": 0.6432,
+        "predict_s": 0.00102,
+        "metrics": {
+          "rmse": 2.16665,
+          "nll": 2.25106,
+          "crps": 1.18257
+        },
+        "peak_rss_mb": 137.4,
+        "rss_after_data_before_model_mb": 55.3,
+        "pid": 12106,
+        "device": "Device(gpu, 0)",
+        "arch": "60-128-128-2 ReLU, Adam lr 2e-3, 40 epochs, batch 256 (1,600 steps), one mx.eval per step",
+        "mlx_peak_memory_mb": 5.3,
+        "metal_available": true,
+        "predict_warm_s": 0.00021,
+        "fit_includes_first_step_kernel_build": true,
+        "peak_rss_mb_usr_bin_time": 137.8,
+        "repeat": 2
+      }
+    ]
+  },
+  "notes": [
+    "ru_maxrss is bytes on macOS; peak_rss_mb divides by 1024^2",
+    "peak RSS includes interpreter + library imports + the 12k x 60 data (~3 MB)",
+    "cross-check column peak_rss_mb_usr_bin_time comes from /usr/bin/time -l"
+  ]
+}

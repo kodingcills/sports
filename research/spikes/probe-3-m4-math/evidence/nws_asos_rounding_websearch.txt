@@ -1,0 +1,12 @@
+Source: web search (summary only; pages were NOT fetched or read in full) restricted to weather.gov / noaa.gov
+Query: ASOS temperature measured whole degrees Fahrenheit converted to Celsius tenth METAR remarks T group rounding NWS CLI daily maximum
+Pages returned (primary NWS docs, unread beyond the search summary):
+  https://www.weather.gov/lot/weather_observations_faq
+  https://www.weather.gov/media/asos/aum-toc.pdf            (ASOS User's Guide)
+  https://www.weather.gov/media/surface/WSOH8.pdf           (NWS Observing Handbook No. 8)
+Summary as returned (treat as [UNVERIFIED] until the pages are read):
+  - hourly/special METAR: temperature rounded to nearest 0.1 C (T group); 5-minute METAR body: whole C (FAQ example 80 F -> 26.7 C -> 27 C -> 80.6 F -> 81 F)
+  - ASOS stores a rolling 5-minute average once per minute in whole deg F
+  - ASOS computes running daily max/min in tenths of deg C each minute (midnight LST METAR remarks)
+  - ASOS User's Guide: mid-point values rounded up; Observing Handbook No. 8 uses a different rule for negatives
+  - the exact CLI daily-max procedure was not found

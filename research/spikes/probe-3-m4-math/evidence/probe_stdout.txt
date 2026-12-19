@@ -1,0 +1,15 @@
+[rep 0] emos      fit    0.037s  predict 0.0002s  peakRSS   114.9 MB  {'rmse': 2.55752, 'nll': 2.32373, 'crps': 1.40543}
+[rep 0] lightgbm  fit    2.169s  predict 0.0059s  peakRSS   210.3 MB  {'rmse': 2.12572, 'nll': 2.84978, 'crps': 1.23485}
+[rep 0] catboost  fit    1.095s  predict 0.0008s  peakRSS   234.6 MB  {'rmse': 2.08724, 'nll': 2.18106, 'crps': 1.14761}
+[rep 0] mlx       fit    0.693s  predict 0.0011s  peakRSS   136.3 MB  {'rmse': 2.16665, 'nll': 2.25106, 'crps': 1.18257}
+[rep 1] emos      fit    0.037s  predict 0.0002s  peakRSS   114.8 MB  {'rmse': 2.55752, 'nll': 2.32373, 'crps': 1.40543}
+[rep 1] lightgbm  fit    2.194s  predict 0.0060s  peakRSS   208.1 MB  {'rmse': 2.12572, 'nll': 2.84978, 'crps': 1.23485}
+[rep 1] catboost  fit    1.099s  predict 0.0008s  peakRSS   233.5 MB  {'rmse': 2.08724, 'nll': 2.18106, 'crps': 1.14761}
+[rep 1] mlx       fit    0.639s  predict 0.0010s  peakRSS   136.4 MB  {'rmse': 2.16665, 'nll': 2.25106, 'crps': 1.18257}
+[rep 2] emos      fit    0.037s  predict 0.0003s  peakRSS   114.9 MB  {'rmse': 2.55752, 'nll': 2.32373, 'crps': 1.40543}
+[rep 2] lightgbm  fit    2.178s  predict 0.0059s  peakRSS   209.0 MB  {'rmse': 2.12572, 'nll': 2.84978, 'crps': 1.23485}
+[rep 2] catboost  fit    1.088s  predict 0.0008s  peakRSS   235.4 MB  {'rmse': 2.08724, 'nll': 2.18106, 'crps': 1.14761}
+[rep 2] mlx       fit    0.643s  predict 0.0010s  peakRSS   137.4 MB  {'rmse': 2.16665, 'nll': 2.25106, 'crps': 1.18257}
+
+oracle (true mu, sigma) on test: {'rmse': 1.94893, 'nll': 1.99348, 'crps': 1.04301}
+wrote /Users/tofuinparis/Projects/sports/research/spikes/probe-3-m4-math/evidence/benchmark.json

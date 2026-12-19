@@ -1,0 +1,298 @@
+..................................................                       [100%]
+============================ Hypothesis Statistics =============================
+research/spikes/probe-3-m4-math/test_bracket_math.py::test_nws_round_matches_exact_rational_arithmetic:
+
+  - during generate phase (0.01 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 120 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=120
+
+
+research/spikes/probe-3-m4-math/test_bracket_math.py::test_tenth_c_to_f_matches_rational:
+
+  - during generate phase (0.01 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 120 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=120
+
+
+research/spikes/probe-3-m4-math/test_bracket_math.py::test_soft_with_zero_delta_is_exactly_hard[normal]:
+
+  - during generate phase (0.07 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 120 passing, 0 failing, and 8 invalid test cases
+
+  - Stopped because settings.max_examples=120
+
+
+research/spikes/probe-3-m4-math/test_bracket_math.py::test_soft_with_zero_delta_is_exactly_hard[skewnormal]:
+
+  - during generate phase (0.12 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 120 passing, 0 failing, and 6 invalid test cases
+
+  - Stopped because settings.max_examples=120
+
+
+research/spikes/probe-3-m4-math/test_bracket_math.py::test_soft_with_vanishing_delta_converges_to_hard[normal]:
+
+  - during generate phase (0.06 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 120 passing, 0 failing, and 3 invalid test cases
+
+  - Stopped because settings.max_examples=120
+
+
+research/spikes/probe-3-m4-math/test_bracket_math.py::test_soft_with_vanishing_delta_converges_to_hard[skewnormal]:
+
+  - during generate phase (0.09 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 120 passing, 0 failing, and 1 invalid test cases
+
+  - Stopped because settings.max_examples=120
+
+
+research/spikes/probe-3-m4-math/test_bracket_math.py::test_point_gap_is_hard_truncation_at_shifted_max[normal]:
+
+  - during generate phase (0.10 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 120 passing, 0 failing, and 32 invalid test cases
+    - Events:
+      * 14.47%, gave up because: failed to satisfy assume() in test_point_gap_is_hard_truncation_at_shifted_max (line 258)
+
+  - Stopped because settings.max_examples=120
+
+
+research/spikes/probe-3-m4-math/test_bracket_math.py::test_point_gap_is_hard_truncation_at_shifted_max[skewnormal]:
+
+  - during generate phase (0.12 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 120 passing, 0 failing, and 58 invalid test cases
+    - Events:
+      * 29.21%, gave up because: failed to satisfy assume() in test_point_gap_is_hard_truncation_at_shifted_max (line 258)
+
+  - Stopped because settings.max_examples=120
+
+
+research/spikes/probe-3-m4-math/test_bracket_math.py::test_sum_to_one_finite_and_each_probability_in_unit_interval[normal]:
+
+  - during generate phase (0.06 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 120 passing, 0 failing, and 7 invalid test cases
+
+  - Stopped because settings.max_examples=120
+
+
+research/spikes/probe-3-m4-math/test_bracket_math.py::test_sum_to_one_finite_and_each_probability_in_unit_interval[skewnormal]:
+
+  - during generate phase (0.11 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 120 passing, 0 failing, and 9 invalid test cases
+
+  - Stopped because settings.max_examples=120
+
+
+research/spikes/probe-3-m4-math/test_bracket_math.py::test_zero_mass_strictly_below_running_max_and_floor_form[normal]:
+
+  - during generate phase (0.08 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 120 passing, 0 failing, and 34 invalid test cases
+    - Events:
+      * 18.83%, gave up because: failed to satisfy assume() in test_zero_mass_strictly_below_running_max_and_floor_form (line 308)
+
+  - Stopped because settings.max_examples=120
+
+
+research/spikes/probe-3-m4-math/test_bracket_math.py::test_zero_mass_strictly_below_running_max_and_floor_form[skewnormal]:
+
+  - during generate phase (0.11 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 120 passing, 0 failing, and 26 invalid test cases
+    - Events:
+      * 13.01%, gave up because: failed to satisfy assume() in test_zero_mass_strictly_below_running_max_and_floor_form (line 308)
+
+  - Stopped because settings.max_examples=120
+
+
+research/spikes/probe-3-m4-math/test_bracket_math.py::test_raising_running_max_never_increases_cumulative_mass[normal]:
+
+  - during generate phase (0.08 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 120 passing, 0 failing, and 7 invalid test cases
+
+  - Stopped because settings.max_examples=120
+
+
+research/spikes/probe-3-m4-math/test_bracket_math.py::test_raising_running_max_never_increases_cumulative_mass[skewnormal]:
+
+  - during generate phase (0.12 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 120 passing, 0 failing, and 8 invalid test cases
+
+  - Stopped because settings.max_examples=120
+
+
+research/spikes/probe-3-m4-math/test_bracket_math.py::test_soft_stochastically_dominates_hard_at_same_running_max[normal]:
+
+  - during generate phase (0.08 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 120 passing, 0 failing, and 8 invalid test cases
+
+  - Stopped because settings.max_examples=120
+
+
+research/spikes/probe-3-m4-math/test_bracket_math.py::test_soft_stochastically_dominates_hard_at_same_running_max[skewnormal]:
+
+  - during generate phase (0.10 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 120 passing, 0 failing, and 3 invalid test cases
+
+  - Stopped because settings.max_examples=120
+
+
+research/spikes/probe-3-m4-math/test_bracket_math.py::test_running_max_far_below_support_is_a_noop_in_hard_mode[normal]:
+
+  - during generate phase (0.05 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 120 passing, 0 failing, and 4 invalid test cases
+
+  - Stopped because settings.max_examples=120
+
+
+research/spikes/probe-3-m4-math/test_bracket_math.py::test_running_max_far_below_support_is_a_noop_in_hard_mode[skewnormal]:
+
+  - during generate phase (0.10 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 120 passing, 0 failing, and 3 invalid test cases
+
+  - Stopped because settings.max_examples=120
+
+
+research/spikes/probe-3-m4-math/test_bracket_math.py::test_closed_grid_masses_plus_outside_equal_one[normal]:
+
+  - during generate phase (0.08 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 120 passing, 0 failing, and 3 invalid test cases
+
+  - Stopped because settings.max_examples=120
+
+
+research/spikes/probe-3-m4-math/test_bracket_math.py::test_closed_grid_masses_plus_outside_equal_one[skewnormal]:
+
+  - during generate phase (0.09 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 120 passing, 0 failing, and 2 invalid test cases
+
+  - Stopped because settings.max_examples=120
+
+
+research/spikes/probe-3-m4-math/test_bracket_math.py::test_hard_bracket_probabilities_are_differences_of_conditional_cdf[normal]:
+
+  - during generate phase (0.13 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 120 passing, 0 failing, and 22 invalid test cases
+    - Events:
+      * 13.38%, gave up because: failed to satisfy assume() in test_hard_bracket_probabilities_are_differences_of_conditional_cdf (line 430)
+
+  - Stopped because settings.max_examples=120
+
+
+research/spikes/probe-3-m4-math/test_bracket_math.py::test_hard_bracket_probabilities_are_differences_of_conditional_cdf[skewnormal]:
+
+  - during generate phase (0.25 seconds):
+    - Typical runtimes: ~ 0-3 ms, of which < 1ms in data generation
+    - 120 passing, 0 failing, and 9 invalid test cases
+    - Events:
+      * 6.20%, gave up because: failed to satisfy assume() in test_hard_bracket_probabilities_are_differences_of_conditional_cdf (line 430)
+
+  - Stopped because settings.max_examples=120
+
+
+research/spikes/probe-3-m4-math/test_bracket_math.py::test_soft_bracket_probabilities_match_independent_trapezoid[normal]:
+
+  - during generate phase (0.33 seconds):
+    - Typical runtimes: ~ 4-29 ms, of which < 1ms in data generation
+    - 25 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=25
+
+
+research/spikes/probe-3-m4-math/test_bracket_math.py::test_soft_bracket_probabilities_match_independent_trapezoid[skewnormal]:
+
+  - during generate phase (0.60 seconds):
+    - Typical runtimes: ~ 7-66 ms, of which < 1ms in data generation
+    - 25 passing, 0 failing, and 5 invalid test cases
+    - Events:
+      * 16.67%, gave up because: failed to satisfy assume() in _reference_soft (line 418)
+
+  - Stopped because settings.max_examples=25
+
+
+research/spikes/probe-3-m4-math/test_bracket_math.py::test_numeric_integration_path_agrees_with_closed_form_normal:
+
+  - during generate phase (0.06 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 120 passing, 0 failing, and 5 invalid test cases
+
+  - Stopped because settings.max_examples=120
+
+
+research/spikes/probe-3-m4-math/test_bracket_math.py::test_skew_normal_reflection_symmetry_of_conditional_cdf:
+
+  - during generate phase (0.12 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 120 passing, 0 failing, and 3 invalid test cases
+    - Events:
+      * 1.63%, gave up because: failed to satisfy assume() in test_skew_normal_reflection_symmetry_of_conditional_cdf (line 480)
+
+  - Stopped because settings.max_examples=120
+
+
+research/spikes/probe-3-m4-math/test_bracket_math.py::test_analytical_matches_monte_carlo_with_integer_rounding[normal-hard]:
+
+  - during generate phase (0.21 seconds):
+    - Typical runtimes: ~ 4-5 ms, of which < 1ms in data generation
+    - 40 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=40
+
+
+research/spikes/probe-3-m4-math/test_bracket_math.py::test_analytical_matches_monte_carlo_with_integer_rounding[normal-soft]:
+
+  - during generate phase (0.20 seconds):
+    - Typical runtimes: ~ 3-5 ms, of which < 1ms in data generation
+    - 40 passing, 0 failing, and 2 invalid test cases
+
+  - Stopped because settings.max_examples=40
+
+
+research/spikes/probe-3-m4-math/test_bracket_math.py::test_analytical_matches_monte_carlo_with_integer_rounding[skewnormal-hard]:
+
+  - during generate phase (0.21 seconds):
+    - Typical runtimes: ~ 4-5 ms, of which < 1ms in data generation
+    - 40 passing, 0 failing, and 1 invalid test cases
+
+  - Stopped because settings.max_examples=40
+
+
+research/spikes/probe-3-m4-math/test_bracket_math.py::test_analytical_matches_monte_carlo_with_integer_rounding[skewnormal-soft]:
+
+  - during generate phase (0.21 seconds):
+    - Typical runtimes: ~ 4-6 ms, of which < 1ms in data generation
+    - 40 passing, 0 failing, and 1 invalid test cases
+
+  - Stopped because settings.max_examples=40
+
+
+research/spikes/probe-3-m4-math/test_bracket_math.py::test_skew_normal_from_moments_roundtrip:
+
+  - during generate phase (0.04 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 120 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=120
+
+
+50 passed in 4.46s

@@ -1,0 +1,58 @@
+## date
+Sat Dec 19 14:42:25 UTC 2026
+## hw.memsize (bytes)
+25769803776
+GB: 24
+## cpu brand
+Apple M4 Pro
+## hw.ncpu
+14
+## physicalcpu/logicalcpu
+14
+14
+## perflevel
+hw.nperflevels=2
+hw.perflevel0.name=Performance
+hw.perflevel0.physicalcpu=10
+hw.perflevel0.logicalcpu=10
+hw.perflevel1.name=Efficiency
+hw.perflevel1.physicalcpu=4
+hw.perflevel1.logicalcpu=4
+## sw_vers
+ProductName:		macOS
+ProductVersion:		27.0
+BuildVersion:		26A428
+## uname -m
+arm64
+## uv --version
+uv 0.10.10 (8c730aaad 2026-03-13)
+## python3 --version
+Python 3.14.7
+/opt/homebrew/bin/python3
+## brew list --versions libomp eccodes
+libomp 23.1.1
+## brew --prefix
+/opt/homebrew
+## dylib check
+-r--r--r--@ 1 tofuinparis  admin  725984 Sep 10 01:45 /opt/homebrew/opt/libomp/lib/libomp.dylib
+MISSING: /opt/homebrew/lib/libomp.dylib
+MISSING: /opt/homebrew/lib/libeccodes.dylib
+MISSING: /opt/homebrew/opt/eccodes/lib/libeccodes.dylib
+MISSING: /usr/local/lib/libeccodes.dylib
+## find eccodes anywhere under /opt/homebrew
+(end find)
+## uv python list (installed/available 3.12-3.14)
+cpython-3.14.7-macos-aarch64-none     /opt/homebrew/bin/python3.14 -> ../Cellar/python@3.14/3.14.7/bin/python3.14
+cpython-3.14.7-macos-aarch64-none     /opt/homebrew/bin/python3 -> ../Cellar/python@3.14/3.14.7/bin/python3
+cpython-3.12.16-macos-aarch64-none    /opt/homebrew/bin/python3.12 -> ../Cellar/python@3.12/3.12.16/bin/python3.12
+cpython-3.12.13-macos-aarch64-none    /Users/tofuinparis/.local/share/uv/python/cpython-3.12-macos-aarch64-none/bin/python3.12
+cpython-3.11.13-macos-aarch64-none    /usr/local/bin/python -> /Users/tofuinparis/.local/python311-tk/bin/python3
+cpython-3.11.13-macos-aarch64-none    /Users/tofuinparis/.local/python311-tk/bin/python3.11
+cpython-3.11.13-macos-aarch64-none    /Users/tofuinparis/.local/python311-tk/bin/python3 -> python3.11
+cpython-3.11.9-macos-aarch64-none     /usr/local/bin/python3.11 -> ../../../Library/Frameworks/Python.framework/Versions/3.11/bin/python3.11
+cpython-3.11.9-macos-aarch64-none     /usr/local/bin/python3 -> ../../../Library/Frameworks/Python.framework/Versions/3.11/bin/python3
+cpython-3.11.9-macos-aarch64-none     /Library/Frameworks/Python.framework/Versions/3.11/bin/python3.11
+cpython-3.11.9-macos-aarch64-none     /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 -> python3.11
+cpython-3.11.8-macos-aarch64-none     /Users/tofuinparis/.local/share/uv/python/cpython-3.11-macos-aarch64-none/bin/python3.11
+cpython-3.10.20-macos-aarch64-none    /Users/tofuinparis/.local/share/uv/python/cpython-3.10-macos-aarch64-none/bin/python3.10
+cpython-3.9.6-macos-aarch64-none      /usr/bin/python3

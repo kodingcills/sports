@@ -1,0 +1,26 @@
+## lightgbm wheel: libomp linkage
+.venv/lib/python3.12/site-packages/lightgbm/lib/lib_lightgbm.dylib:
+	@rpath/lib_lightgbm.dylib (compatibility version 0.0.0, current version 0.0.0)
+	@rpath/libomp.dylib (compatibility version 5.0.0, current version 5.0.0)
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 1600.151.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1336.0.0)
+
+         path /opt/homebrew/opt/libomp/lib (offset 12)
+         path /opt/local/lib/libomp (offset 12)
+
+-r--r--r--@ 1 tofuinparis  admin  725984 Sep 10 01:45 /opt/homebrew/opt/libomp/lib/libomp.dylib
+
+files bundled in wheel lib dir:
+lib_lightgbm.dylib
+
+catboost/mlx/duckdb link check (non-system dylibs):
+-- .venv/lib/python3.12/site-packages/catboost/_catboost.so
+.venv/lib/python3.12/site-packages/catboost/_catboost.so:
+	@rpath/lib_catboost.dylib (compatibility version 0.0.0, current version 0.0.0)
+-- .venv/lib/python3.12/site-packages/mlx/lib/libjaccl.dylib
+.venv/lib/python3.12/site-packages/mlx/lib/libjaccl.dylib:
+	@rpath/libjaccl.dylib (compatibility version 0.0.0, current version 0.0.0)
+-- .venv/lib/python3.12/site-packages/mlx/lib/libmlx.dylib
+.venv/lib/python3.12/site-packages/mlx/lib/libmlx.dylib:
+	@rpath/libmlx.dylib (compatibility version 0.0.0, current version 0.0.0)
+	@rpath/libjaccl.dylib (compatibility version 0.0.0, current version 0.0.0)

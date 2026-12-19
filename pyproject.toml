@@ -1,0 +1,29 @@
+[project]
+name = "sports"
+version = "0.0.0"
+description = "Kalshi weather calibration benchmark spikes"
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb",
+    "lightgbm",
+    "catboost",
+    "mlx",
+    "numpy",
+    "scipy",
+    "pandas",
+    "pyarrow",
+    "pydantic",
+    "requests",
+]
+
+[dependency-groups]
+dev = ["pytest", "hypothesis"]
+# Optional GRIB tooling, installed only on request: uv sync --group grib
+grib = ["herbie-data", "cfgrib", "eccodes", "pygrib"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["research/spikes/probe-3-m4-math"]
+addopts = "-ra"
