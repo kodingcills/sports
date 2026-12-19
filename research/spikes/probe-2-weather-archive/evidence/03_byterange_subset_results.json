@@ -1,0 +1,218 @@
+[
+  {
+    "case": "HRRR_sfc_f06",
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261218/conus/hrrr.t12z.wrfsfcf06.grib2",
+    "n_messages_selected": 5,
+    "n_http_ranges": 4,
+    "range_http_status": [
+      206,
+      206,
+      206,
+      206
+    ],
+    "idx_bytes": 10363,
+    "range_bytes_downloaded": 7830211,
+    "full_grib_bytes": 165201485,
+    "pct_of_full": 4.74,
+    "t_idx_s": 0.028,
+    "t_range_s": 0.214,
+    "t_decode_extract_s": 1.315,
+    "t_total_s": 1.583,
+    "n_point_values": 50,
+    "selected_idx_lines": [
+      "71:46680063:d=2026121812:TMP:2 m above ground:6 hour fcst:",
+      "74:50423713:d=2026121812:DPT:2 m above ground:6 hour fcst:",
+      "77:54270859:d=2026121812:UGRD:10 m above ground:6 hour fcst:",
+      "78:56652474:d=2026121812:VGRD:10 m above ground:6 hour fcst:",
+      "119:88596766:d=2026121812:TCDC:entire atmosphere:6 hour fcst:"
+    ]
+  },
+  {
+    "case": "GEFS_gep01_f024",
+    "url": "https://noaa-gefs-pds.s3.amazonaws.com/gefs.20261218/00/atmos/pgrb2sp25/gep01.t00z.pgrb2s.0p25.f024",
+    "n_messages_selected": 5,
+    "n_http_ranges": 3,
+    "range_http_status": [
+      206,
+      206,
+      206
+    ],
+    "idx_bytes": 2498,
+    "range_bytes_downloaded": 3733236,
+    "full_grib_bytes": 19785980,
+    "pct_of_full": 18.868,
+    "t_idx_s": 0.026,
+    "t_range_s": 0.172,
+    "t_decode_extract_s": 0.394,
+    "t_total_s": 0.62,
+    "n_point_values": 50,
+    "selected_idx_lines": [
+      "10:4079308:d=2026121800:TMP:2 m above ground:24 hour fcst:ENS=+1",
+      "11:4825444:d=2026121800:DPT:2 m above ground:24 hour fcst:ENS=+1",
+      "15:7738679:d=2026121800:UGRD:10 m above ground:24 hour fcst:ENS=+1",
+      "16:8572643:d=2026121800:VGRD:10 m above ground:24 hour fcst:ENS=+1",
+      "28:13317731:d=2026121800:TCDC:entire atmosphere:18-24 hour ave fcst:ENS=+1"
+    ]
+  },
+  {
+    "case": "GEFS_gec00_f024",
+    "url": "https://noaa-gefs-pds.s3.amazonaws.com/gefs.20261218/00/atmos/pgrb2sp25/gec00.t00z.pgrb2s.0p25.f024",
+    "n_messages_selected": 1,
+    "n_http_ranges": 1,
+    "range_http_status": [
+      206
+    ],
+    "idx_bytes": 2840,
+    "range_bytes_downloaded": 747280,
+    "full_grib_bytes": 19683012,
+    "pct_of_full": 3.797,
+    "t_idx_s": 0.032,
+    "t_range_s": 0.097,
+    "t_decode_extract_s": 0.036,
+    "t_total_s": 0.195,
+    "n_point_values": 10,
+    "selected_idx_lines": [
+      "10:4047480:d=2026121800:TMP:2 m above ground:24 hour fcst:ENS=low-res ctl"
+    ]
+  },
+  {
+    "case": "NBM_core_f024",
+    "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20261218/12/core/blend.t12z.core.f024.co.grib2",
+    "n_messages_selected": 6,
+    "n_http_ranges": 3,
+    "range_http_status": [
+      206,
+      206,
+      206
+    ],
+    "idx_bytes": 17032,
+    "range_bytes_downloaded": 11053774,
+    "full_grib_bytes": 206233152,
+    "pct_of_full": 5.36,
+    "t_idx_s": 0.032,
+    "t_range_s": 0.269,
+    "t_decode_extract_s": 1.524,
+    "t_total_s": 1.858,
+    "n_point_values": 30,
+    "selected_idx_lines": [
+      "194:169860335:d=2026121812:TMP:2 m above ground:24 hour fcst:",
+      "195:171871725:d=2026121812:TMP:2 m above ground:24 hour fcst:ens std dev",
+      "35:37684503:d=2026121812:DPT:2 m above ground:24 hour fcst:",
+      "36:39543024:d=2026121812:DPT:2 m above ground:24 hour fcst:ens std dev",
+      "101:94524965:d=2026121812:TCDC:surface:24 hour fcst:",
+      "102:96011861:d=2026121812:TCDC:surface:24 hour fcst:ens std dev"
+    ]
+  },
+  {
+    "case": "NBM_core_f036_TMAX",
+    "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20261218/12/core/blend.t12z.core.f036.co.grib2",
+    "n_messages_selected": 2,
+    "n_http_ranges": 1,
+    "range_http_status": [
+      206
+    ],
+    "idx_bytes": 16805,
+    "range_bytes_downloaded": 4070594,
+    "full_grib_bytes": 203185089,
+    "pct_of_full": 2.003,
+    "t_idx_s": 0.032,
+    "t_range_s": 0.125,
+    "t_decode_extract_s": 0.674,
+    "t_total_s": 0.869,
+    "n_point_values": 10,
+    "selected_idx_lines": [
+      "69:61552180:d=2026121812:TMAX:2 m above ground:24-36 hour max fcst:",
+      "70:63652659:d=2026121812:TMAX:2 m above ground:24-36 hour max fcst:ens std dev"
+    ]
+  },
+  {
+    "case": "NBM_qmd_f024",
+    "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20261218/12/qmd/blend.t12z.qmd.f024.co.grib2",
+    "n_messages_selected": 21,
+    "n_http_ranges": 1,
+    "range_http_status": [
+      206
+    ],
+    "idx_bytes": 24177,
+    "range_bytes_downloaded": 107519881,
+    "full_grib_bytes": 629767052,
+    "pct_of_full": 17.073,
+    "t_idx_s": 0.033,
+    "t_range_s": 1.444,
+    "t_decode_extract_s": 1.173,
+    "t_total_s": 2.746,
+    "n_point_values": 10,
+    "selected_idx_lines": [
+      "243:410216272:d=2026121812:TMP:2 m above ground:24 hour fcst:0% level",
+      "244:415488818:d=2026121812:TMP:2 m above ground:24 hour fcst:5% level",
+      "245:420688829:d=2026121812:TMP:2 m above ground:24 hour fcst:10% level",
+      "246:425855165:d=2026121812:TMP:2 m above ground:24 hour fcst:15% level",
+      "247:431027383:d=2026121812:TMP:2 m above ground:24 hour fcst:20% level",
+      "248:436131210:d=2026121812:TMP:2 m above ground:24 hour fcst:25% level",
+      "249:441240793:d=2026121812:TMP:2 m above ground:24 hour fcst:30% level",
+      "250:446363217:d=2026121812:TMP:2 m above ground:24 hour fcst:35% level",
+      "251:451487528:d=2026121812:TMP:2 m above ground:24 hour fcst:40% level",
+      "252:456602967:d=2026121812:TMP:2 m above ground:24 hour fcst:45% level",
+      "253:461716418:d=2026121812:TMP:2 m above ground:24 hour fcst:50% level",
+      "254:466830372:d=2026121812:TMP:2 m above ground:24 hour fcst:55% level",
+      "255:471940366:d=2026121812:TMP:2 m above ground:24 hour fcst:60% level",
+      "256:477048736:d=2026121812:TMP:2 m above ground:24 hour fcst:65% level",
+      "257:482156173:d=2026121812:TMP:2 m above ground:24 hour fcst:70% level",
+      "258:487255855:d=2026121812:TMP:2 m above ground:24 hour fcst:75% level",
+      "259:492362120:d=2026121812:TMP:2 m above ground:24 hour fcst:80% level",
+      "260:497421896:d=2026121812:TMP:2 m above ground:24 hour fcst:85% level",
+      "261:502507300:d=2026121812:TMP:2 m above ground:24 hour fcst:90% level",
+      "262:507591557:d=2026121812:TMP:2 m above ground:24 hour fcst:95% level",
+      "263:512654554:d=2026121812:TMP:2 m above ground:24 hour fcst:100% level"
+    ]
+  },
+  {
+    "case": "RRFS_3km_conus_f06",
+    "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261218/12/rrfs.t12z.2dfld.3km.f006.conus.grib2",
+    "n_messages_selected": 4,
+    "n_http_ranges": 3,
+    "range_http_status": [
+      206,
+      206,
+      206
+    ],
+    "idx_bytes": 21011,
+    "range_bytes_downloaded": 6280821,
+    "full_grib_bytes": 348201071,
+    "pct_of_full": 1.804,
+    "t_idx_s": 0.029,
+    "t_range_s": 0.279,
+    "t_decode_extract_s": 0.753,
+    "t_total_s": 1.109,
+    "n_point_values": 40,
+    "selected_idx_lines": [
+      "74:74549152:d=2026121812:TMP:2 m above ground:6 hour fcst:",
+      "76:77618472:d=2026121812:DPT:2 m above ground:6 hour fcst:",
+      "88:89375557:d=2026121812:UGRD:10 m above ground:6 hour fcst:",
+      "89:91181752:d=2026121812:VGRD:10 m above ground:6 hour fcst:"
+    ]
+  },
+  {
+    "case": "AIGFS_sfc_f024",
+    "url": "https://noaa-nws-graphcastgfs-pds.s3.amazonaws.com/aigfs.20261216/00/model/atmos/grib2/aigfs.t00z.sfc.f024.grib2",
+    "n_messages_selected": 2,
+    "n_http_ranges": 2,
+    "range_http_status": [
+      206,
+      206
+    ],
+    "idx_bytes": 680,
+    "range_bytes_downloaded": 946427,
+    "full_grib_bytes": 7584395,
+    "pct_of_full": 12.479,
+    "t_idx_s": 0.062,
+    "t_range_s": 0.151,
+    "t_decode_extract_s": 0.062,
+    "t_total_s": 0.314,
+    "n_point_values": 20,
+    "selected_idx_lines": [
+      "6:3824055:d=2026121600:TMP:2 m above ground:24 hour fcst:",
+      "5:3354741:d=2026121600:DPT:2 m above ground:24 hour fcst:"
+    ]
+  }
+]

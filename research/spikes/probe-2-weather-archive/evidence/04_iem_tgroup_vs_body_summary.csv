@@ -1,0 +1,15 @@
+window,station,kind,rows,rows_with_T_group,tmpf_missing,tmpf_non_integer,rows_body_rounds_to_different_F_than_Tgroup,tmpf_matches_Tgroup_within_0.11F,tmpf_matches_wholeC_body_within_0.11F,tmpf_present_rows_with_T_and_body,rows_with_6hr_max_group,rows_max_tmpf_6hr_col_nonnull
+recent_2026-12-10..18,LGA,METAR_hourly_or_special,264,253,0,11,107,253,36,253,35,0
+recent_2026-12-10..18,LGA,HFMETAR_5min,2592,2591,2592,0,0,0,0,0,0,0
+recent_2026-12-10..18,MDW,METAR_hourly_or_special,269,262,0,5,105,262,45,262,35,0
+recent_2026-12-10..18,MDW,HFMETAR_5min,2592,2592,2592,0,0,0,0,0,0,0
+recent_2026-12-10..18,MIA,METAR_hourly_or_special,257,244,0,11,123,244,20,244,36,0
+recent_2026-12-10..18,MIA,HFMETAR_5min,2592,2523,2592,0,0,0,0,0,0,0
+recent_2026-12-10..18,NYC,METAR_hourly_or_special,273,268,0,4,99,268,30,268,36,0
+old_2025-12-10..18,LGA,METAR_hourly_or_special,230,225,0,5,95,225,29,225,36,0
+old_2025-12-10..18,LGA,HFMETAR_5min,2492,2456,2492,0,0,0,0,0,0,0
+old_2025-12-10..18,MDW,METAR_hourly_or_special,254,252,0,2,98,252,15,252,36,0
+old_2025-12-10..18,MDW,HFMETAR_5min,2572,2538,2572,0,0,0,0,0,0,0
+old_2025-12-10..18,MIA,METAR_hourly_or_special,234,229,0,5,98,229,25,229,36,0
+old_2025-12-10..18,MIA,HFMETAR_5min,2569,2562,2569,0,0,0,0,0,0,0
+old_2025-12-10..18,NYC,METAR_hourly_or_special,216,216,0,0,106,216,23,216,36,0

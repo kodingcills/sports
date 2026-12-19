@@ -1,0 +1,415 @@
+{
+  "probed_at_utc": "2026-12-19T14:49:08.430675+00:00",
+  "buckets": {
+    "HRRR": {
+      "bucket": "noaa-hrrr-bdp-pds",
+      "anonymous_access": true,
+      "families": {
+        "hrrr": {
+          "n_day_prefixes": 4525,
+          "earliest": "20140730",
+          "latest": "20261219",
+          "missing_days_in_span": 1
+        },
+        "hrrr_v2": {
+          "n_day_prefixes": 206,
+          "earliest": "20160122",
+          "latest": "20160823",
+          "missing_days_in_span": 9
+        },
+        "nwges/": {
+          "n_day_prefixes": 0,
+          "earliest": null,
+          "latest": null
+        }
+      },
+      "root_objects": [
+        "index.html"
+      ]
+    },
+    "GEFS": {
+      "bucket": "noaa-gefs-pds",
+      "anonymous_access": true,
+      "families": {
+        "gefs": {
+          "n_day_prefixes": 3640,
+          "earliest": "20170101",
+          "latest": "20261219",
+          "missing_days_in_span": 0
+        }
+      },
+      "root_objects": [
+        "index.html"
+      ]
+    },
+    "NBM": {
+      "bucket": "noaa-nbm-grib2-pds",
+      "anonymous_access": true,
+      "families": {
+        "blend": {
+          "n_day_prefixes": 2404,
+          "earliest": "20200518",
+          "latest": "20261219",
+          "missing_days_in_span": 3
+        }
+      },
+      "root_objects": [
+        "index.html"
+      ]
+    },
+    "RRFS_OPS": {
+      "bucket": "noaa-rrfs-ops-pds",
+      "anonymous_access": true,
+      "families": {
+        "firewx": {
+          "n_day_prefixes": 129,
+          "earliest": "20260813",
+          "latest": "20261219",
+          "missing_days_in_span": 0
+        },
+        "refs": {
+          "n_day_prefixes": 130,
+          "earliest": "20260812",
+          "latest": "20261219",
+          "missing_days_in_span": 0
+        },
+        "rrfs": {
+          "n_day_prefixes": 130,
+          "earliest": "20260812",
+          "latest": "20261219",
+          "missing_days_in_span": 0
+        },
+        "rrfsens": {
+          "n_day_prefixes": 102,
+          "earliest": "20260909",
+          "latest": "20261219",
+          "missing_days_in_span": 0
+        }
+      },
+      "root_objects": [
+        "index.html"
+      ]
+    },
+    "RRFS_RETRO": {
+      "bucket": "noaa-rrfs-pds",
+      "anonymous_access": true,
+      "families": {
+        "retro_output_final/": {
+          "n_day_prefixes": 0,
+          "earliest": null,
+          "latest": null
+        },
+        "rrfs_retro_maps/": {
+          "n_day_prefixes": 0,
+          "earliest": null,
+          "latest": null
+        },
+        "sample_rotlat_awips/": {
+          "n_day_prefixes": 0,
+          "earliest": null,
+          "latest": null
+        }
+      },
+      "root_objects": [
+        "index.html"
+      ]
+    },
+    "AI_GLOBAL": {
+      "bucket": "noaa-nws-graphcastgfs-pds",
+      "anonymous_access": true,
+      "families": {
+        "EAGLE_ensemble/": {
+          "n_day_prefixes": 0,
+          "earliest": null,
+          "latest": null
+        },
+        "Truth_Zarr/": {
+          "n_day_prefixes": 0,
+          "earliest": null,
+          "latest": null
+        },
+        "aigfs": {
+          "n_day_prefixes": 242,
+          "earliest": "20260416",
+          "latest": "20261218",
+          "missing_days_in_span": 5
+        },
+        "edr-api/": {
+          "n_day_prefixes": 0,
+          "earliest": null,
+          "latest": null
+        },
+        "gfsv17/": {
+          "n_day_prefixes": 0,
+          "earliest": null,
+          "latest": null
+        },
+        "graphcastgfs": {
+          "n_day_prefixes": 821,
+          "earliest": "20240205",
+          "latest": "20260505",
+          "missing_days_in_span": 0
+        },
+        "graphcastgfs_weights/": {
+          "n_day_prefixes": 0,
+          "earliest": null,
+          "latest": null
+        },
+        "hindcast/": {
+          "n_day_prefixes": 0,
+          "earliest": null,
+          "latest": null
+        },
+        "hindcast2/": {
+          "n_day_prefixes": 0,
+          "earliest": null,
+          "latest": null
+        },
+        "hindcast_2025/": {
+          "n_day_prefixes": 0,
+          "earliest": null,
+          "latest": null
+        },
+        "hindcast_aigfsdev2.5/": {
+          "n_day_prefixes": 0,
+          "earliest": null,
+          "latest": null
+        },
+        "hindcast_amse12/": {
+          "n_day_prefixes": 0,
+          "earliest": null,
+          "latest": null
+        },
+        "hurricanes/": {
+          "n_day_prefixes": 0,
+          "earliest": null,
+          "latest": null
+        },
+        "pmlgefs/": {
+          "n_day_prefixes": 0,
+          "earliest": null,
+          "latest": null
+        },
+        "test/": {
+          "n_day_prefixes": 0,
+          "earliest": null,
+          "latest": null
+        }
+      },
+      "root_objects": [
+        "index.html"
+      ]
+    },
+    "AIGEFS": {
+      "bucket": "noaa-nws-graphcastgfs-pds",
+      "prefix": "EAGLE_ensemble/aigefs.YYYYMMDD/",
+      "n_day_prefixes": 565,
+      "earliest": "20250601",
+      "latest": "20261217"
+    }
+  },
+  "guessed_bucket_checks": {
+    "noaa-rrfs-pds-1": "HTTP 404",
+    "noaa-aigfs-pds": "HTTP 404",
+    "noaa-aigefs-pds": "HTTP 404",
+    "noaa-aigfs": "HTTP 404",
+    "noaa-aigefs": "HTTP 404",
+    "noaa-ncep-aigfs": "HTTP 404",
+    "noaa-aigfs-ops-pds": "HTTP 404",
+    "noaa-graphcast-pds": "HTTP 404"
+  },
+  "gefs_layout_by_date": {
+    "20170101": [],
+    "20191218": [
+      "gefs.20191218/00/pgrb2a/",
+      "gefs.20191218/00/pgrb2b/"
+    ],
+    "20200901": [
+      "gefs.20200901/00/pgrb2a/",
+      "gefs.20200901/00/pgrb2b/"
+    ],
+    "20200923": [
+      "gefs.20200923/00/atmos/",
+      "gefs.20200923/00/chem/",
+      "gefs.20200923/00/pgrb2a/",
+      "gefs.20200923/00/pgrb2b/",
+      "gefs.20200923/00/wave/"
+    ],
+    "20200924": [
+      "gefs.20200924/00/atmos/",
+      "gefs.20200924/00/chem/",
+      "gefs.20200924/00/wave/"
+    ],
+    "20201001": [
+      "gefs.20201001/00/atmos/",
+      "gefs.20201001/00/chem/",
+      "gefs.20201001/00/wave/"
+    ],
+    "20210101": [
+      "gefs.20210101/00/atmos/",
+      "gefs.20210101/00/chem/",
+      "gefs.20210101/00/wave/"
+    ]
+  },
+  "cycles_present": {
+    "HRRR_20261218": [
+      "00",
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23"
+    ],
+    "HRRR_20261219": [
+      "00",
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "GEFS_20261218": [
+      "00",
+      "06",
+      "12",
+      "18"
+    ],
+    "GEFS_20261219": [
+      "00",
+      "06"
+    ],
+    "NBM_20261218": [
+      "00",
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23"
+    ],
+    "NBM_20261219": [
+      "00",
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14"
+    ],
+    "RRFS_20261218": [
+      "00",
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23"
+    ],
+    "RRFS_20261219": [
+      "00",
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "AIGFS_20261218": [
+      "00",
+      "06"
+    ],
+    "AIGFS_20261219": []
+  },
+  "rrfs_20261218_12z_products": {
+    "2dfld.13km.na": 85,
+    "2dfld.2p5km.hi": 85,
+    "2dfld.2p5km.pr": 85,
+    "2dfld.2p5km.subh.hi": 18,
+    "2dfld.2p5km.subh.pr": 18,
+    "2dfld.3km.ak": 85,
+    "2dfld.3km.conus": 85,
+    "2dfld.3km.subh.ak": 18,
+    "2dfld.3km.subh.conus": 18,
+    "2dfld_awipsubset.3km.na": 25,
+    "prslev.13km.na": 85,
+    "prslev.2p5km.hi": 85,
+    "prslev.2p5km.pr": 85,
+    "prslev.3km.ak": 85,
+    "prslev.3km.conus": 85
+  }
+}

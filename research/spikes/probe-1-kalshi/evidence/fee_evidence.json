@@ -1,0 +1,139 @@
+{
+ "fee_changes_for_high_temp_series": [],
+ "fee_changes_http_status": 200,
+ "fee_changes_total_rows": 125,
+ "fee_schedule_effective": [
+  "July 7, 2026"
+ ],
+ "fee_schedule_formula_lines": [
+  "fees = round up(M x 0.07 x C x P x (1-P))",
+  "P = the price of a contract in dollars (50 cents is 0.5)",
+  "C = the number of contracts being traded",
+  "M = the multiplier for each contract (default is 1 unless otherwise indicated)",
+  "round up = rounds up such that the fee + positionCost is rounded to a centicent",
+  "fees = round up(M x 0.0175 x C x P x (1-P)) P = the price of a contract in dollars (50 cents is 0.5) C = the number of contracts being traded M = the multiplier for each contract (default is 0 unless otherwise indicated) round up = rounds up such that the fee + positionCost is rounded to a centicent Please refer to https://kalshi.com/fee-schedule for scheduled upcoming fee changes. Maker fees are charged for orders placed that are not immediately matched and are instead left as resting orders on the orderbook. These fees are only charged when a trade is ultimately executed, there are no fees associated with canceling a resting order.",
+  "Last updated and effective: July 7, 2026KXNCAAFB12 Big 12 Champion 1 1",
+  "KXNFLNFCCHAMP Last updated and effective: July 7, 2026National Football Conference Champion 1 1",
+  "KXRATECUTCOUNT Number of rate cuts 1 1 Last updated and effective: July 7, 2026",
+  "Last updated and effective: July 7, 2026"
+ ],
+ "fee_schedule_mentions_high_temp_series": [],
+ "fee_schedule_pdf_attempts": [
+  {
+   "content_type": "text/html; charset=utf-8",
+   "status": 429,
+   "url": "https://kalshi.com/docs/kalshi-fee-schedule.pdf"
+  }
+ ],
+ "fee_schedule_text_source": "evidence/kalshi-fee-schedule.pdf -> docs/kalshi-fee-schedule.txt",
+ "series_fee_fields": {
+  "HIGHNY": {
+   "fee_multiplier": 1,
+   "fee_type": "quadratic"
+  },
+  "KXDENHIGH": {
+   "fee_multiplier": 1,
+   "fee_type": "quadratic"
+  },
+  "KXHIGHAUS": {
+   "fee_multiplier": 1,
+   "fee_type": "quadratic"
+  },
+  "KXHIGHCHI": {
+   "fee_multiplier": 1,
+   "fee_type": "quadratic"
+  },
+  "KXHIGHDEN": {
+   "fee_multiplier": 1,
+   "fee_type": "quadratic"
+  },
+  "KXHIGHHOU": {
+   "fee_multiplier": 1,
+   "fee_type": "quadratic"
+  },
+  "KXHIGHLAX": {
+   "fee_multiplier": 1,
+   "fee_type": "quadratic"
+  },
+  "KXHIGHMIA": {
+   "fee_multiplier": 1,
+   "fee_type": "quadratic"
+  },
+  "KXHIGHNY": {
+   "fee_multiplier": 1,
+   "fee_type": "quadratic"
+  },
+  "KXHIGHPHIL": {
+   "fee_multiplier": 1,
+   "fee_type": "quadratic"
+  },
+  "KXHIGHTATL": {
+   "fee_multiplier": 1,
+   "fee_type": "quadratic"
+  },
+  "KXHIGHTBOS": {
+   "fee_multiplier": 1,
+   "fee_type": "quadratic"
+  },
+  "KXHIGHTDAL": {
+   "fee_multiplier": 1,
+   "fee_type": "quadratic"
+  },
+  "KXHIGHTDC": {
+   "fee_multiplier": 1,
+   "fee_type": "quadratic"
+  },
+  "KXHIGHTEWR": {
+   "fee_multiplier": 1,
+   "fee_type": "quadratic"
+  },
+  "KXHIGHTHOU": {
+   "fee_multiplier": 1,
+   "fee_type": "quadratic"
+  },
+  "KXHIGHTLV": {
+   "fee_multiplier": 1,
+   "fee_type": "quadratic"
+  },
+  "KXHIGHTMIN": {
+   "fee_multiplier": 1,
+   "fee_type": "quadratic"
+  },
+  "KXHIGHTNOLA": {
+   "fee_multiplier": 1,
+   "fee_type": "quadratic"
+  },
+  "KXHIGHTOKC": {
+   "fee_multiplier": 1,
+   "fee_type": "quadratic"
+  },
+  "KXHIGHTPHX": {
+   "fee_multiplier": 1,
+   "fee_type": "quadratic"
+  },
+  "KXHIGHTSAN": {
+   "fee_multiplier": 1,
+   "fee_type": "quadratic"
+  },
+  "KXHIGHTSATX": {
+   "fee_multiplier": 1,
+   "fee_type": "quadratic"
+  },
+  "KXHIGHTSEA": {
+   "fee_multiplier": 1,
+   "fee_type": "quadratic"
+  },
+  "KXHIGHTSFO": {
+   "fee_multiplier": 1,
+   "fee_type": "quadratic"
+  },
+  "KXHIGHTTTN": {
+   "fee_multiplier": 1,
+   "fee_type": "quadratic"
+  },
+  "KXHOUHIGH": {
+   "fee_multiplier": 1,
+   "fee_type": "quadratic"
+  }
+ }
+}

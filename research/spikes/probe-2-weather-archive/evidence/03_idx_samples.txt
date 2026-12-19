@@ -1,0 +1,1352 @@
+===== HRRR_sfc_f06 =====
+1:0:d=2026121812:REFC:entire atmosphere:6 hour fcst:
+2:514399:d=2026121812:RETOP:cloud top:6 hour fcst:
+3:704769:d=2026121812:var discipline=0 center=7 local_table=1 parmcat=16 parm=201:entire atmosphere:6 hour fcst:
+4:1302073:d=2026121812:VIL:entire atmosphere:6 hour fcst:
+5:1733501:d=2026121812:VIS:surface:6 hour fcst:
+6:3231929:d=2026121812:REFD:1000 m above ground:6 hour fcst:
+7:3564954:d=2026121812:REFD:4000 m above ground:6 hour fcst:
+8:3706539:d=2026121812:REFD:263 K level:6 hour fcst:
+9:3944316:d=2026121812:GUST:surface:6 hour fcst:
+10:5166685:d=2026121812:UGRD:250 mb:6 hour fcst:
+11:5925404:d=2026121812:VGRD:250 mb:6 hour fcst:
+12:6643711:d=2026121812:UGRD:300 mb:6 hour fcst:
+13:7413177:d=2026121812:VGRD:300 mb:6 hour fcst:
+14:8137133:d=2026121812:HGT:500 mb:6 hour fcst:
+15:8867134:d=2026121812:TMP:500 mb:6 hour fcst:
+16:9423629:d=2026121812:DPT:500 mb:6 hour fcst:
+17:10334571:d=2026121812:UGRD:500 mb:6 hour fcst:
+18:10935538:d=2026121812:VGRD:500 mb:6 hour fcst:
+19:11529894:d=2026121812:HGT:700 mb:6 hour fcst:
+20:12239788:d=2026121812:TMP:700 mb:6 hour fcst:
+21:12813460:d=2026121812:DPT:700 mb:6 hour fcst:
+22:13838588:d=2026121812:DZDT:700 mb:6 hour fcst:
+23:14810363:d=2026121812:UGRD:700 mb:6 hour fcst:
+24:15419988:d=2026121812:VGRD:700 mb:6 hour fcst:
+25:16025565:d=2026121812:HGT:850 mb:6 hour fcst:
+26:16770670:d=2026121812:TMP:850 mb:6 hour fcst:
+27:17367574:d=2026121812:DPT:850 mb:6 hour fcst:
+28:18524669:d=2026121812:UGRD:850 mb:6 hour fcst:
+29:19157451:d=2026121812:VGRD:850 mb:6 hour fcst:
+30:19789705:d=2026121812:TMP:925 mb:6 hour fcst:
+31:20402126:d=2026121812:DPT:925 mb:6 hour fcst:
+32:21605527:d=2026121812:UGRD:925 mb:6 hour fcst:
+33:22244418:d=2026121812:VGRD:925 mb:6 hour fcst:
+34:22875526:d=2026121812:TMP:1000 mb:6 hour fcst:
+35:23502744:d=2026121812:DPT:1000 mb:6 hour fcst:
+36:24692140:d=2026121812:UGRD:1000 mb:6 hour fcst:
+37:25337005:d=2026121812:VGRD:1000 mb:6 hour fcst:
+38:25954370:d=2026121812:MAXUVV:100-1000 mb above ground:5-6 hour max fcst:
+39:26678658:d=2026121812:MAXDVV:100-1000 mb above ground:5-6 hour max fcst:
+40:27407060:d=2026121812:DZDT:0.5-0.8 sigma layer:5-6 hour ave fcst:
+41:28047216:d=2026121812:MSLMA:mean sea level:6 hour fcst:
+42:28673418:d=2026121812:HGT:1000 mb:6 hour fcst:
+43:29420764:d=2026121812:MAXREF:1000 m above ground:5-6 hour max fcst:
+44:29756122:d=2026121812:REFD:263 K level:5-6 hour max fcst:
+45:29982427:d=2026121812:MXUPHL:5000-2000 m above ground:5-6 hour max fcst:
+46:30046208:d=2026121812:MNUPHL:5000-2000 m above ground:5-6 hour min fcst:
+47:30102143:d=2026121812:MXUPHL:2000-0 m above ground:5-6 hour max fcst:
+48:30178670:d=2026121812:MNUPHL:2000-0 m above ground:5-6 hour min fcst:
+49:30354630:d=2026121812:MXUPHL:3000-0 m above ground:5-6 hour max fcst:
+50:30426315:d=2026121812:MNUPHL:3000-0 m above ground:5-6 hour min fcst:
+51:30588997:d=2026121812:RELV:2000-0 m above ground:5-6 hour max fcst:
+52:33071906:d=2026121812:RELV:1000-0 m above ground:5-6 hour max fcst:
+53:35891595:d=2026121812:HAIL:entire atmosphere:5-6 hour max fcst:
+54:36092153:d=2026121812:HAIL:0.1 sigma level:5-6 hour max fcst:
+55:36199953:d=2026121812:HAIL:surface:5-6 hour max fcst:
+56:36200165:d=2026121812:TCOLG:entire atmosphere (considered as a single layer):5-6 hour max fcst:
+57:36261815:d=2026121812:LTNGSD:1 m above ground:6 hour fcst:
+58:36262003:d=2026121812:LTNGSD:2 m above ground:6 hour fcst:
+59:36279560:d=2026121812:LTNG:entire atmosphere:6 hour fcst:
+60:36279748:d=2026121812:UGRD:80 m above ground:6 hour fcst:
+61:37463071:d=2026121812:VGRD:80 m above ground:6 hour fcst:
+62:38596593:d=2026121812:PRES:surface:6 hour fcst:
+63:40113400:d=2026121812:HGT:surface:6 hour fcst:
+64:42267095:d=2026121812:TMP:surface:6 hour fcst:
+65:43612300:d=2026121812:ASNOW:surface:0-6 hour acc fcst:
+66:43902934:d=2026121812:MSTAV:0 m underground:6 hour fcst:
+67:45381351:d=2026121812:CNWAT:surface:6 hour fcst:
+68:45517021:d=2026121812:WEASD:surface:6 hour fcst:
+69:46031499:d=2026121812:SNOWC:surface:6 hour fcst:
+70:46282806:d=2026121812:SNOD:surface:6 hour fcst:
+71:46680063:d=2026121812:TMP:2 m above ground:6 hour fcst:
+72:47870361:d=2026121812:POT:2 m above ground:6 hour fcst:
+73:48991266:d=2026121812:SPFH:2 m above ground:6 hour fcst:
+74:50423713:d=2026121812:DPT:2 m above ground:6 hour fcst:
+75:51673624:d=2026121812:RH:2 m above ground:6 hour fcst:
+76:53309755:d=2026121812:MASSDEN:8 m above ground:6 hour fcst:
+77:54270859:d=2026121812:UGRD:10 m above ground:6 hour fcst:
+78:56652474:d=2026121812:VGRD:10 m above ground:6 hour fcst:
+79:59034089:d=2026121812:WIND:10 m above ground:5-6 hour max fcst:
+80:60257956:d=2026121812:MAXUW:10 m above ground:5-6 hour max fcst:
+81:61582354:d=2026121812:MAXVW:10 m above ground:5-6 hour max fcst:
+82:62882472:d=2026121812:CPOFP:surface:6 hour fcst:
+83:63046609:d=2026121812:PRATE:surface:6 hour fcst:
+84:63117718:d=2026121812:APCP:surface:0-6 hour acc fcst:
+85:63515418:d=2026121812:WEASD:surface:0-6 hour acc fcst:
+86:63801754:d=2026121812:FROZR:surface:0-6 hour acc fcst:
+87:63963008:d=2026121812:FRZR:surface:0-6 hour acc fcst:
+88:64136470:d=2026121812:SSRUN:surface:5-6 hour acc fcst:
+89:64142891:d=2026121812:BGRUN:surface:5-6 hour acc fcst:
+90:64143173:d=2026121812:APCP:surface:5-6 hour acc fcst:
+91:64379950:d=2026121812:WEASD:surface:5-6 hour acc fcst:
+92:64644088:d=2026121812:FROZR:surface:5-6 hour acc fcst:
+93:64741952:d=2026121812:CSNOW:surface:6 hour fcst:
+94:64777817:d=2026121812:CICEP:surface:6 hour fcst:
+95:64781319:d=2026121812:CFRZR:surface:6 hour fcst:
+96:64785009:d=2026121812:CRAIN:surface:6 hour fcst:
+97:64845158:d=2026121812:SFCR:surface:6 hour fcst:
+98:66785115:d=2026121812:FRICV:surface:6 hour fcst:
+99:67954559:d=2026121812:SHTFL:surface:6 hour fcst:
+100:69427639:d=2026121812:LHTFL:surface:6 hour fcst:
+101:70914385:d=2026121812:VEG:surface:6 hour fcst:
+102:72524470:d=2026121812:VEGMIN:surface:6 hour fcst:
+103:74095567:d=2026121812:VEGMAX:surface:6 hour fcst:
+104:75735728:d=2026121812:LAI:surface:6 hour fcst:
+105:76416658:d=2026121812:GFLUX:surface:6 hour fcst:
+106:77570437:d=2026121812:VGTYP:surface:6 hour fcst:
+107:78351690:d=2026121812:LFTX:500-1000 mb:6 hour fcst:
+108:79303144:d=2026121812:CAPE:surface:6 hour fcst:
+109:79552016:d=2026121812:CIN:surface:6 hour fcst:
+110:79864635:d=2026121812:PWAT:entire atmosphere (considered as a single layer):6 hour fcst:
+111:80707977:d=2026121812:AOTK:entire atmosphere (considered as a single layer):6 hour fcst:
+112:81904450:d=2026121812:COLMD:entire atmosphere (considered as a single layer):6 hour fcst:
+113:83128522:d=2026121812:TCOLW:entire atmosphere:6 hour fcst:
+114:84726822:d=2026121812:TCOLI:entire atmosphere:6 hour fcst:
+115:86402050:d=2026121812:TCDC:boundary layer cloud layer:6 hour fcst:
+116:87138581:d=2026121812:LCDC:low cloud layer:6 hour fcst:
+117:87929668:d=2026121812:MCDC:middle cloud layer:6 hour fcst:
+118:88271747:d=2026121812:HCDC:high cloud layer:6 hour fcst:
+119:88596766:d=2026121812:TCDC:entire atmosphere:6 hour fcst:
+120:89223538:d=2026121812:HGT:cloud ceiling:6 hour fcst:
+121:90926347:d=2026121812:HGT:cloud base:6 hour fcst:
+122:93650650:d=2026121812:PRES:cloud base:6 hour fcst:
+123:94464896:d=2026121812:PRES:cloud top:6 hour fcst:
+124:95220847:d=2026121812:HGT:cloud top:6 hour fcst:
+125:96688100:d=2026121812:ULWRF:top of atmosphere:6 hour fcst:
+126:98630478:d=2026121812:DSWRF:surface:6 hour fcst:
+127:101151417:d=2026121812:DLWRF:surface:6 hour fcst:
+128:103257350:d=2026121812:USWRF:surface:6 hour fcst:
+129:105343911:d=2026121812:ULWRF:surface:6 hour fcst:
+130:107003939:d=2026121812:CFNSF:surface:6 hour fcst:
+131:107007897:d=2026121812:VBDSF:surface:6 hour fcst:
+132:108725659:d=2026121812:VDDSF:surface:6 hour fcst:
+133:111343569:d=2026121812:USWRF:top of atmosphere:6 hour fcst:
+134:113893114:d=2026121812:HLCY:3000-0 m above ground:6 hour fcst:
+135:115094592:d=2026121812:HLCY:1000-0 m above ground:6 hour fcst:
+136:117024294:d=2026121812:USTM:0-6000 m above ground:6 hour fcst:
+137:118025921:d=2026121812:VSTM:0-6000 m above ground:6 hour fcst:
+138:118994585:d=2026121812:VUCSH:0-1000 m above ground:6 hour fcst:
+139:121376200:d=2026121812:VVCSH:0-1000 m above ground:6 hour fcst:
+140:123757815:d=2026121812:VUCSH:0-6000 m above ground:6 hour fcst:
+141:126377572:d=2026121812:VVCSH:0-6000 m above ground:6 hour fcst:
+142:128997329:d=2026121812:HGT:0C isotherm:6 hour fcst:
+143:131145341:d=2026121812:RH:0C isotherm:6 hour fcst:
+144:131929949:d=2026121812:PRES:0C isotherm:6 hour fcst:
+145:132812993:d=2026121812:HGT:highest tropospheric freezing level:6 hour fcst:
+146:133573072:d=2026121812:RH:highest tropospheric freezing level:6 hour fcst:
+147:134328565:d=2026121812:PRES:highest tropospheric freezing level:6 hour fcst:
+148:135179276:d=2026121812:HGT:263 K level:6 hour fcst:
+149:135917464:d=2026121812:HGT:253 K level:6 hour fcst:
+150:136585001:d=2026121812:4LFTX:180-0 mb above ground:6 hour fcst:
+151:137529971:d=2026121812:CAPE:180-0 mb above ground:6 hour fcst:
+152:137801697:d=2026121812:CIN:180-0 mb above ground:6 hour fcst:
+153:138081038:d=2026121812:HPBL:surface:6 hour fcst:
+154:141011058:d=2026121812:HGT:level of adiabatic condensation from sfc:6 hour fcst:
+155:143980159:d=2026121812:CAPE:90-0 mb above ground:6 hour fcst:
+156:144187124:d=2026121812:CIN:90-0 mb above ground:6 hour fcst:
+157:144481798:d=2026121812:CAPE:255-0 mb above ground:6 hour fcst:
+158:144699117:d=2026121812:CIN:255-0 mb above ground:6 hour fcst:
+159:144948656:d=2026121812:HGT:equilibrium level:6 hour fcst:
+160:146942466:d=2026121812:PLPL:255-0 mb above ground:6 hour fcst:
+161:147922826:d=2026121812:CAPE:0-3000 m above ground:6 hour fcst:
+162:148627351:d=2026121812:HGT:level of free convection:6 hour fcst:
+163:151309035:d=2026121812:EFHL:surface:6 hour fcst:
+164:152074496:d=2026121812:CANGLE:0-500 m above ground:6 hour fcst:
+165:154317670:d=2026121812:LAYTH:261 K level - 256 K level:6 hour fcst:
+166:155742158:d=2026121812:ESP:0-3000 m above ground:6 hour fcst:
+167:156407131:d=2026121812:RHPW:entire atmosphere:6 hour fcst:
+168:157593665:d=2026121812:LAND:surface:6 hour fcst:
+169:157644139:d=2026121812:ICEC:surface:6 hour fcst:
+170:157648082:d=2026121812:SBT123:top of atmosphere:6 hour fcst:
+171:159189716:d=2026121812:SBT124:top of atmosphere:6 hour fcst:
+172:161555476:d=2026121812:SBT113:top of atmosphere:6 hour fcst:
+173:162957899:d=2026121812:SBT114:top of atmosphere:6 hour fcst:
+
+
+===== GEFS_gep01_f024 =====
+1:0:d=2026121800:VIS:surface:24 hour fcst:ENS=+1
+2:355268:d=2026121800:GUST:surface:24 hour fcst:ENS=+1
+3:901340:d=2026121800:MSLET:mean sea level:24 hour fcst:ENS=+1
+4:1805999:d=2026121800:PRES:surface:24 hour fcst:ENS=+1
+5:2552329:d=2026121800:TSOIL:0-0.1 m below ground:24 hour fcst:ENS=+1
+6:3062724:d=2026121800:SOILW:0-0.1 m below ground:24 hour fcst:ENS=+1
+7:3421579:d=2026121800:WEASD:surface:24 hour fcst:ENS=+1
+8:3707775:d=2026121800:SNOD:surface:24 hour fcst:ENS=+1
+9:3985449:d=2026121800:ICETK:surface:24 hour fcst:ENS=+1
+10:4079308:d=2026121800:TMP:2 m above ground:24 hour fcst:ENS=+1
+11:4825444:d=2026121800:DPT:2 m above ground:24 hour fcst:ENS=+1
+12:5600899:d=2026121800:RH:2 m above ground:24 hour fcst:ENS=+1
+13:6262778:d=2026121800:TMAX:2 m above ground:18-24 hour max fcst:ENS=+1
+14:6995817:d=2026121800:TMIN:2 m above ground:18-24 hour min fcst:ENS=+1
+15:7738679:d=2026121800:UGRD:10 m above ground:24 hour fcst:ENS=+1
+16:8572643:d=2026121800:VGRD:10 m above ground:24 hour fcst:ENS=+1
+17:9392231:d=2026121800:CPOFP:surface:24 hour fcst:ENS=+1
+18:9987754:d=2026121800:APCP:surface:18-24 hour acc fcst:ENS=+1
+19:10260367:d=2026121800:CSNOW:surface:18-24 hour ave fcst:ENS=+1
+20:10291040:d=2026121800:CICEP:surface:18-24 hour ave fcst:ENS=+1
+21:10291405:d=2026121800:CFRZR:surface:18-24 hour ave fcst:ENS=+1
+22:10292520:d=2026121800:CRAIN:surface:18-24 hour ave fcst:ENS=+1
+23:10371254:d=2026121800:LHTFL:surface:18-24 hour ave fcst:ENS=+1
+24:11179059:d=2026121800:SHTFL:surface:18-24 hour ave fcst:ENS=+1
+25:11924104:d=2026121800:CAPE:surface:24 hour fcst:ENS=+1
+26:12361681:d=2026121800:CIN:surface:24 hour fcst:ENS=+1
+27:12867788:d=2026121800:PWAT:entire atmosphere (considered as a single layer):24 hour fcst:ENS=+1
+28:13317731:d=2026121800:TCDC:entire atmosphere:18-24 hour ave fcst:ENS=+1
+29:13875824:d=2026121800:HGT:cloud ceiling:24 hour fcst:ENS=+1
+30:14875971:d=2026121800:DSWRF:surface:18-24 hour ave fcst:ENS=+1
+31:15740961:d=2026121800:DLWRF:surface:18-24 hour ave fcst:ENS=+1
+32:16222314:d=2026121800:USWRF:surface:18-24 hour ave fcst:ENS=+1
+33:16936673:d=2026121800:ULWRF:surface:18-24 hour ave fcst:ENS=+1
+34:17308909:d=2026121800:ULWRF:top of atmosphere:18-24 hour ave fcst:ENS=+1
+35:17746375:d=2026121800:HLCY:3000-0 m above ground:24 hour fcst:ENS=+1
+36:18342891:d=2026121800:CAPE:180-0 mb above ground:24 hour fcst:ENS=+1
+37:18774675:d=2026121800:CIN:180-0 mb above ground:24 hour fcst:ENS=+1
+38:19268873:d=2026121800:PRMSL:mean sea level:24 hour fcst:ENS=+1
+
+
+===== GEFS_gec00_f024 =====
+1:0:d=2026121800:VIS:surface:24 hour fcst:ENS=low-res ctl
+2:347495:d=2026121800:GUST:surface:24 hour fcst:ENS=low-res ctl
+3:886378:d=2026121800:MSLET:mean sea level:24 hour fcst:ENS=low-res ctl
+4:1780734:d=2026121800:PRES:surface:24 hour fcst:ENS=low-res ctl
+5:2520966:d=2026121800:TSOIL:0-0.1 m below ground:24 hour fcst:ENS=low-res ctl
+6:3031478:d=2026121800:SOILW:0-0.1 m below ground:24 hour fcst:ENS=low-res ctl
+7:3390249:d=2026121800:WEASD:surface:24 hour fcst:ENS=low-res ctl
+8:3676282:d=2026121800:SNOD:surface:24 hour fcst:ENS=low-res ctl
+9:3953641:d=2026121800:ICETK:surface:24 hour fcst:ENS=low-res ctl
+10:4047480:d=2026121800:TMP:2 m above ground:24 hour fcst:ENS=low-res ctl
+11:4794760:d=2026121800:DPT:2 m above ground:24 hour fcst:ENS=low-res ctl
+12:5565115:d=2026121800:RH:2 m above ground:24 hour fcst:ENS=low-res ctl
+13:6222744:d=2026121800:TMAX:2 m above ground:18-24 hour max fcst:ENS=low-res ctl
+14:6947416:d=2026121800:TMIN:2 m above ground:18-24 hour min fcst:ENS=low-res ctl
+15:7686379:d=2026121800:UGRD:10 m above ground:24 hour fcst:ENS=low-res ctl
+16:8511857:d=2026121800:VGRD:10 m above ground:24 hour fcst:ENS=low-res ctl
+17:9322759:d=2026121800:CPOFP:surface:24 hour fcst:ENS=low-res ctl
+18:9911298:d=2026121800:APCP:surface:18-24 hour acc fcst:ENS=low-res ctl
+19:10187233:d=2026121800:CSNOW:surface:18-24 hour ave fcst:ENS=low-res ctl
+20:10217183:d=2026121800:CICEP:surface:18-24 hour ave fcst:ENS=low-res ctl
+21:10217550:d=2026121800:CFRZR:surface:18-24 hour ave fcst:ENS=low-res ctl
+22:10218521:d=2026121800:CRAIN:surface:18-24 hour ave fcst:ENS=low-res ctl
+23:10296325:d=2026121800:LHTFL:surface:18-24 hour ave fcst:ENS=low-res ctl
+24:11099743:d=2026121800:SHTFL:surface:18-24 hour ave fcst:ENS=low-res ctl
+25:11840880:d=2026121800:CAPE:surface:24 hour fcst:ENS=low-res ctl
+26:12276637:d=2026121800:CIN:surface:24 hour fcst:ENS=low-res ctl
+27:12794131:d=2026121800:PWAT:entire atmosphere (considered as a single layer):24 hour fcst:ENS=low-res ctl
+28:13237798:d=2026121800:TCDC:entire atmosphere:18-24 hour ave fcst:ENS=low-res ctl
+29:13794148:d=2026121800:HGT:cloud ceiling:24 hour fcst:ENS=low-res ctl
+30:14791228:d=2026121800:DSWRF:surface:18-24 hour ave fcst:ENS=low-res ctl
+31:15657235:d=2026121800:DLWRF:surface:18-24 hour ave fcst:ENS=low-res ctl
+32:16138050:d=2026121800:USWRF:surface:18-24 hour ave fcst:ENS=low-res ctl
+33:16853478:d=2026121800:ULWRF:surface:18-24 hour ave fcst:ENS=low-res ctl
+34:17224361:d=2026121800:ULWRF:top of atmosphere:18-24 hour ave fcst:ENS=low-res ctl
+35:17660275:d=2026121800:HLCY:3000-0 m above ground:24 hour fcst:ENS=low-res ctl
+36:18245844:d=2026121800:CAPE:180-0 mb above ground:24 hour fcst:ENS=low-res ctl
+37:18676351:d=2026121800:CIN:180-0 mb above ground:24 hour fcst:ENS=low-res ctl
+38:19168919:d=2026121800:PRMSL:mean sea level:24 hour fcst:ENS=low-res ctl
+
+
+===== NBM_core_f024 =====
+1:0:d=2026121812:APTMP:2 m above ground:24 hour fcst:
+2:2251115:d=2026121812:CDCB:reserved:24 hour fcst:
+3:3770525:d=2026121812:TCDC:reserved:24 hour fcst:
+4:4578386:d=2026121812:CDCTOP:reserved:24 hour fcst:
+5:6743914:d=2026121812:CDCB:reserved:24 hour fcst:
+6:8616857:d=2026121812:TCDC:reserved:24 hour fcst:
+7:9542752:d=2026121812:CDCTOP:reserved:24 hour fcst:
+8:11493968:d=2026121812:CDCB:reserved:24 hour fcst:
+9:11811838:d=2026121812:TCDC:reserved:24 hour fcst:
+10:12229542:d=2026121812:CDCTOP:reserved:24 hour fcst:
+11:12574840:d=2026121812:CDCB:high cloud layer:24 hour fcst:
+12:13365377:d=2026121812:TCDC:high cloud layer:24 hour fcst:
+13:13763831:d=2026121812:CAPE:surface:24 hour fcst:
+14:15036186:d=2026121812:CAPE:surface:24 hour fcst:ens std dev
+15:17929881:d=2026121812:CEIL:cloud ceiling:24 hour fcst:
+16:19653604:d=2026121812:CEIL:cloud ceiling:24 hour fcst:prob <304.8:prob fcst 3/7:probability forecast
+17:20448476:d=2026121812:CEIL:cloud ceiling:24 hour fcst:prob <609.6:prob fcst 4/7:probability forecast
+18:21361503:d=2026121812:CEIL:cloud ceiling:24 hour fcst:prob <152.4:prob fcst 2/7:probability forecast
+19:22037253:d=2026121812:CEIL:cloud ceiling:24 hour fcst:prob <914.5:prob fcst 5/7:probability forecast
+20:22999882:d=2026121812:CEIL:cloud ceiling:24 hour fcst:prob <2011.68:prob fcst 6/7:probability forecast
+21:23982171:d=2026121812:CEIL:cloud base:24 hour fcst:
+22:26881468:d=2026121812:CWASP:surface:24 hour fcst:5% level
+23:27770245:d=2026121812:CWASP:surface:24 hour fcst:10% level
+24:28659973:d=2026121812:CWASP:surface:24 hour fcst:25% level
+25:29556908:d=2026121812:CWASP:surface:24 hour fcst:50% level
+26:30445092:d=2026121812:CWASP:surface:24 hour fcst:75% level
+27:31345881:d=2026121812:CWASP:surface:24 hour fcst:90% level
+28:32258409:d=2026121812:CWASP:surface:24 hour fcst:95% level
+29:33172813:d=2026121812:CWASP:surface:24 hour fcst:unknown derived fcst
+30:35237578:d=2026121812:CWASP:surface:24 hour fcst:prob >50:prob fcst 255/255
+31:35772642:d=2026121812:CWASP:surface:24 hour fcst:prob >65:prob fcst 255/255
+32:36260047:d=2026121812:CWASP:surface:24 hour fcst:prob >70:prob fcst 255/255
+33:36740635:d=2026121812:CWASP:surface:24 hour fcst:prob >75:prob fcst 255/255
+34:37215783:d=2026121812:CWASP:surface:24 hour fcst:prob >85:prob fcst 255/255
+35:37684503:d=2026121812:DPT:2 m above ground:24 hour fcst:
+36:39543024:d=2026121812:DPT:2 m above ground:24 hour fcst:ens std dev
+37:41703543:d=2026121812:DSWRF:surface:24 hour fcst:
+38:42261282:d=2026121812:RETOP:cloud top:24 hour fcst:
+39:44144833:d=2026121812:ELLINX:400-300 mb:24 hour fcst:
+40:45332229:d=2026121812:FICEAC:surface:23-24 hour acc fcst:
+41:45835452:d=2026121812:FICEAC:surface:18-24 hour acc fcst:
+42:46359425:d=2026121812:FRZSPR:surface:24 hour fcst:
+43:46554099:d=2026121812:FICEAC:surface:18-24 hour acc@(fcst,dt=6 hour),missing=0:1% level
+44:47022466:d=2026121812:FICEAC:surface:18-24 hour acc@(fcst,dt=6 hour),missing=0:5% level
+45:47490833:d=2026121812:FICEAC:surface:18-24 hour acc@(fcst,dt=6 hour),missing=0:10% level
+46:47959200:d=2026121812:FICEAC:surface:18-24 hour acc@(fcst,dt=6 hour),missing=0:20% level
+47:48427567:d=2026121812:FICEAC:surface:18-24 hour acc@(fcst,dt=6 hour),missing=0:25% level
+48:48895934:d=2026121812:FICEAC:surface:18-24 hour acc@(fcst,dt=6 hour),missing=0:30% level
+49:49364301:d=2026121812:FICEAC:surface:18-24 hour acc@(fcst,dt=6 hour),missing=0:40% level
+50:49832668:d=2026121812:FICEAC:surface:18-24 hour acc@(fcst,dt=6 hour),missing=0:50% level
+51:50301035:d=2026121812:FICEAC:surface:18-24 hour acc@(fcst,dt=6 hour),missing=0:60% level
+52:50769402:d=2026121812:FICEAC:surface:18-24 hour acc@(fcst,dt=6 hour),missing=0:70% level
+53:51238066:d=2026121812:FICEAC:surface:18-24 hour acc@(fcst,dt=6 hour),missing=0:75% level
+54:51707083:d=2026121812:FICEAC:surface:18-24 hour acc@(fcst,dt=6 hour),missing=0:80% level
+55:52179892:d=2026121812:FICEAC:surface:18-24 hour acc@(fcst,dt=6 hour),missing=0:90% level
+56:52671376:d=2026121812:FICEAC:surface:18-24 hour acc@(fcst,dt=6 hour),missing=0:95% level
+57:53187768:d=2026121812:FICEAC:surface:18-24 hour acc@(fcst,dt=6 hour),missing=0:99% level
+58:53722697:d=2026121812:FICEAC:surface:18-24 hour acc fcst:prob >0.254:prob fcst 255/255
+59:54215481:d=2026121812:FICEAC:surface:18-24 hour acc fcst:prob >2.54:prob fcst 255/255
+60:54685145:d=2026121812:FICEAC:surface:18-24 hour acc fcst:prob >6.35:prob fcst 255/255
+61:55153579:d=2026121812:FICEAC:surface:18-24 hour acc fcst:prob >12.7:prob fcst 255/255
+62:55621958:d=2026121812:FICEAC:surface:18-24 hour acc fcst:prob >25.4:prob fcst 255/255
+63:56090337:d=2026121812:TURB:surface - 1372 m above ground:24 hour fcst:
+64:56681302:d=2026121812:WDIR:surface - 610 m above ground:24 hour fcst:
+65:57303073:d=2026121812:DIST:surface - 610 m above ground:24 hour fcst:
+66:57964981:d=2026121812:WIND:surface - 610 m above ground:24 hour fcst:
+67:58635066:d=2026121812:FOSINDX:surface:18-24 hour max fcst:
+68:60646038:d=2026121812:MAXREF:1000 m above ground:23-24 hour max fcst:
+69:62452560:d=2026121812:TMIN:2 m above ground:12-24 hour min fcst:
+70:64571408:d=2026121812:TMIN:2 m above ground:12-24 hour min fcst:ens std dev
+71:66797066:d=2026121812:MIXHT:entire atmosphere (considered as a single layer):24 hour fcst:
+72:68643031:d=2026121812:CAPE:surface:24 hour fcst:10% level
+73:69687549:d=2026121812:CAPE:surface:24 hour fcst:50% level
+74:70947827:d=2026121812:CAPE:surface:24 hour fcst:90% level
+75:72364169:d=2026121812:PCPDUR:surface:12-24 hour acc fcst:
+76:73152235:d=2026121812:APCP:surface:23-24 hour acc fcst:prob >0.254:prob fcst 255/255
+77:74039172:d=2026121812:APCP:surface:18-24 hour acc fcst:prob >0.254:prob fcst 255/255
+78:75015472:d=2026121812:APCP:surface:12-24 hour acc fcst:prob >0.254:prob fcst 255/255
+79:75965492:d=2026121812:PWTHER:surface - reserved:24 hour fcst:
+80:76586088:d=2026121812:PTYPE:surface:24 hour fcst:prob >=3 <4:prob fcst 1/1
+81:77131544:d=2026121812:PTYPE:surface:24 hour fcst:prob >=1 <2:prob fcst 1/1
+82:78813069:d=2026121812:PTYPE:surface:24 hour fcst:prob >=8 <9:prob fcst 1/1
+83:79300589:d=2026121812:PTYPE:surface:24 hour fcst:prob >=5 <7:prob fcst 1/1
+84:80696855:d=2026121812:TSTM:surface:23-24 hour acc fcst:probability forecast
+85:81182942:d=2026121812:TSTM:surface:21-24 hour acc fcst:probability forecast
+86:81720657:d=2026121812:TSTM:surface:18-24 hour acc fcst:probability forecast
+87:82316970:d=2026121812:TSTM:surface:12-24 hour acc fcst:probability forecast
+88:82938982:d=2026121812:PWAT:entire atmosphere (considered as a single layer):24 hour fcst:
+89:83886976:d=2026121812:PWAT:entire atmosphere (considered as a single layer):24 hour fcst:10% level
+90:84819619:d=2026121812:PWAT:entire atmosphere (considered as a single layer):24 hour fcst:50% level
+91:85725777:d=2026121812:PWAT:entire atmosphere (considered as a single layer):24 hour fcst:90% level
+92:86667795:d=2026121812:PWAT:entire atmosphere (considered as a single layer):24 hour fcst:prob >12.7:prob fcst 255/255
+93:87505237:d=2026121812:PWAT:entire atmosphere (considered as a single layer):24 hour fcst:prob >25.4:prob fcst 255/255
+94:88106451:d=2026121812:PWAT:entire atmosphere (considered as a single layer):24 hour fcst:prob >38.1:prob fcst 255/255
+95:88709002:d=2026121812:PWAT:entire atmosphere (considered as a single layer):24 hour fcst:prob >50.8:prob fcst 255/255
+96:89203234:d=2026121812:PWAT:entire atmosphere (considered as a single layer):24 hour fcst:prob >63.5:prob fcst 255/255
+97:89671588:d=2026121812:PWAT:entire atmosphere (considered as a single layer):24 hour fcst:prob >6.35:prob fcst 255/255
+98:90735327:d=2026121812:APCP:surface:23-24 hour acc fcst:
+99:91790785:d=2026121812:APCP:surface:18-24 hour acc fcst:
+100:92928370:d=2026121812:RH:2 m above ground:24 hour fcst:
+101:94524965:d=2026121812:TCDC:surface:24 hour fcst:
+102:96011861:d=2026121812:TCDC:surface:24 hour fcst:ens std dev
+103:97394708:d=2026121812:SNOWLR:surface:24 hour fcst:1% level
+104:98672210:d=2026121812:SNOWLR:surface:24 hour fcst:5% level
+105:99944881:d=2026121812:SNOWLR:surface:24 hour fcst:10% level
+106:101230557:d=2026121812:SNOWLR:surface:24 hour fcst:20% level
+107:102531407:d=2026121812:SNOWLR:surface:24 hour fcst:25% level
+108:103840528:d=2026121812:SNOWLR:surface:24 hour fcst:30% level
+109:105155895:d=2026121812:SNOWLR:surface:24 hour fcst:40% level
+110:106480640:d=2026121812:SNOWLR:surface:24 hour fcst:50% level
+111:107811254:d=2026121812:SNOWLR:surface:24 hour fcst:60% level
+112:109153372:d=2026121812:SNOWLR:surface:24 hour fcst:70% level
+113:110503177:d=2026121812:SNOWLR:surface:24 hour fcst:75% level
+114:111862504:d=2026121812:SNOWLR:surface:24 hour fcst:80% level
+115:113216966:d=2026121812:SNOWLR:surface:24 hour fcst:90% level
+116:114587382:d=2026121812:SNOWLR:surface:24 hour fcst:95% level
+117:115963855:d=2026121812:SNOWLR:surface:24 hour fcst:99% level
+118:117355547:d=2026121812:SNOWLR:surface:24 hour fcst:
+119:118639615:d=2026121812:ASNOW:surface:23-24 hour acc@(fcst,dt=1 hour),missing=0:1% level
+120:119116850:d=2026121812:ASNOW:surface:23-24 hour acc@(fcst,dt=1 hour),missing=0:5% level
+121:119596202:d=2026121812:ASNOW:surface:23-24 hour acc@(fcst,dt=1 hour),missing=0:10% level
+122:120080671:d=2026121812:ASNOW:surface:23-24 hour acc@(fcst,dt=1 hour),missing=0:20% level
+123:120573166:d=2026121812:ASNOW:surface:23-24 hour acc@(fcst,dt=1 hour),missing=0:25% level
+124:121070108:d=2026121812:ASNOW:surface:23-24 hour acc@(fcst,dt=1 hour),missing=0:30% level
+125:121572357:d=2026121812:ASNOW:surface:23-24 hour acc@(fcst,dt=1 hour),missing=0:40% level
+126:122085791:d=2026121812:ASNOW:surface:23-24 hour acc@(fcst,dt=1 hour),missing=0:50% level
+127:122613233:d=2026121812:ASNOW:surface:23-24 hour acc@(fcst,dt=1 hour),missing=0:60% level
+128:123155352:d=2026121812:ASNOW:surface:23-24 hour acc@(fcst,dt=1 hour),missing=0:70% level
+129:123717639:d=2026121812:ASNOW:surface:23-24 hour acc@(fcst,dt=1 hour),missing=0:75% level
+130:124289129:d=2026121812:ASNOW:surface:23-24 hour acc@(fcst,dt=1 hour),missing=0:80% level
+131:124870724:d=2026121812:ASNOW:surface:23-24 hour acc@(fcst,dt=1 hour),missing=0:90% level
+132:125489196:d=2026121812:ASNOW:surface:23-24 hour acc@(fcst,dt=1 hour),missing=0:95% level
+133:126144198:d=2026121812:ASNOW:surface:23-24 hour acc@(fcst,dt=1 hour),missing=0:99% level
+134:126835090:d=2026121812:ASNOW:surface:23-24 hour acc fcst:
+135:127417182:d=2026121812:ASNOW:surface:23-24 hour acc fcst:prob >0.00254:prob fcst 255/255
+136:128062154:d=2026121812:ASNOW:surface:23-24 hour acc fcst:prob >0.0127:prob fcst 255/255
+137:128639948:d=2026121812:ASNOW:surface:23-24 hour acc fcst:prob >0.0254:prob fcst 255/255
+138:129170380:d=2026121812:ASNOW:surface:23-24 hour acc fcst:prob >0.0381:prob fcst 255/255
+139:129674983:d=2026121812:ASNOW:surface:23-24 hour acc fcst:prob >0.0508:prob fcst 255/255
+140:130166506:d=2026121812:ASNOW:surface:23-24 hour acc fcst:prob >0.0635:prob fcst 255/255
+141:130649336:d=2026121812:ASNOW:surface:23-24 hour acc fcst:prob >0.0762:prob fcst 255/255
+142:131128202:d=2026121812:ASNOW:surface:23-24 hour acc fcst:prob >0.1016:prob fcst 255/255
+143:131602236:d=2026121812:ASNOW:surface:18-24 hour acc@(fcst,dt=6 hour),missing=0:1% level
+144:132102377:d=2026121812:ASNOW:surface:18-24 hour acc@(fcst,dt=6 hour),missing=0:5% level
+145:132612915:d=2026121812:ASNOW:surface:18-24 hour acc@(fcst,dt=6 hour),missing=0:10% level
+146:133132119:d=2026121812:ASNOW:surface:18-24 hour acc@(fcst,dt=6 hour),missing=0:20% level
+147:133668826:d=2026121812:ASNOW:surface:18-24 hour acc@(fcst,dt=6 hour),missing=0:25% level
+148:134213455:d=2026121812:ASNOW:surface:18-24 hour acc@(fcst,dt=6 hour),missing=0:30% level
+149:134766593:d=2026121812:ASNOW:surface:18-24 hour acc@(fcst,dt=6 hour),missing=0:40% level
+150:135340708:d=2026121812:ASNOW:surface:18-24 hour acc@(fcst,dt=6 hour),missing=0:50% level
+151:135942238:d=2026121812:ASNOW:surface:18-24 hour acc@(fcst,dt=6 hour),missing=0:60% level
+152:136568428:d=2026121812:ASNOW:surface:18-24 hour acc@(fcst,dt=6 hour),missing=0:70% level
+153:137221460:d=2026121812:ASNOW:surface:18-24 hour acc@(fcst,dt=6 hour),missing=0:75% level
+154:137891660:d=2026121812:ASNOW:surface:18-24 hour acc@(fcst,dt=6 hour),missing=0:80% level
+155:138581303:d=2026121812:ASNOW:surface:18-24 hour acc@(fcst,dt=6 hour),missing=0:90% level
+156:139320904:d=2026121812:ASNOW:surface:18-24 hour acc@(fcst,dt=6 hour),missing=0:95% level
+157:140118378:d=2026121812:ASNOW:surface:18-24 hour acc@(fcst,dt=6 hour),missing=0:99% level
+158:140969284:d=2026121812:ASNOW:surface:18-24 hour acc fcst:
+159:141654293:d=2026121812:ASNOW:surface:18-24 hour acc fcst:prob >0.00254:prob fcst 255/255
+160:142350043:d=2026121812:ASNOW:surface:18-24 hour acc fcst:prob >0.0254:prob fcst 255/255
+161:142956517:d=2026121812:ASNOW:surface:18-24 hour acc fcst:prob >0.0508:prob fcst 255/255
+162:143529852:d=2026121812:ASNOW:surface:18-24 hour acc fcst:prob >0.1016:prob fcst 255/255
+163:144062586:d=2026121812:ASNOW:surface:18-24 hour acc fcst:prob >0.1524:prob fcst 255/255
+164:144572689:d=2026121812:ASNOW:surface:18-24 hour acc fcst:prob >0.2032:prob fcst 255/255
+165:145070677:d=2026121812:ASNOW:surface:18-24 hour acc fcst:prob >0.254:prob fcst 255/255
+166:145559341:d=2026121812:ASNOW:surface:18-24 hour acc fcst:prob >0.3048:prob fcst 255/255
+167:146042642:d=2026121812:SNOD:surface:24 hour fcst:
+168:147170453:d=2026121812:SNOD:surface:24 hour fcst:prob >0.00254:prob fcst 255/255
+169:149026836:d=2026121812:SNOD:surface:24 hour fcst:prob >0.0127:prob fcst 255/255
+170:150728535:d=2026121812:SNOD:surface:24 hour fcst:prob >0.0254:prob fcst 255/255
+171:152324019:d=2026121812:SNOWLVL:surface:24 hour fcst:1% level
+172:153301095:d=2026121812:SNOWLVL:surface:24 hour fcst:5% level
+173:154309948:d=2026121812:SNOWLVL:surface:24 hour fcst:10% level
+174:155341473:d=2026121812:SNOWLVL:surface:24 hour fcst:20% level
+175:156392953:d=2026121812:SNOWLVL:surface:24 hour fcst:25% level
+176:157462842:d=2026121812:SNOWLVL:surface:24 hour fcst:30% level
+177:158544890:d=2026121812:SNOWLVL:surface:24 hour fcst:40% level
+178:159628164:d=2026121812:SNOWLVL:surface:24 hour fcst:50% level
+179:160732825:d=2026121812:SNOWLVL:surface:24 hour fcst:60% level
+180:161828360:d=2026121812:SNOWLVL:surface:24 hour fcst:70% level
+181:162918543:d=2026121812:SNOWLVL:surface:24 hour fcst:75% level
+182:164002351:d=2026121812:SNOWLVL:surface:24 hour fcst:80% level
+183:165082089:d=2026121812:SNOWLVL:surface:24 hour fcst:90% level
+184:166166973:d=2026121812:SNOWLVL:surface:24 hour fcst:95% level
+185:167233262:d=2026121812:SNOWLVL:surface:24 hour fcst:99% level
+186:168311558:d=2026121812:SNOWLVL:0 m above mean sea level:24 hour fcst:
+187:169315587:d=2026121812:HAILPROB:surface:1-24 hour acc fcst:prob >0:prob fcst 0/21:probability forecast
+188:169335003:d=2026121812:HAILPROB:surface:20-24 hour acc fcst:prob >0:prob fcst 0/21:probability forecast
+189:169338367:d=2026121812:TORPROB:surface:1-24 hour acc fcst:prob >0:prob fcst 0/21:probability forecast
+190:169339372:d=2026121812:TORPROB:surface:20-24 hour acc fcst:prob >0:prob fcst 0/21:probability forecast
+191:169339628:d=2026121812:WINDPROB:surface:1-24 hour acc fcst:prob >0:prob fcst 0/21:probability forecast
+192:169419066:d=2026121812:WINDPROB:surface:20-24 hour acc fcst:prob >0:prob fcst 0/21:probability forecast
+193:169439379:d=2026121812:TMP:surface:24 hour fcst:
+194:169860335:d=2026121812:TMP:2 m above ground:24 hour fcst:
+195:171871725:d=2026121812:TMP:2 m above ground:24 hour fcst:ens std dev
+196:174025326:d=2026121812:TRWDIR:entire atmosphere (considered as a single layer):24 hour fcst:
+197:175331952:d=2026121812:TRWSPD:entire atmosphere (considered as a single layer):24 hour fcst:
+198:177378594:d=2026121812:THUNC:entire atmosphere:24-25 hour missing fcst:
+199:177850988:d=2026121812:VIL:entire atmosphere:24 hour fcst:
+200:180917637:d=2026121812:VIS:surface:24 hour fcst:
+201:181871523:d=2026121812:VIS:surface:24 hour fcst:prob <1609.34:prob fcst 2/6:probability forecast
+202:182388052:d=2026121812:VIS:surface:24 hour fcst:prob <3218.69:prob fcst 3/6:probability forecast
+203:183004442:d=2026121812:VIS:surface:24 hour fcst:prob <4828.03:prob fcst 4/6:probability forecast
+204:183673811:d=2026121812:VIS:surface:24 hour fcst:prob <8046.73:prob fcst 5/6:probability forecast
+205:184468839:d=2026121812:VRATE:entire atmosphere (considered as a single layer):24 hour fcst:
+206:187749726:d=2026121812:WETGLBT:surface:24 hour fcst:
+207:189082150:d=2026121812:WDIR:30 m above ground:24 hour fcst:
+208:190445319:d=2026121812:WDIR:80 m above ground:24 hour fcst:
+209:191808488:d=2026121812:WDIR:10 m above ground:24 hour fcst:
+210:193171657:d=2026121812:GUST:10 m above ground:24 hour fcst:
+211:194978693:d=2026121812:GUST:10 m above ground:24 hour fcst:ens std dev
+212:197414684:d=2026121812:WIND:30 m above ground:24 hour fcst:
+213:199471299:d=2026121812:WIND:80 m above ground:24 hour fcst:
+214:201604284:d=2026121812:WIND:10 m above ground:24 hour fcst:
+215:203608518:d=2026121812:WIND:10 m above ground:24 hour fcst:ens std dev
+
+
+===== NBM_core_f036_TMAX =====
+1:0:d=2026121812:APTMP:2 m above ground:36 hour fcst:
+2:2253016:d=2026121812:CDCB:reserved:36 hour fcst:
+3:3987505:d=2026121812:TCDC:reserved:36 hour fcst:
+4:4861729:d=2026121812:CDCTOP:reserved:36 hour fcst:
+5:6868141:d=2026121812:CDCB:reserved:36 hour fcst:
+6:8563283:d=2026121812:TCDC:reserved:36 hour fcst:
+7:9385720:d=2026121812:CDCTOP:reserved:36 hour fcst:
+8:11144110:d=2026121812:CDCB:reserved:36 hour fcst:
+9:11378842:d=2026121812:TCDC:reserved:36 hour fcst:
+10:11747907:d=2026121812:CDCTOP:reserved:36 hour fcst:
+11:12001856:d=2026121812:CDCB:high cloud layer:36 hour fcst:
+12:12750855:d=2026121812:TCDC:high cloud layer:36 hour fcst:
+13:13134286:d=2026121812:CAPE:surface:36 hour fcst:
+14:14404509:d=2026121812:CAPE:surface:36 hour fcst:ens std dev
+15:17349250:d=2026121812:CEIL:cloud ceiling:36 hour fcst:
+16:19331762:d=2026121812:CEIL:cloud ceiling:36 hour fcst:prob <304.8:prob fcst 3/7:probability forecast
+17:19888981:d=2026121812:CEIL:cloud ceiling:36 hour fcst:prob <609.6:prob fcst 4/7:probability forecast
+18:20574284:d=2026121812:CEIL:cloud ceiling:36 hour fcst:prob <152.4:prob fcst 2/7:probability forecast
+19:21008355:d=2026121812:CEIL:cloud ceiling:36 hour fcst:prob <914.5:prob fcst 5/7:probability forecast
+20:21789852:d=2026121812:CEIL:cloud ceiling:36 hour fcst:prob <2011.68:prob fcst 6/7:probability forecast
+21:22629664:d=2026121812:CEIL:cloud base:36 hour fcst:
+22:25639241:d=2026121812:CWASP:surface:36 hour fcst:5% level
+23:26535134:d=2026121812:CWASP:surface:36 hour fcst:10% level
+24:27431044:d=2026121812:CWASP:surface:36 hour fcst:25% level
+25:28322994:d=2026121812:CWASP:surface:36 hour fcst:50% level
+26:29206958:d=2026121812:CWASP:surface:36 hour fcst:75% level
+27:30103599:d=2026121812:CWASP:surface:36 hour fcst:90% level
+28:31025766:d=2026121812:CWASP:surface:36 hour fcst:95% level
+29:31948964:d=2026121812:CWASP:surface:36 hour fcst:unknown derived fcst
+30:34005490:d=2026121812:CWASP:surface:36 hour fcst:prob >50:prob fcst 255/255
+31:34560467:d=2026121812:CWASP:surface:36 hour fcst:prob >65:prob fcst 255/255
+32:35052661:d=2026121812:CWASP:surface:36 hour fcst:prob >70:prob fcst 255/255
+33:35537090:d=2026121812:CWASP:surface:36 hour fcst:prob >75:prob fcst 255/255
+34:36018139:d=2026121812:CWASP:surface:36 hour fcst:prob >85:prob fcst 255/255
+35:36489287:d=2026121812:DPT:2 m above ground:36 hour fcst:
+36:38451831:d=2026121812:DPT:2 m above ground:36 hour fcst:ens std dev
+37:40535720:d=2026121812:DSWRF:surface:36 hour fcst:
+38:41696793:d=2026121812:RETOP:cloud top:36 hour fcst:
+39:43666598:d=2026121812:ELLINX:400-300 mb:36 hour fcst:
+40:44850165:d=2026121812:FICEAC:surface:35-36 hour acc fcst:
+41:45331750:d=2026121812:FICEAC:surface:30-36 hour acc fcst:
+42:45831026:d=2026121812:FRZSPR:surface:36 hour fcst:
+43:46024333:d=2026121812:FICEAC:surface:30-36 hour acc@(fcst,dt=6 hour),missing=0:1% level
+44:46492700:d=2026121812:FICEAC:surface:30-36 hour acc@(fcst,dt=6 hour),missing=0:5% level
+45:46961067:d=2026121812:FICEAC:surface:30-36 hour acc@(fcst,dt=6 hour),missing=0:10% level
+46:47429434:d=2026121812:FICEAC:surface:30-36 hour acc@(fcst,dt=6 hour),missing=0:20% level
+47:47897801:d=2026121812:FICEAC:surface:30-36 hour acc@(fcst,dt=6 hour),missing=0:25% level
+48:48366168:d=2026121812:FICEAC:surface:30-36 hour acc@(fcst,dt=6 hour),missing=0:30% level
+49:48834535:d=2026121812:FICEAC:surface:30-36 hour acc@(fcst,dt=6 hour),missing=0:40% level
+50:49302902:d=2026121812:FICEAC:surface:30-36 hour acc@(fcst,dt=6 hour),missing=0:50% level
+51:49771269:d=2026121812:FICEAC:surface:30-36 hour acc@(fcst,dt=6 hour),missing=0:60% level
+52:50239669:d=2026121812:FICEAC:surface:30-36 hour acc@(fcst,dt=6 hour),missing=0:70% level
+53:50708141:d=2026121812:FICEAC:surface:30-36 hour acc@(fcst,dt=6 hour),missing=0:75% level
+54:51176837:d=2026121812:FICEAC:surface:30-36 hour acc@(fcst,dt=6 hour),missing=0:80% level
+55:51648947:d=2026121812:FICEAC:surface:30-36 hour acc@(fcst,dt=6 hour),missing=0:90% level
+56:52135358:d=2026121812:FICEAC:surface:30-36 hour acc@(fcst,dt=6 hour),missing=0:95% level
+57:52639167:d=2026121812:FICEAC:surface:30-36 hour acc@(fcst,dt=6 hour),missing=0:99% level
+58:53147307:d=2026121812:FICEAC:surface:30-36 hour acc fcst:prob >0.254:prob fcst 255/255
+59:53629819:d=2026121812:FICEAC:surface:30-36 hour acc fcst:prob >2.54:prob fcst 255/255
+60:54099027:d=2026121812:FICEAC:surface:30-36 hour acc fcst:prob >6.35:prob fcst 255/255
+61:54567525:d=2026121812:FICEAC:surface:30-36 hour acc fcst:prob >12.7:prob fcst 255/255
+62:55035931:d=2026121812:FICEAC:surface:30-36 hour acc fcst:prob >25.4:prob fcst 255/255
+63:55504310:d=2026121812:TURB:surface - 1372 m above ground:36 hour fcst:
+64:56096666:d=2026121812:WDIR:surface - 610 m above ground:36 hour fcst:
+65:56654001:d=2026121812:DIST:surface - 610 m above ground:36 hour fcst:
+66:57239514:d=2026121812:WIND:surface - 610 m above ground:36 hour fcst:
+67:57828133:d=2026121812:FOSINDX:surface:30-36 hour max fcst:
+68:59712196:d=2026121812:MAXREF:1000 m above ground:35-36 hour max fcst:
+69:61552180:d=2026121812:TMAX:2 m above ground:24-36 hour max fcst:
+70:63652659:d=2026121812:TMAX:2 m above ground:24-36 hour max fcst:ens std dev
+71:65622774:d=2026121812:MIXHT:entire atmosphere (considered as a single layer):36 hour fcst:
+72:67519644:d=2026121812:CAPE:surface:36 hour fcst:10% level
+73:68576108:d=2026121812:CAPE:surface:36 hour fcst:50% level
+74:69820699:d=2026121812:CAPE:surface:36 hour fcst:90% level
+75:71237701:d=2026121812:PCPDUR:surface:24-36 hour acc fcst:
+76:72013533:d=2026121812:APCP:surface:35-36 hour acc fcst:prob >0.254:prob fcst 255/255
+77:72894402:d=2026121812:APCP:surface:30-36 hour acc fcst:prob >0.254:prob fcst 255/255
+78:73850723:d=2026121812:APCP:surface:24-36 hour acc fcst:prob >0.254:prob fcst 255/255
+79:74822906:d=2026121812:TSRWE:surface:12-36 hour acc fcst:prob >7.35e-05:prob fcst 255/255
+80:75475903:d=2026121812:PWTHER:surface - reserved:36 hour fcst:
+81:76096895:d=2026121812:PTYPE:surface:36 hour fcst:prob >=3 <4:prob fcst 1/1
+82:76595820:d=2026121812:PTYPE:surface:36 hour fcst:prob >=1 <2:prob fcst 1/1
+83:78243235:d=2026121812:PTYPE:surface:36 hour fcst:prob >=8 <9:prob fcst 1/1
+84:78726414:d=2026121812:PTYPE:surface:36 hour fcst:prob >=5 <7:prob fcst 1/1
+85:80071463:d=2026121812:TSTM:surface:35-36 hour acc fcst:probability forecast
+86:80571738:d=2026121812:TSTM:surface:33-36 hour acc fcst:probability forecast
+87:81125828:d=2026121812:TSTM:surface:30-36 hour acc fcst:probability forecast
+88:81736756:d=2026121812:TSTM:surface:24-36 hour acc fcst:probability forecast
+89:82364669:d=2026121812:PWAT:entire atmosphere (considered as a single layer):36 hour fcst:
+90:83295261:d=2026121812:PWAT:entire atmosphere (considered as a single layer):36 hour fcst:10% level
+91:84227997:d=2026121812:PWAT:entire atmosphere (considered as a single layer):36 hour fcst:50% level
+92:85158226:d=2026121812:PWAT:entire atmosphere (considered as a single layer):36 hour fcst:90% level
+93:86102633:d=2026121812:PWAT:entire atmosphere (considered as a single layer):36 hour fcst:prob >12.7:prob fcst 255/255
+94:86989598:d=2026121812:PWAT:entire atmosphere (considered as a single layer):36 hour fcst:prob >25.4:prob fcst 255/255
+95:87621085:d=2026121812:PWAT:entire atmosphere (considered as a single layer):36 hour fcst:prob >38.1:prob fcst 255/255
+96:88201677:d=2026121812:PWAT:entire atmosphere (considered as a single layer):36 hour fcst:prob >50.8:prob fcst 255/255
+97:88704876:d=2026121812:PWAT:entire atmosphere (considered as a single layer):36 hour fcst:prob >63.5:prob fcst 255/255
+98:89173346:d=2026121812:PWAT:entire atmosphere (considered as a single layer):36 hour fcst:prob >6.35:prob fcst 255/255
+99:90325268:d=2026121812:APCP:surface:35-36 hour acc fcst:
+100:91398549:d=2026121812:APCP:surface:30-36 hour acc fcst:
+101:92658229:d=2026121812:RH:2 m above ground:36 hour fcst:
+102:94219843:d=2026121812:TCDC:surface:36 hour fcst:
+103:95626179:d=2026121812:TCDC:surface:36 hour fcst:ens std dev
+104:96946837:d=2026121812:SNOWLR:surface:36 hour fcst:1% level
+105:98176651:d=2026121812:SNOWLR:surface:36 hour fcst:5% level
+106:99420506:d=2026121812:SNOWLR:surface:36 hour fcst:10% level
+107:100678485:d=2026121812:SNOWLR:surface:36 hour fcst:20% level
+108:101950426:d=2026121812:SNOWLR:surface:36 hour fcst:25% level
+109:103230215:d=2026121812:SNOWLR:surface:36 hour fcst:30% level
+110:104517746:d=2026121812:SNOWLR:surface:36 hour fcst:40% level
+111:105814225:d=2026121812:SNOWLR:surface:36 hour fcst:50% level
+112:107118087:d=2026121812:SNOWLR:surface:36 hour fcst:60% level
+113:108432285:d=2026121812:SNOWLR:surface:36 hour fcst:70% level
+114:109753217:d=2026121812:SNOWLR:surface:36 hour fcst:75% level
+115:111079239:d=2026121812:SNOWLR:surface:36 hour fcst:80% level
+116:112408508:d=2026121812:SNOWLR:surface:36 hour fcst:90% level
+117:113748982:d=2026121812:SNOWLR:surface:36 hour fcst:95% level
+118:115103201:d=2026121812:SNOWLR:surface:36 hour fcst:99% level
+119:116472554:d=2026121812:SNOWLR:surface:36 hour fcst:
+120:117729660:d=2026121812:ASNOW:surface:35-36 hour acc@(fcst,dt=1 hour),missing=0:1% level
+121:118207768:d=2026121812:ASNOW:surface:35-36 hour acc@(fcst,dt=1 hour),missing=0:5% level
+122:118688578:d=2026121812:ASNOW:surface:35-36 hour acc@(fcst,dt=1 hour),missing=0:10% level
+123:119173539:d=2026121812:ASNOW:surface:35-36 hour acc@(fcst,dt=1 hour),missing=0:20% level
+124:119665674:d=2026121812:ASNOW:surface:35-36 hour acc@(fcst,dt=1 hour),missing=0:25% level
+125:120161337:d=2026121812:ASNOW:surface:35-36 hour acc@(fcst,dt=1 hour),missing=0:30% level
+126:120660911:d=2026121812:ASNOW:surface:35-36 hour acc@(fcst,dt=1 hour),missing=0:40% level
+127:121167758:d=2026121812:ASNOW:surface:35-36 hour acc@(fcst,dt=1 hour),missing=0:50% level
+128:121683576:d=2026121812:ASNOW:surface:35-36 hour acc@(fcst,dt=1 hour),missing=0:60% level
+129:122209053:d=2026121812:ASNOW:surface:35-36 hour acc@(fcst,dt=1 hour),missing=0:70% level
+130:122749846:d=2026121812:ASNOW:surface:35-36 hour acc@(fcst,dt=1 hour),missing=0:75% level
+131:123303448:d=2026121812:ASNOW:surface:35-36 hour acc@(fcst,dt=1 hour),missing=0:80% level
+132:123870453:d=2026121812:ASNOW:surface:35-36 hour acc@(fcst,dt=1 hour),missing=0:90% level
+133:124486047:d=2026121812:ASNOW:surface:35-36 hour acc@(fcst,dt=1 hour),missing=0:95% level
+134:125146875:d=2026121812:ASNOW:surface:35-36 hour acc@(fcst,dt=1 hour),missing=0:99% level
+135:125840681:d=2026121812:ASNOW:surface:35-36 hour acc fcst:
+136:126413712:d=2026121812:ASNOW:surface:35-36 hour acc fcst:prob >0.00254:prob fcst 255/255
+137:127058339:d=2026121812:ASNOW:surface:35-36 hour acc fcst:prob >0.0127:prob fcst 255/255
+138:127624609:d=2026121812:ASNOW:surface:35-36 hour acc fcst:prob >0.0254:prob fcst 255/255
+139:128146885:d=2026121812:ASNOW:surface:35-36 hour acc fcst:prob >0.0381:prob fcst 255/255
+140:128645982:d=2026121812:ASNOW:surface:35-36 hour acc fcst:prob >0.0508:prob fcst 255/255
+141:129134768:d=2026121812:ASNOW:surface:35-36 hour acc fcst:prob >0.0635:prob fcst 255/255
+142:129617730:d=2026121812:ASNOW:surface:35-36 hour acc fcst:prob >0.0762:prob fcst 255/255
+143:130096966:d=2026121812:ASNOW:surface:35-36 hour acc fcst:prob >0.1016:prob fcst 255/255
+144:130570632:d=2026121812:ASNOW:surface:30-36 hour acc@(fcst,dt=6 hour),missing=0:1% level
+145:131071815:d=2026121812:ASNOW:surface:30-36 hour acc@(fcst,dt=6 hour),missing=0:5% level
+146:131578752:d=2026121812:ASNOW:surface:30-36 hour acc@(fcst,dt=6 hour),missing=0:10% level
+147:132093191:d=2026121812:ASNOW:surface:30-36 hour acc@(fcst,dt=6 hour),missing=0:20% level
+148:132619498:d=2026121812:ASNOW:surface:30-36 hour acc@(fcst,dt=6 hour),missing=0:25% level
+149:133152277:d=2026121812:ASNOW:surface:30-36 hour acc@(fcst,dt=6 hour),missing=0:30% level
+150:133690824:d=2026121812:ASNOW:surface:30-36 hour acc@(fcst,dt=6 hour),missing=0:40% level
+151:134245486:d=2026121812:ASNOW:surface:30-36 hour acc@(fcst,dt=6 hour),missing=0:50% level
+152:134816172:d=2026121812:ASNOW:surface:30-36 hour acc@(fcst,dt=6 hour),missing=0:60% level
+153:135405683:d=2026121812:ASNOW:surface:30-36 hour acc@(fcst,dt=6 hour),missing=0:70% level
+154:136018592:d=2026121812:ASNOW:surface:30-36 hour acc@(fcst,dt=6 hour),missing=0:75% level
+155:136650343:d=2026121812:ASNOW:surface:30-36 hour acc@(fcst,dt=6 hour),missing=0:80% level
+156:137307658:d=2026121812:ASNOW:surface:30-36 hour acc@(fcst,dt=6 hour),missing=0:90% level
+157:138029165:d=2026121812:ASNOW:surface:30-36 hour acc@(fcst,dt=6 hour),missing=0:95% level
+158:138823322:d=2026121812:ASNOW:surface:30-36 hour acc@(fcst,dt=6 hour),missing=0:99% level
+159:139670801:d=2026121812:ASNOW:surface:30-36 hour acc fcst:
+160:140345442:d=2026121812:ASNOW:surface:30-36 hour acc fcst:prob >0.00254:prob fcst 255/255
+161:141035672:d=2026121812:ASNOW:surface:30-36 hour acc fcst:prob >0.0254:prob fcst 255/255
+162:141643586:d=2026121812:ASNOW:surface:30-36 hour acc fcst:prob >0.0508:prob fcst 255/255
+163:142214773:d=2026121812:ASNOW:surface:30-36 hour acc fcst:prob >0.1016:prob fcst 255/255
+164:142740207:d=2026121812:ASNOW:surface:30-36 hour acc fcst:prob >0.1524:prob fcst 255/255
+165:143246047:d=2026121812:ASNOW:surface:30-36 hour acc fcst:prob >0.2032:prob fcst 255/255
+166:143741369:d=2026121812:ASNOW:surface:30-36 hour acc fcst:prob >0.254:prob fcst 255/255
+167:144228764:d=2026121812:ASNOW:surface:30-36 hour acc fcst:prob >0.3048:prob fcst 255/255
+168:144712270:d=2026121812:SNOD:surface:36 hour fcst:
+169:145783487:d=2026121812:SNOD:surface:36 hour fcst:prob >0.00254:prob fcst 255/255
+170:147623271:d=2026121812:SNOD:surface:36 hour fcst:prob >0.0127:prob fcst 255/255
+171:149397335:d=2026121812:SNOD:surface:36 hour fcst:prob >0.0254:prob fcst 255/255
+172:151044392:d=2026121812:SNOWLVL:surface:36 hour fcst:1% level
+173:152029354:d=2026121812:SNOWLVL:surface:36 hour fcst:5% level
+174:153027157:d=2026121812:SNOWLVL:surface:36 hour fcst:10% level
+175:154039964:d=2026121812:SNOWLVL:surface:36 hour fcst:20% level
+176:155075785:d=2026121812:SNOWLVL:surface:36 hour fcst:25% level
+177:156119930:d=2026121812:SNOWLVL:surface:36 hour fcst:30% level
+178:157167913:d=2026121812:SNOWLVL:surface:36 hour fcst:40% level
+179:158235786:d=2026121812:SNOWLVL:surface:36 hour fcst:50% level
+180:159298643:d=2026121812:SNOWLVL:surface:36 hour fcst:60% level
+181:160379322:d=2026121812:SNOWLVL:surface:36 hour fcst:70% level
+182:161441689:d=2026121812:SNOWLVL:surface:36 hour fcst:75% level
+183:162502499:d=2026121812:SNOWLVL:surface:36 hour fcst:80% level
+184:163547293:d=2026121812:SNOWLVL:surface:36 hour fcst:90% level
+185:164612991:d=2026121812:SNOWLVL:surface:36 hour fcst:95% level
+186:165665155:d=2026121812:SNOWLVL:surface:36 hour fcst:99% level
+187:166713890:d=2026121812:SNOWLVL:0 m above mean sea level:36 hour fcst:
+188:167673752:d=2026121812:HAILPROB:surface:32-36 hour acc fcst:prob >0:prob fcst 0/21:probability forecast
+189:167702732:d=2026121812:TORPROB:surface:32-36 hour acc fcst:prob >0:prob fcst 0/21:probability forecast
+190:167707156:d=2026121812:WINDPROB:surface:32-36 hour acc fcst:prob >0:prob fcst 0/21:probability forecast
+191:167773925:d=2026121812:TMP:surface:36 hour fcst:
+192:168193383:d=2026121812:TMP:2 m above ground:36 hour fcst:
+193:170275391:d=2026121812:TMP:2 m above ground:36 hour fcst:ens std dev
+194:172314831:d=2026121812:TRWDIR:entire atmosphere (considered as a single layer):36 hour fcst:
+195:173555451:d=2026121812:TRWSPD:entire atmosphere (considered as a single layer):36 hour fcst:
+196:175517774:d=2026121812:THUNC:entire atmosphere:36-37 hour missing fcst:
+197:175994048:d=2026121812:VIL:entire atmosphere:36 hour fcst:
+198:179356902:d=2026121812:VIS:surface:36 hour fcst:
+199:180365728:d=2026121812:VIS:surface:36 hour fcst:prob <1609.34:prob fcst 2/6:probability forecast
+200:180645202:d=2026121812:VIS:surface:36 hour fcst:prob <3218.69:prob fcst 3/6:probability forecast
+201:181024467:d=2026121812:VIS:surface:36 hour fcst:prob <4828.03:prob fcst 4/6:probability forecast
+202:181473115:d=2026121812:VIS:surface:36 hour fcst:prob <8046.73:prob fcst 5/6:probability forecast
+203:182055266:d=2026121812:VRATE:entire atmosphere (considered as a single layer):36 hour fcst:
+204:185336756:d=2026121812:WETGLBT:surface:36 hour fcst:
+205:186726181:d=2026121812:WDIR:30 m above ground:36 hour fcst:
+206:188029635:d=2026121812:WDIR:80 m above ground:36 hour fcst:
+207:189333089:d=2026121812:WDIR:10 m above ground:36 hour fcst:
+208:190636543:d=2026121812:GUST:10 m above ground:36 hour fcst:
+209:192290256:d=2026121812:GUST:10 m above ground:36 hour fcst:ens std dev
+210:194697063:d=2026121812:WIND:30 m above ground:36 hour fcst:
+211:196651504:d=2026121812:WIND:80 m above ground:36 hour fcst:
+212:198652054:d=2026121812:WIND:10 m above ground:36 hour fcst:
+213:200556249:d=2026121812:WIND:10 m above ground:36 hour fcst:ens std dev
+
+
+===== NBM_qmd_f024 =====
+1:0:d=2026121812:JFWPRB:surface:24 hour fcst:
+2:1026283:d=2026121812:JFWPRB:surface:24 hour fcst:
+3:1991567:d=2026121812:JFWPRB:surface:24 hour fcst:
+4:2960275:d=2026121812:JFWPRB:surface:24 hour fcst:
+5:3913227:d=2026121812:JFWPRB:surface:24 hour fcst:
+6:4856451:d=2026121812:JFWPRB:surface:24 hour fcst:
+7:5800786:d=2026121812:JFWPRB:surface:24 hour fcst:
+8:6740004:d=2026121812:JFWPRB:surface:24 hour fcst:
+9:7676656:d=2026121812:JFWPRB:surface:24 hour fcst:
+10:8615098:d=2026121812:JFWPRB:surface:24 hour fcst:
+11:9552192:d=2026121812:JFWPRB:surface:24 hour fcst:
+12:10488710:d=2026121812:JFWPRB:surface:24 hour fcst:
+13:11453899:d=2026121812:JFWPRB:surface:24 hour fcst:
+14:12394433:d=2026121812:JFWPRB:surface:24 hour fcst:
+15:13330981:d=2026121812:JFWPRB:surface:24 hour fcst:
+16:14268260:d=2026121812:JFWPRB:surface:24 hour fcst:
+17:15204873:d=2026121812:APTMP:2 m above ground:24 hour fcst:prob >305.372:prob fcst 0/0
+18:16141358:d=2026121812:APTMP:2 m above ground:24 hour fcst:prob >308.14:prob fcst 0/0
+19:17077833:d=2026121812:APTMP:2 m above ground:24 hour fcst:prob >310.928:prob fcst 0/0
+20:18014308:d=2026121812:APTMP:2 m above ground:24 hour fcst:prob >313.706:prob fcst 0/0
+21:18950783:d=2026121812:APTMP:2 m above ground:24 hour fcst:prob >316.483:prob fcst 0/0
+22:19887258:d=2026121812:APTMP:2 m above ground:24 hour fcst:prob >322.039:prob fcst 0/0
+23:20823733:d=2026121812:APTMP:2 m above ground:24 hour fcst:prob <255.372:prob fcst 0/0
+24:22025323:d=2026121812:APTMP:2 m above ground:24 hour fcst:prob <249.817:prob fcst 0/0
+25:23127099:d=2026121812:APTMP:2 m above ground:24 hour fcst:prob <244.261:prob fcst 0/0
+26:24129295:d=2026121812:APTMP:2 m above ground:24 hour fcst:0% level
+27:25707539:d=2026121812:APTMP:2 m above ground:24 hour fcst:5% level
+28:27248993:d=2026121812:APTMP:2 m above ground:24 hour fcst:10% level
+29:28787743:d=2026121812:APTMP:2 m above ground:24 hour fcst:15% level
+30:30322147:d=2026121812:APTMP:2 m above ground:24 hour fcst:20% level
+31:31853794:d=2026121812:APTMP:2 m above ground:24 hour fcst:25% level
+32:33384284:d=2026121812:APTMP:2 m above ground:24 hour fcst:30% level
+33:34914187:d=2026121812:APTMP:2 m above ground:24 hour fcst:35% level
+34:36442945:d=2026121812:APTMP:2 m above ground:24 hour fcst:40% level
+35:37970136:d=2026121812:APTMP:2 m above ground:24 hour fcst:45% level
+36:39496752:d=2026121812:APTMP:2 m above ground:24 hour fcst:50% level
+37:41022714:d=2026121812:APTMP:2 m above ground:24 hour fcst:55% level
+38:42548348:d=2026121812:APTMP:2 m above ground:24 hour fcst:60% level
+39:44073849:d=2026121812:APTMP:2 m above ground:24 hour fcst:65% level
+40:45599805:d=2026121812:APTMP:2 m above ground:24 hour fcst:70% level
+41:47126422:d=2026121812:APTMP:2 m above ground:24 hour fcst:75% level
+42:48651599:d=2026121812:APTMP:2 m above ground:24 hour fcst:80% level
+43:50175593:d=2026121812:APTMP:2 m above ground:24 hour fcst:85% level
+44:51698672:d=2026121812:APTMP:2 m above ground:24 hour fcst:90% level
+45:53222117:d=2026121812:APTMP:2 m above ground:24 hour fcst:95% level
+46:54746674:d=2026121812:APTMP:2 m above ground:24 hour fcst:100% level
+47:56289506:d=2026121812:APTMP:2 m above ground:24 hour fcst:
+48:57808204:d=2026121812:DPT:2 m above ground:24 hour fcst:prob <255.372:prob fcst 255/255
+49:58475294:d=2026121812:DPT:2 m above ground:24 hour fcst:prob <260.928:prob fcst 255/255
+50:59412673:d=2026121812:DPT:2 m above ground:24 hour fcst:prob <266.483:prob fcst 255/255
+51:60709688:d=2026121812:DPT:2 m above ground:24 hour fcst:prob <273.15:prob fcst 255/255
+52:61561595:d=2026121812:DPT:2 m above ground:24 hour fcst:prob >280.372:prob fcst 255/255
+53:62206525:d=2026121812:DPT:2 m above ground:24 hour fcst:prob >283.15:prob fcst 255/255
+54:62867353:d=2026121812:DPT:2 m above ground:24 hour fcst:prob >285.928:prob fcst 255/255
+55:63634418:d=2026121812:DPT:2 m above ground:24 hour fcst:prob >288.706:prob fcst 255/255
+56:64317564:d=2026121812:DPT:2 m above ground:24 hour fcst:prob >291.483:prob fcst 255/255
+57:64897118:d=2026121812:DPT:2 m above ground:24 hour fcst:prob >294.261:prob fcst 255/255
+58:65459995:d=2026121812:DPT:2 m above ground:24 hour fcst:prob >297.039:prob fcst 255/255
+59:65946586:d=2026121812:DPT:2 m above ground:24 hour fcst:prob >299.817:prob fcst 255/255
+60:66414962:d=2026121812:DPT:2 m above ground:24 hour fcst:0% level
+61:71623869:d=2026121812:DPT:2 m above ground:24 hour fcst:5% level
+62:76698899:d=2026121812:DPT:2 m above ground:24 hour fcst:10% level
+63:81802983:d=2026121812:DPT:2 m above ground:24 hour fcst:15% level
+64:86876342:d=2026121812:DPT:2 m above ground:24 hour fcst:20% level
+65:91934449:d=2026121812:DPT:2 m above ground:24 hour fcst:25% level
+66:96999075:d=2026121812:DPT:2 m above ground:24 hour fcst:30% level
+67:102036965:d=2026121812:DPT:2 m above ground:24 hour fcst:35% level
+68:107077646:d=2026121812:DPT:2 m above ground:24 hour fcst:40% level
+69:112110977:d=2026121812:DPT:2 m above ground:24 hour fcst:45% level
+70:117140230:d=2026121812:DPT:2 m above ground:24 hour fcst:50% level
+71:122151626:d=2026121812:DPT:2 m above ground:24 hour fcst:55% level
+72:127181453:d=2026121812:DPT:2 m above ground:24 hour fcst:60% level
+73:132209611:d=2026121812:DPT:2 m above ground:24 hour fcst:65% level
+74:137238444:d=2026121812:DPT:2 m above ground:24 hour fcst:70% level
+75:142258151:d=2026121812:DPT:2 m above ground:24 hour fcst:75% level
+76:147264255:d=2026121812:DPT:2 m above ground:24 hour fcst:80% level
+77:152286019:d=2026121812:DPT:2 m above ground:24 hour fcst:85% level
+78:157283155:d=2026121812:DPT:2 m above ground:24 hour fcst:90% level
+79:162329600:d=2026121812:DPT:2 m above ground:24 hour fcst:95% level
+80:167359933:d=2026121812:DPT:2 m above ground:24 hour fcst:100% level
+81:172409437:d=2026121812:DPT:2 m above ground:24 hour fcst:ens mean
+82:177336987:d=2026121812:DPT:2 m above ground:24 hour fcst:ens std dev
+83:181077252:d=2026121812:APCP:surface:18-24 hour acc fcst:prob >0.254:prob fcst 255/255
+84:184110753:d=2026121812:APCP:surface:18-24 hour acc fcst:prob >2.54:prob fcst 255/255
+85:186445075:d=2026121812:APCP:surface:18-24 hour acc fcst:prob >6.35:prob fcst 255/255
+86:188234849:d=2026121812:APCP:surface:18-24 hour acc fcst:prob >12.7:prob fcst 255/255
+87:189559674:d=2026121812:APCP:surface:18-24 hour acc fcst:prob >25.4:prob fcst 255/255
+88:190656862:d=2026121812:APCP:surface:18-24 hour acc fcst:prob >38.1:prob fcst 255/255
+89:191681616:d=2026121812:APCP:surface:18-24 hour acc fcst:prob >50.8:prob fcst 255/255
+90:192672198:d=2026121812:APCP:surface:18-24 hour acc fcst:prob >63.5:prob fcst 255/255
+91:193641098:d=2026121812:APCP:surface:18-24 hour acc fcst:prob >76.2:prob fcst 255/255
+92:194597639:d=2026121812:APCP:surface:18-24 hour acc fcst:prob >127:prob fcst 255/255
+93:195536674:d=2026121812:APCP:surface:18-24 hour acc fcst:0% level
+94:196489130:d=2026121812:APCP:surface:18-24 hour acc fcst:5% level
+95:197519658:d=2026121812:APCP:surface:18-24 hour acc fcst:10% level
+96:198593235:d=2026121812:APCP:surface:18-24 hour acc fcst:15% level
+97:199727007:d=2026121812:APCP:surface:18-24 hour acc fcst:20% level
+98:200902088:d=2026121812:APCP:surface:18-24 hour acc fcst:25% level
+99:202118660:d=2026121812:APCP:surface:18-24 hour acc fcst:30% level
+100:203367451:d=2026121812:APCP:surface:18-24 hour acc fcst:35% level
+101:204650519:d=2026121812:APCP:surface:18-24 hour acc fcst:40% level
+102:205973221:d=2026121812:APCP:surface:18-24 hour acc fcst:45% level
+103:207333584:d=2026121812:APCP:surface:18-24 hour acc fcst:50% level
+104:208735323:d=2026121812:APCP:surface:18-24 hour acc fcst:55% level
+105:210178556:d=2026121812:APCP:surface:18-24 hour acc fcst:60% level
+106:211666190:d=2026121812:APCP:surface:18-24 hour acc fcst:65% level
+107:213198673:d=2026121812:APCP:surface:18-24 hour acc fcst:70% level
+108:214777851:d=2026121812:APCP:surface:18-24 hour acc fcst:75% level
+109:216419800:d=2026121812:APCP:surface:18-24 hour acc fcst:80% level
+110:218142313:d=2026121812:APCP:surface:18-24 hour acc fcst:85% level
+111:219952378:d=2026121812:APCP:surface:18-24 hour acc fcst:90% level
+112:221903703:d=2026121812:APCP:surface:18-24 hour acc fcst:95% level
+113:224062020:d=2026121812:APCP:surface:18-24 hour acc fcst:100% level
+114:226858967:d=2026121812:APCP:surface:18-24 hour acc fcst:
+115:228354437:d=2026121812:APCP:surface:12-24 hour acc fcst:prob >0.254:prob fcst 255/255
+116:231542145:d=2026121812:APCP:surface:12-24 hour acc fcst:prob >2.54:prob fcst 255/255
+117:234045668:d=2026121812:APCP:surface:12-24 hour acc fcst:prob >6.35:prob fcst 255/255
+118:236000565:d=2026121812:APCP:surface:12-24 hour acc fcst:prob >12.7:prob fcst 255/255
+119:237521823:d=2026121812:APCP:surface:12-24 hour acc fcst:prob >25.4:prob fcst 255/255
+120:238725625:d=2026121812:APCP:surface:12-24 hour acc fcst:prob >50.8:prob fcst 255/255
+121:239759260:d=2026121812:APCP:surface:12-24 hour acc fcst:prob >76.2:prob fcst 255/255
+122:240737723:d=2026121812:APCP:surface:12-24 hour acc fcst:prob >101.6:prob fcst 255/255
+123:241697842:d=2026121812:APCP:surface:12-24 hour acc fcst:prob >127:prob fcst 255/255
+124:242645651:d=2026121812:APCP:surface:12-24 hour acc fcst:prob >203.2:prob fcst 255/255
+125:243582866:d=2026121812:APCP:surface:12-24 hour acc fcst:0% level
+126:244600818:d=2026121812:APCP:surface:12-24 hour acc fcst:5% level
+127:245752478:d=2026121812:APCP:surface:12-24 hour acc fcst:10% level
+128:246963951:d=2026121812:APCP:surface:12-24 hour acc fcst:15% level
+129:248232996:d=2026121812:APCP:surface:12-24 hour acc fcst:20% level
+130:249543302:d=2026121812:APCP:surface:12-24 hour acc fcst:25% level
+131:250894368:d=2026121812:APCP:surface:12-24 hour acc fcst:30% level
+132:252281826:d=2026121812:APCP:surface:12-24 hour acc fcst:35% level
+133:253704742:d=2026121812:APCP:surface:12-24 hour acc fcst:40% level
+134:255163756:d=2026121812:APCP:surface:12-24 hour acc fcst:45% level
+135:256659400:d=2026121812:APCP:surface:12-24 hour acc fcst:50% level
+136:258189988:d=2026121812:APCP:surface:12-24 hour acc fcst:55% level
+137:259762367:d=2026121812:APCP:surface:12-24 hour acc fcst:60% level
+138:261378795:d=2026121812:APCP:surface:12-24 hour acc fcst:65% level
+139:263046481:d=2026121812:APCP:surface:12-24 hour acc fcst:70% level
+140:264761191:d=2026121812:APCP:surface:12-24 hour acc fcst:75% level
+141:266544872:d=2026121812:APCP:surface:12-24 hour acc fcst:80% level
+142:268421192:d=2026121812:APCP:surface:12-24 hour acc fcst:85% level
+143:270407203:d=2026121812:APCP:surface:12-24 hour acc fcst:90% level
+144:272564091:d=2026121812:APCP:surface:12-24 hour acc fcst:95% level
+145:274950066:d=2026121812:APCP:surface:12-24 hour acc fcst:100% level
+146:277931994:d=2026121812:APCP:surface:12-24 hour acc fcst:
+147:279571020:d=2026121812:APCP:surface:0-1 day acc fcst:prob >0.254:prob fcst 255/255
+148:282924782:d=2026121812:APCP:surface:0-1 day acc fcst:prob >2.54:prob fcst 255/255
+149:285867128:d=2026121812:APCP:surface:0-1 day acc fcst:prob >6.35:prob fcst 255/255
+150:288292751:d=2026121812:APCP:surface:0-1 day acc fcst:prob >12.7:prob fcst 255/255
+151:290283304:d=2026121812:APCP:surface:0-1 day acc fcst:prob >25.4:prob fcst 255/255
+152:291852915:d=2026121812:APCP:surface:0-1 day acc fcst:prob >50.8:prob fcst 255/255
+153:293068052:d=2026121812:APCP:surface:0-1 day acc fcst:prob >76.2:prob fcst 255/255
+154:294168023:d=2026121812:APCP:surface:0-1 day acc fcst:prob >127:prob fcst 255/255
+155:295158281:d=2026121812:APCP:surface:0-1 day acc fcst:prob >203.2:prob fcst 255/255
+156:296104752:d=2026121812:APCP:surface:0-1 day acc fcst:prob >304.8:prob fcst 255/255
+157:297042126:d=2026121812:APCP:surface:0-1 day acc fcst:0% level
+158:298236332:d=2026121812:APCP:surface:0-1 day acc fcst:5% level
+159:299640838:d=2026121812:APCP:surface:0-1 day acc fcst:10% level
+160:301114149:d=2026121812:APCP:surface:0-1 day acc fcst:15% level
+161:302657379:d=2026121812:APCP:surface:0-1 day acc fcst:20% level
+162:304238550:d=2026121812:APCP:surface:0-1 day acc fcst:25% level
+163:305870508:d=2026121812:APCP:surface:0-1 day acc fcst:30% level
+164:307540786:d=2026121812:APCP:surface:0-1 day acc fcst:35% level
+165:309250450:d=2026121812:APCP:surface:0-1 day acc fcst:40% level
+166:311003289:d=2026121812:APCP:surface:0-1 day acc fcst:45% level
+167:312799303:d=2026121812:APCP:surface:0-1 day acc fcst:50% level
+168:314640720:d=2026121812:APCP:surface:0-1 day acc fcst:55% level
+169:316538778:d=2026121812:APCP:surface:0-1 day acc fcst:60% level
+170:318491663:d=2026121812:APCP:surface:0-1 day acc fcst:65% level
+171:320511179:d=2026121812:APCP:surface:0-1 day acc fcst:70% level
+172:322603321:d=2026121812:APCP:surface:0-1 day acc fcst:75% level
+173:324778048:d=2026121812:APCP:surface:0-1 day acc fcst:80% level
+174:327056777:d=2026121812:APCP:surface:0-1 day acc fcst:85% level
+175:329456892:d=2026121812:APCP:surface:0-1 day acc fcst:90% level
+176:332060742:d=2026121812:APCP:surface:0-1 day acc fcst:95% level
+177:334904279:d=2026121812:APCP:surface:0-1 day acc fcst:100% level
+178:338341655:d=2026121812:APCP:surface:0-1 day acc fcst:
+179:340388017:d=2026121812:APCP:surface:23-24 hour acc fcst:
+180:341371847:d=2026121812:RH:2 m above ground:24 hour fcst:
+181:343133311:d=2026121812:RH:2 m above ground:24 hour fcst:0% level
+182:344952463:d=2026121812:RH:2 m above ground:24 hour fcst:5% level
+183:346726509:d=2026121812:RH:2 m above ground:24 hour fcst:10% level
+184:348502201:d=2026121812:RH:2 m above ground:24 hour fcst:15% level
+185:350274687:d=2026121812:RH:2 m above ground:24 hour fcst:20% level
+186:352049829:d=2026121812:RH:2 m above ground:24 hour fcst:25% level
+187:353826367:d=2026121812:RH:2 m above ground:24 hour fcst:30% level
+188:355604540:d=2026121812:RH:2 m above ground:24 hour fcst:35% level
+189:357384434:d=2026121812:RH:2 m above ground:24 hour fcst:40% level
+190:359165049:d=2026121812:RH:2 m above ground:24 hour fcst:45% level
+191:360948726:d=2026121812:RH:2 m above ground:24 hour fcst:50% level
+192:362731634:d=2026121812:RH:2 m above ground:24 hour fcst:55% level
+193:364516991:d=2026121812:RH:2 m above ground:24 hour fcst:60% level
+194:366301346:d=2026121812:RH:2 m above ground:24 hour fcst:65% level
+195:368087243:d=2026121812:RH:2 m above ground:24 hour fcst:70% level
+196:369873024:d=2026121812:RH:2 m above ground:24 hour fcst:75% level
+197:371658144:d=2026121812:RH:2 m above ground:24 hour fcst:80% level
+198:373439725:d=2026121812:RH:2 m above ground:24 hour fcst:85% level
+199:375211715:d=2026121812:RH:2 m above ground:24 hour fcst:90% level
+200:376975689:d=2026121812:RH:2 m above ground:24 hour fcst:95% level
+201:378717820:d=2026121812:RH:2 m above ground:24 hour fcst:100% level
+202:380424062:d=2026121812:HTSGW:surface:24 hour fcst:prob >0.92:prob fcst 255/255
+203:380754673:d=2026121812:HTSGW:surface:24 hour fcst:prob >1.22:prob fcst 255/255
+204:381063178:d=2026121812:HTSGW:surface:24 hour fcst:prob >1.53:prob fcst 255/255
+205:381369444:d=2026121812:HTSGW:surface:24 hour fcst:prob >1.83:prob fcst 255/255
+206:381683530:d=2026121812:HTSGW:surface:24 hour fcst:prob >2.44:prob fcst 255/255
+207:381951543:d=2026121812:HTSGW:surface:24 hour fcst:prob >3.05:prob fcst 255/255
+208:382243019:d=2026121812:HTSGW:surface:24 hour fcst:prob >3.97:prob fcst 255/255
+209:382495424:d=2026121812:HTSGW:surface:24 hour fcst:prob >6.1:prob fcst 255/255
+210:382724621:d=2026121812:HTSGW:surface:24 hour fcst:prob >9.15:prob fcst 255/255
+211:382920457:d=2026121812:HTSGW:surface:24 hour fcst:prob >14.03:prob fcst 255/255
+212:383388812:d=2026121812:HTSGW:surface:24 hour fcst:0% level
+213:384271957:d=2026121812:HTSGW:surface:24 hour fcst:5% level
+214:385178251:d=2026121812:HTSGW:surface:24 hour fcst:10% level
+215:386089140:d=2026121812:HTSGW:surface:24 hour fcst:15% level
+216:386997268:d=2026121812:HTSGW:surface:24 hour fcst:20% level
+217:387914696:d=2026121812:HTSGW:surface:24 hour fcst:25% level
+218:388850041:d=2026121812:HTSGW:surface:24 hour fcst:30% level
+219:389806808:d=2026121812:HTSGW:surface:24 hour fcst:35% level
+220:390775070:d=2026121812:HTSGW:surface:24 hour fcst:40% level
+221:391730665:d=2026121812:HTSGW:surface:24 hour fcst:45% level
+222:392675252:d=2026121812:HTSGW:surface:24 hour fcst:50% level
+223:393616097:d=2026121812:HTSGW:surface:24 hour fcst:55% level
+224:394564422:d=2026121812:HTSGW:surface:24 hour fcst:60% level
+225:395522521:d=2026121812:HTSGW:surface:24 hour fcst:65% level
+226:396496725:d=2026121812:HTSGW:surface:24 hour fcst:70% level
+227:397466109:d=2026121812:HTSGW:surface:24 hour fcst:75% level
+228:398420728:d=2026121812:HTSGW:surface:24 hour fcst:80% level
+229:399368338:d=2026121812:HTSGW:surface:24 hour fcst:85% level
+230:400315497:d=2026121812:HTSGW:surface:24 hour fcst:90% level
+231:401270289:d=2026121812:HTSGW:surface:24 hour fcst:95% level
+232:402233456:d=2026121812:HTSGW:surface:24 hour fcst:100% level
+233:403180627:d=2026121812:HTSGW:surface:24 hour fcst:ens mean
+234:404028344:d=2026121812:HTSGW:surface:24 hour fcst:ens std dev
+235:404617110:d=2026121812:TMP:2 m above ground:24 hour fcst:prob <255.372:prob fcst 255/255
+236:405225703:d=2026121812:TMP:2 m above ground:24 hour fcst:prob <270.928:prob fcst 255/255
+237:406599729:d=2026121812:TMP:2 m above ground:24 hour fcst:prob <273.15:prob fcst 255/255
+238:407840794:d=2026121812:TMP:2 m above ground:24 hour fcst:prob >299.817:prob fcst 255/255
+239:408342852:d=2026121812:TMP:2 m above ground:24 hour fcst:prob >305.372:prob fcst 255/255
+240:408811207:d=2026121812:TMP:2 m above ground:24 hour fcst:prob >310.928:prob fcst 255/255
+241:409279562:d=2026121812:TMP:2 m above ground:24 hour fcst:prob >316.483:prob fcst 255/255
+242:409747917:d=2026121812:TMP:2 m above ground:24 hour fcst:prob >322.039:prob fcst 255/255
+243:410216272:d=2026121812:TMP:2 m above ground:24 hour fcst:0% level
+244:415488818:d=2026121812:TMP:2 m above ground:24 hour fcst:5% level
+245:420688829:d=2026121812:TMP:2 m above ground:24 hour fcst:10% level
+246:425855165:d=2026121812:TMP:2 m above ground:24 hour fcst:15% level
+247:431027383:d=2026121812:TMP:2 m above ground:24 hour fcst:20% level
+248:436131210:d=2026121812:TMP:2 m above ground:24 hour fcst:25% level
+249:441240793:d=2026121812:TMP:2 m above ground:24 hour fcst:30% level
+250:446363217:d=2026121812:TMP:2 m above ground:24 hour fcst:35% level
+251:451487528:d=2026121812:TMP:2 m above ground:24 hour fcst:40% level
+252:456602967:d=2026121812:TMP:2 m above ground:24 hour fcst:45% level
+253:461716418:d=2026121812:TMP:2 m above ground:24 hour fcst:50% level
+254:466830372:d=2026121812:TMP:2 m above ground:24 hour fcst:55% level
+255:471940366:d=2026121812:TMP:2 m above ground:24 hour fcst:60% level
+256:477048736:d=2026121812:TMP:2 m above ground:24 hour fcst:65% level
+257:482156173:d=2026121812:TMP:2 m above ground:24 hour fcst:70% level
+258:487255855:d=2026121812:TMP:2 m above ground:24 hour fcst:75% level
+259:492362120:d=2026121812:TMP:2 m above ground:24 hour fcst:80% level
+260:497421896:d=2026121812:TMP:2 m above ground:24 hour fcst:85% level
+261:502507300:d=2026121812:TMP:2 m above ground:24 hour fcst:90% level
+262:507591557:d=2026121812:TMP:2 m above ground:24 hour fcst:95% level
+263:512654554:d=2026121812:TMP:2 m above ground:24 hour fcst:100% level
+264:517736153:d=2026121812:TMP:2 m above ground:24 hour fcst:ens mean
+265:522782276:d=2026121812:TMP:2 m above ground:24 hour fcst:ens std dev
+266:526461526:d=2026121812:GUST:10 m above ground:24 hour fcst:prob >8.7456:prob fcst 255/255
+267:527987720:d=2026121812:GUST:10 m above ground:24 hour fcst:prob >11.3177:prob fcst 255/255
+268:529129717:d=2026121812:GUST:10 m above ground:24 hour fcst:prob >15.4333:prob fcst 255/255
+269:529896021:d=2026121812:GUST:10 m above ground:24 hour fcst:prob >17.4911:prob fcst 255/255
+270:530572458:d=2026121812:GUST:10 m above ground:24 hour fcst:prob >21.0922:prob fcst 255/255
+271:531155358:d=2026121812:GUST:10 m above ground:24 hour fcst:prob >24.6933:prob fcst 255/255
+272:531675824:d=2026121812:GUST:10 m above ground:24 hour fcst:prob >28.8089:prob fcst 255/255
+273:532163398:d=2026121812:GUST:10 m above ground:24 hour fcst:prob >32.9244:prob fcst 255/255
+274:532639230:d=2026121812:GUST:10 m above ground:24 hour fcst:0% level
+275:534497605:d=2026121812:GUST:10 m above ground:24 hour fcst:5% level
+276:536307308:d=2026121812:GUST:10 m above ground:24 hour fcst:10% level
+277:538110177:d=2026121812:GUST:10 m above ground:24 hour fcst:15% level
+278:539936101:d=2026121812:GUST:10 m above ground:24 hour fcst:20% level
+279:541745836:d=2026121812:GUST:10 m above ground:24 hour fcst:25% level
+280:543554173:d=2026121812:GUST:10 m above ground:24 hour fcst:30% level
+281:545374772:d=2026121812:GUST:10 m above ground:24 hour fcst:35% level
+282:547193794:d=2026121812:GUST:10 m above ground:24 hour fcst:40% level
+283:549035267:d=2026121812:GUST:10 m above ground:24 hour fcst:45% level
+284:550857107:d=2026121812:GUST:10 m above ground:24 hour fcst:50% level
+285:552716574:d=2026121812:GUST:10 m above ground:24 hour fcst:55% level
+286:554570048:d=2026121812:GUST:10 m above ground:24 hour fcst:60% level
+287:556427312:d=2026121812:GUST:10 m above ground:24 hour fcst:65% level
+288:558295549:d=2026121812:GUST:10 m above ground:24 hour fcst:70% level
+289:560174204:d=2026121812:GUST:10 m above ground:24 hour fcst:75% level
+290:562052128:d=2026121812:GUST:10 m above ground:24 hour fcst:80% level
+291:563943840:d=2026121812:GUST:10 m above ground:24 hour fcst:85% level
+292:565867697:d=2026121812:GUST:10 m above ground:24 hour fcst:90% level
+293:567782922:d=2026121812:GUST:10 m above ground:24 hour fcst:95% level
+294:569720080:d=2026121812:GUST:10 m above ground:24 hour fcst:100% level
+295:571708445:d=2026121812:GUST:10 m above ground:24 hour fcst:ens mean
+296:573423093:d=2026121812:GUST:10 m above ground:24 hour fcst:ens std dev
+297:574757442:d=2026121812:WIND:10 m above ground:24 hour fcst:prob >3.6011:prob fcst 255/255
+298:576806485:d=2026121812:WIND:10 m above ground:24 hour fcst:prob >5.6588:prob fcst 255/255
+299:578522198:d=2026121812:WIND:10 m above ground:24 hour fcst:prob >8.7456:prob fcst 255/255
+300:579693419:d=2026121812:WIND:10 m above ground:24 hour fcst:prob >11.3177:prob fcst 255/255
+301:580515267:d=2026121812:WIND:10 m above ground:24 hour fcst:prob >15.4333:prob fcst 255/255
+302:581107043:d=2026121812:WIND:10 m above ground:24 hour fcst:prob >17.4911:prob fcst 255/255
+303:581646620:d=2026121812:WIND:10 m above ground:24 hour fcst:prob >24.6933:prob fcst 255/255
+304:582121074:d=2026121812:WIND:10 m above ground:24 hour fcst:prob >32.9244:prob fcst 255/255
+305:582589614:d=2026121812:WIND:10 m above ground:24 hour fcst:0% level
+306:584459574:d=2026121812:WIND:10 m above ground:24 hour fcst:5% level
+307:586384139:d=2026121812:WIND:10 m above ground:24 hour fcst:10% level
+308:588332586:d=2026121812:WIND:10 m above ground:24 hour fcst:15% level
+309:590339306:d=2026121812:WIND:10 m above ground:24 hour fcst:20% level
+310:592348468:d=2026121812:WIND:10 m above ground:24 hour fcst:25% level
+311:594368652:d=2026121812:WIND:10 m above ground:24 hour fcst:30% level
+312:596404186:d=2026121812:WIND:10 m above ground:24 hour fcst:35% level
+313:598450502:d=2026121812:WIND:10 m above ground:24 hour fcst:40% level
+314:600500717:d=2026121812:WIND:10 m above ground:24 hour fcst:45% level
+315:602562008:d=2026121812:WIND:10 m above ground:24 hour fcst:50% level
+316:604639437:d=2026121812:WIND:10 m above ground:24 hour fcst:55% level
+317:606719339:d=2026121812:WIND:10 m above ground:24 hour fcst:60% level
+318:608807484:d=2026121812:WIND:10 m above ground:24 hour fcst:65% level
+319:610911279:d=2026121812:WIND:10 m above ground:24 hour fcst:70% level
+320:613026944:d=2026121812:WIND:10 m above ground:24 hour fcst:75% level
+321:615151123:d=2026121812:WIND:10 m above ground:24 hour fcst:80% level
+322:617291888:d=2026121812:WIND:10 m above ground:24 hour fcst:85% level
+323:619489432:d=2026121812:WIND:10 m above ground:24 hour fcst:90% level
+324:621692955:d=2026121812:WIND:10 m above ground:24 hour fcst:95% level
+325:623927625:d=2026121812:WIND:10 m above ground:24 hour fcst:100% level
+326:626248186:d=2026121812:WIND:10 m above ground:24 hour fcst:ens mean
+327:628231970:d=2026121812:WIND:10 m above ground:24 hour fcst:ens std dev
+
+
+===== RRFS_3km_conus_f06 =====
+1:0:d=2026121812:REFC:entire atmosphere (considered as a single layer):6 hour fcst:
+2:922586:d=2026121812:VIL:entire atmosphere (considered as a single layer):6 hour fcst:
+3:1194315:d=2026121812:HGTMD:highest level > 1e-09 kg/m^3:6 hour fcst:
+4:1600478:d=2026121812:HGTMD:lowest level > 1e-09 kg/m^3:6 hour fcst:
+5:2001232:d=2026121812:VIS:surface:6 hour fcst:
+6:4957507:d=2026121812:REFD:263 K level:6 hour fcst:
+7:5298316:d=2026121812:UGRD:planetary boundary layer:6 hour fcst:
+8:6490598:d=2026121812:VGRD:planetary boundary layer:6 hour fcst:
+9:7656473:d=2026121812:VRATE:planetary boundary layer:6 hour fcst:
+10:8685785:d=2026121812:GUST:surface:6 hour fcst:
+11:9850950:d=2026121812:RETOP:entire atmosphere (considered as a single layer):6 hour fcst:
+12:9998088:d=2026121812:MAXUVV:100-1000 mb:5-6 hour max fcst:
+13:10479399:d=2026121812:MAXDVV:100-1000 mb:5-6 hour max fcst:
+14:10947587:d=2026121812:MSLET:mean sea level:6 hour fcst:
+15:12804204:d=2026121812:SDEN:surface:6 hour fcst:
+16:14239814:d=2026121812:REFD:1000 m above ground:6 hour fcst:
+17:14565059:d=2026121812:REFD:4000 m above ground:6 hour fcst:
+18:15112243:d=2026121812:MAXREF:1000 m above ground:5-6 hour max fcst:
+19:15633127:d=2026121812:MAXREF:263 K level:5-6 hour max fcst:
+20:16038359:d=2026121812:MXUPHL:5000-2000 m above ground:5-6 hour max fcst:
+21:16088740:d=2026121812:MNUPHL:5000-2000 m above ground:5-6 hour min fcst:
+22:16134116:d=2026121812:MXUPHL:3000-0 m above ground:5-6 hour max fcst:
+23:16210079:d=2026121812:MNUPHL:3000-0 m above ground:5-6 hour min fcst:
+24:16264337:d=2026121812:RELV:2000-0 m above ground:5-6 hour max fcst:
+25:18526997:d=2026121812:RELV:1000-0 m above ground:5-6 hour max fcst:
+26:20764622:d=2026121812:RELV:1 hybrid level:5-6 hour max fcst:
+27:23288349:d=2026121812:HAIL:surface:5-6 hour max fcst:
+28:23288592:d=2026121812:LTNGSD:1 m above ground:5-6 hour max fcst:
+29:23288858:d=2026121812:LTNGSD:2 m above ground:5-6 hour max fcst:
+30:23307171:d=2026121812:LTNG:entire atmosphere:5-6 hour max fcst:
+31:23320118:d=2026121812:PRES:surface:6 hour fcst:
+32:25431959:d=2026121812:HGT:surface:6 hour fcst:
+33:27138422:d=2026121812:TMP:surface:6 hour fcst:
+34:28285886:d=2026121812:POT:surface:6 hour fcst:
+35:30145386:d=2026121812:SPFH:surface:6 hour fcst:
+36:30145603:d=2026121812:ASNOW:surface:0-6 hour acc fcst:
+37:30368960:d=2026121812:TSOIL:0-0 m below ground:6 hour fcst:
+38:31505350:d=2026121812:SOILW:0-0 m below ground:6 hour fcst:
+39:32887735:d=2026121812:SOILL:0-0 m below ground:6 hour fcst:
+40:34233495:d=2026121812:TSOIL:0.01-0.01 m below ground:6 hour fcst:
+41:35358620:d=2026121812:SOILW:0.01-0.01 m below ground:6 hour fcst:
+42:36732574:d=2026121812:SOILL:0.01-0.01 m below ground:6 hour fcst:
+43:38073645:d=2026121812:TSOIL:0.04-0.04 m below ground:6 hour fcst:
+44:39677966:d=2026121812:SOILW:0.04-0.04 m below ground:6 hour fcst:
+45:41047020:d=2026121812:SOILL:0.04-0.04 m below ground:6 hour fcst:
+46:42380642:d=2026121812:TSOIL:0.1-0.1 m below ground:6 hour fcst:
+47:43959095:d=2026121812:SOILW:0.1-0.1 m below ground:6 hour fcst:
+48:45332779:d=2026121812:SOILL:0.1-0.1 m below ground:6 hour fcst:
+49:46665509:d=2026121812:TSOIL:0.3-0.3 m below ground:6 hour fcst:
+50:48247715:d=2026121812:SOILW:0.3-0.3 m below ground:6 hour fcst:
+51:49630939:d=2026121812:SOILL:0.3-0.3 m below ground:6 hour fcst:
+52:51002813:d=2026121812:TSOIL:0.6-0.6 m below ground:6 hour fcst:
+53:52600218:d=2026121812:SOILW:0.6-0.6 m below ground:6 hour fcst:
+54:53992858:d=2026121812:SOILL:0.6-0.6 m below ground:6 hour fcst:
+55:55395205:d=2026121812:TSOIL:1-1 m below ground:6 hour fcst:
+56:57008595:d=2026121812:SOILW:1-1 m below ground:6 hour fcst:
+57:58404868:d=2026121812:SOILL:1-1 m below ground:6 hour fcst:
+58:59803966:d=2026121812:TSOIL:1.6-1.6 m below ground:6 hour fcst:
+59:61465603:d=2026121812:SOILW:1.6-1.6 m below ground:6 hour fcst:
+60:62866023:d=2026121812:SOILL:1.6-1.6 m below ground:6 hour fcst:
+61:64267174:d=2026121812:TSOIL:3-3 m below ground:6 hour fcst:
+62:65777070:d=2026121812:SOILW:3-3 m below ground:6 hour fcst:
+63:67145850:d=2026121812:SOILL:3-3 m below ground:6 hour fcst:
+64:68515384:d=2026121812:MSTAV:0 m underground:6 hour fcst:
+65:69435045:d=2026121812:CISOILM:0 m underground:6 hour fcst:
+66:70437057:d=2026121812:CNWAT:surface:6 hour fcst:
+67:70804124:d=2026121812:WEASD:surface:6 hour fcst:
+68:71224671:d=2026121812:SNOWC:surface:6 hour fcst:
+69:71635482:d=2026121812:SNOD:surface:6 hour fcst:
+70:72272672:d=2026121812:PEVPR:surface:6 hour fcst:
+71:72522848:d=2026121812:SBSNO:surface:6 hour fcst:
+72:72832410:d=2026121812:SMDRY:surface:6 hour fcst:
+73:73696476:d=2026121812:POROS:surface:6 hour fcst:
+74:74549152:d=2026121812:TMP:2 m above ground:6 hour fcst:
+75:76238584:d=2026121812:SPFH:2 m above ground:6 hour fcst:
+76:77618472:d=2026121812:DPT:2 m above ground:6 hour fcst:
+77:78648974:d=2026121812:DEPR:2 m above ground:6 hour fcst:
+78:79928100:d=2026121812:RH:2 m above ground:6 hour fcst:
+79:81536627:d=2026121812:TMAX:2 m above ground:5-6 hour max fcst:
+80:83210272:d=2026121812:TMIN:2 m above ground:5-6 hour min fcst:
+81:84886888:d=2026121812:MAXRH:2 m above ground:5-6 hour max fcst:
+82:86172570:d=2026121812:MINRH:2 m above ground:5-6 hour min fcst:
+83:87441381:d=2026121812:MASSDEN:8 m above ground:6 hour fcst:aerosol=Particulate organic matter dry:aerosol_size <2.5e-06:
+84:88047525:d=2026121812:MASSDEN:8 m above ground:6 hour fcst:aerosol=Dust dry:aerosol_size <2.5e-06:
+85:88326151:d=2026121812:MASSDEN:8 m above ground:5-6 hour ave fcst:aerosol=Total aerosol:aerosol_size <2.5e-06
+86:88942096:d=2026121812:MASSDEN:8 m above ground:5-6 hour ave fcst:aerosol=Total aerosol:aerosol_size <1e-05
+87:89325468:d=2026121812:MASSDEN:8 m above ground:6 hour fcst:aerosol=Dust dry:aerosol_size >=2.5e-06,<1e-05:
+88:89375557:d=2026121812:UGRD:10 m above ground:6 hour fcst:
+89:91181752:d=2026121812:VGRD:10 m above ground:6 hour fcst:
+90:92936444:d=2026121812:MAXUW:10 m above ground:5-6 hour max fcst:
+91:94202480:d=2026121812:MAXVW:10 m above ground:5-6 hour max fcst:
+92:95423382:d=2026121812:WIND:10 m above ground:5-6 hour max fcst:
+93:96575151:d=2026121812:ICEG:10 m above mean sea level:6 hour fcst:
+94:96585860:d=2026121812:CPOFP:surface:6 hour fcst:
+95:96739109:d=2026121812:PRATE:surface:6 hour fcst:
+96:96995022:d=2026121812:PRATE:surface:5-6 hour max fcst:
+97:97342544:d=2026121812:APCP:surface:5-6 hour acc fcst:
+98:97439447:d=2026121812:APCP:surface:0-6 hour acc fcst:
+99:97635820:d=2026121812:TSNOWP:surface:0-6 hour acc fcst:
+100:97786437:d=2026121812:SNOM:surface:5-6 hour acc fcst:
+101:97955584:d=2026121812:SSRUN:surface:5-6 hour acc fcst:
+102:98242567:d=2026121812:TSNOWP:surface:5-6 hour acc fcst:
+103:98432760:d=2026121812:QPFFFG:surface:5-6 hour acc fcst:prob >1:prob fcst 0/1
+104:98433016:d=2026121812:QPFFFG:surface:0-6 hour acc fcst:prob >1:prob fcst 0/1
+105:98433272:d=2026121812:QPFARI:surface:5-6 hour acc fcst:prob >2:prob fcst 0/1
+106:98433528:d=2026121812:QPFARI:surface:0-6 hour acc fcst:prob >2:prob fcst 0/1
+107:98433784:d=2026121812:QPFARI:surface:5-6 hour acc fcst:prob >5:prob fcst 0/1
+108:98434040:d=2026121812:QPFARI:surface:0-6 hour acc fcst:prob >5:prob fcst 0/1
+109:98434321:d=2026121812:QPFARI:surface:5-6 hour acc fcst:prob >10:prob fcst 0/1
+110:98434577:d=2026121812:QPFARI:surface:0-6 hour acc fcst:prob >10:prob fcst 0/1
+111:98434858:d=2026121812:QPFARI:surface:5-6 hour acc fcst:prob >100:prob fcst 0/1
+112:98435114:d=2026121812:QPFARI:surface:0-6 hour acc fcst:prob >100:prob fcst 0/1
+113:98435427:d=2026121812:HGT:lowest level of the wet bulb zero:6 hour fcst:
+114:100698491:d=2026121812:CSNOW:surface:6 hour fcst:
+115:100716272:d=2026121812:CICEP:surface:6 hour fcst:
+116:100716502:d=2026121812:CFRZR:surface:6 hour fcst:
+117:100717184:d=2026121812:CRAIN:surface:6 hour fcst:
+118:100747072:d=2026121812:LHTFL:surface:5-6 hour ave fcst:
+119:102853030:d=2026121812:SHTFL:surface:5-6 hour ave fcst:
+120:104116778:d=2026121812:GFLUX:surface:5-6 hour ave fcst:
+121:105825678:d=2026121812:SNOHF:surface:5-6 hour ave fcst:
+122:106219722:d=2026121812:PEVAP:surface:5-6 hour acc fcst:
+123:106466074:d=2026121812:SFCR:surface:6 hour fcst:
+124:107708202:d=2026121812:FRICV:surface:6 hour fcst:
+125:109585216:d=2026121812:CD:surface:6 hour fcst:
+126:110521946:d=2026121812:SHTFL:surface:6 hour fcst:
+127:111841585:d=2026121812:LHTFL:surface:6 hour fcst:
+128:114025174:d=2026121812:SFEXC:surface:6 hour fcst:
+129:114877910:d=2026121812:VEG:surface:6 hour fcst:
+130:115912516:d=2026121812:LAI:surface:6 hour fcst:
+131:116659268:d=2026121812:GFLUX:surface:6 hour fcst:
+132:117432200:d=2026121812:VGTYP:surface:6 hour fcst:
+133:118158285:d=2026121812:SOTYP:surface:6 hour fcst:
+134:118995312:d=2026121812:RSMIN:surface:6 hour fcst:
+135:119642927:d=2026121812:RLYRS:surface:6 hour fcst:
+136:120110533:d=2026121812:WILT:surface:6 hour fcst:
+137:120959050:d=2026121812:SMREF:surface:6 hour fcst:
+138:121873678:d=2026121812:PRES:top of atmosphere:6 hour fcst:
+139:121873897:d=2026121812:LFTX:500-1000 mb:6 hour fcst:
+140:122821493:d=2026121812:CAPE:surface:6 hour fcst:
+141:123328466:d=2026121812:CIN:surface:6 hour fcst:
+142:123732513:d=2026121812:PWAT:entire atmosphere (considered as a single layer):6 hour fcst:
+143:124564880:d=2026121812:AOTK:entire atmosphere (considered as a single layer):6 hour fcst:
+144:126244323:d=2026121812:COLMD:entire atmosphere (considered as a single layer):6 hour fcst:aerosol=Particulate organic matter dry:aerosol_size <2.5e-06:
+145:126964245:d=2026121812:COLMD:entire atmosphere (considered as a single layer):6 hour fcst:aerosol=Dust dry:aerosol_size <2.5e-06:
+146:127448776:d=2026121812:COLMD:entire atmosphere (considered as a single layer):6 hour fcst:aerosol=Dust dry:aerosol_size >=2.5e-06,<1e-05:
+147:127761687:d=2026121812:COLMD:entire atmosphere (considered as a single layer):6 hour fcst:aerosol=Dust dry:aerosol_size <1e-05:
+148:128126088:d=2026121812:HGTMD:entire atmosphere (considered as a single layer):6 hour fcst:
+149:128558044:d=2026121812:AEMFLX:entire atmosphere (considered as a single layer):6 hour fcst:aerosol=Particulate organic matter dry:aerosol_size <2.5e-06:
+150:128561724:d=2026121812:MCONV:entire atmosphere (considered as a single layer):6 hour fcst:
+151:130191422:d=2026121812:HGT:lowest bottom level of supercooled liquid water layer:6 hour fcst:
+152:130836344:d=2026121812:HGT:highest top level of supercooled liquid water layer:6 hour fcst:
+153:131425761:d=2026121812:TCDC:boundary layer cloud layer:6 hour fcst:
+154:132034755:d=2026121812:LCDC:low cloud layer:6 hour fcst:
+155:132556986:d=2026121812:MCDC:middle cloud layer:6 hour fcst:
+156:132898216:d=2026121812:HCDC:high cloud layer:6 hour fcst:
+157:133309275:d=2026121812:TCDC:entire atmosphere (considered as a single layer):6 hour fcst:
+158:133878252:d=2026121812:TCDC:entire atmosphere (considered as a single layer):5-6 hour ave fcst:
+159:134542586:d=2026121812:PRES:cloud base:6 hour fcst:
+160:136877017:d=2026121812:HGT:cloud base:6 hour fcst:
+161:139022946:d=2026121812:HGT:cloud ceiling:6 hour fcst:
+162:140586321:d=2026121812:CEIL:cloud ceiling:6 hour fcst:
+163:142211506:d=2026121812:PRES:grid scale cloud bottom level:6 hour fcst:
+164:144356062:d=2026121812:PRES:cloud top:6 hour fcst:
+165:146080263:d=2026121812:HGT:cloud top:6 hour fcst:
+166:147951566:d=2026121812:TMP:cloud top:6 hour fcst:
+167:149583482:d=2026121812:BRTEMP:top of atmosphere:6 hour fcst:
+168:150288309:d=2026121812:PRES:grid scale cloud top level:6 hour fcst:
+169:152012510:d=2026121812:DSWRF:surface:5-6 hour ave fcst:
+170:152621663:d=2026121812:DLWRF:surface:5-6 hour ave fcst:
+171:153596950:d=2026121812:USWRF:surface:5-6 hour ave fcst:
+172:154657033:d=2026121812:ULWRF:surface:5-6 hour ave fcst:
+173:155532583:d=2026121812:USWRF:top of atmosphere:5-6 hour ave fcst:
+174:156841501:d=2026121812:ULWRF:top of atmosphere:5-6 hour ave fcst:
+175:157691115:d=2026121812:ULWRF:top of atmosphere:6 hour fcst:
+176:159706680:d=2026121812:DSWRF:surface:6 hour fcst:
+177:161793586:d=2026121812:DLWRF:surface:6 hour fcst:
+178:163620186:d=2026121812:USWRF:surface:6 hour fcst:
+179:165491614:d=2026121812:ULWRF:surface:6 hour fcst:
+180:167069108:d=2026121812:FRADPOW:surface:6 hour fcst:
+181:167071346:d=2026121812:AEMFLX:entire atmosphere (considered as a single layer):6 hour fcst:aerosol=Dust dry:aerosol_size <1e-05:
+182:167071841:d=2026121812:WFIREPOT:surface:5-6 hour ave fcst:
+183:169124033:d=2026121812:CSDSF:surface:6 hour fcst:
+184:170501460:d=2026121812:VBDSF:surface:6 hour fcst:
+185:172259197:d=2026121812:VDDSF:surface:6 hour fcst:
+186:174354183:d=2026121812:HLCY:3000-0 m above ground:6 hour fcst:
+187:175581942:d=2026121812:HLCY:1000-0 m above ground:6 hour fcst:
+188:176733709:d=2026121812:USTM:6000-0 m above ground:6 hour fcst:
+189:178359360:d=2026121812:VSTM:6000-0 m above ground:6 hour fcst:
+190:179924562:d=2026121812:UPHL:5000-2000 m above ground:6 hour fcst:
+191:180002210:d=2026121812:VUCSH:0-1000 m above ground:6 hour fcst:
+192:181037124:d=2026121812:VVCSH:0-1000 m above ground:6 hour fcst:
+193:182021620:d=2026121812:VUCSH:0-6000 m above ground:6 hour fcst:
+194:183120957:d=2026121812:VVCSH:0-6000 m above ground:6 hour fcst:
+195:184186808:d=2026121812:PRES:tropopause:6 hour fcst:
+196:186359320:d=2026121812:HGT:tropopause:6 hour fcst:
+197:188393950:d=2026121812:TMP:tropopause:6 hour fcst:
+198:189155593:d=2026121812:POT:tropopause:6 hour fcst:
+199:190962690:d=2026121812:UGRD:tropopause:6 hour fcst:
+200:191959734:d=2026121812:VGRD:tropopause:6 hour fcst:
+201:192883706:d=2026121812:VWSH:tropopause:6 hour fcst:
+202:194070907:d=2026121812:PRES:max wind:6 hour fcst:
+203:196417962:d=2026121812:HGT:max wind:6 hour fcst:
+204:198850889:d=2026121812:UGRD:max wind:6 hour fcst:
+205:199820645:d=2026121812:VGRD:max wind:6 hour fcst:
+206:200782605:d=2026121812:TMP:30 m above ground:6 hour fcst:
+207:201716098:d=2026121812:UGRD:30 m above ground:6 hour fcst:
+208:203525174:d=2026121812:VGRD:30 m above ground:6 hour fcst:
+209:205285888:d=2026121812:TMP:50 m above ground:6 hour fcst:
+210:206216120:d=2026121812:UGRD:50 m above ground:6 hour fcst:
+211:208027633:d=2026121812:VGRD:50 m above ground:6 hour fcst:
+212:209792602:d=2026121812:TMP:80 m above ground:6 hour fcst:
+213:210715802:d=2026121812:SPFH:80 m above ground:6 hour fcst:
+214:212819375:d=2026121812:PRES:80 m above ground:6 hour fcst:
+215:213540393:d=2026121812:UGRD:80 m above ground:6 hour fcst:
+216:215356542:d=2026121812:VGRD:80 m above ground:6 hour fcst:
+217:217121214:d=2026121812:TMP:100 m above ground:6 hour fcst:
+218:218042270:d=2026121812:UGRD:100 m above ground:6 hour fcst:
+219:219847442:d=2026121812:VGRD:100 m above ground:6 hour fcst:
+220:221610235:d=2026121812:TMP:160 m above ground:6 hour fcst:
+221:222521648:d=2026121812:UGRD:160 m above ground:6 hour fcst:
+222:224318104:d=2026121812:VGRD:160 m above ground:6 hour fcst:
+223:226071305:d=2026121812:TMP:305 m above mean sea level:6 hour fcst:
+224:226760033:d=2026121812:SPFH:305 m above mean sea level:6 hour fcst:
+225:228285625:d=2026121812:UGRD:305 m above mean sea level:6 hour fcst:
+226:229479409:d=2026121812:VGRD:305 m above mean sea level:6 hour fcst:
+227:230672882:d=2026121812:TMP:320 m above ground:6 hour fcst:
+228:231555475:d=2026121812:UGRD:320 m above ground:6 hour fcst:
+229:233304698:d=2026121812:VGRD:320 m above ground:6 hour fcst:
+230:235034127:d=2026121812:TMP:457 m above mean sea level:6 hour fcst:
+231:235795499:d=2026121812:UGRD:457 m above mean sea level:6 hour fcst:
+232:237143233:d=2026121812:VGRD:457 m above mean sea level:6 hour fcst:
+233:238498228:d=2026121812:TMP:610 m above mean sea level:6 hour fcst:
+234:239297750:d=2026121812:UGRD:610 m above mean sea level:6 hour fcst:
+235:240745016:d=2026121812:VGRD:610 m above mean sea level:6 hour fcst:
+236:242197832:d=2026121812:TMP:914 m above mean sea level:6 hour fcst:
+237:243052303:d=2026121812:UGRD:914 m above mean sea level:6 hour fcst:
+238:244645035:d=2026121812:VGRD:914 m above mean sea level:6 hour fcst:
+239:246228199:d=2026121812:TMP:1524 m above mean sea level:6 hour fcst:
+240:247163256:d=2026121812:UGRD:1524 m above mean sea level:6 hour fcst:
+241:248951408:d=2026121812:VGRD:1524 m above mean sea level:6 hour fcst:
+242:250725085:d=2026121812:TMP:1829 m above mean sea level:6 hour fcst:
+243:251697083:d=2026121812:UGRD:1829 m above mean sea level:6 hour fcst:
+244:253547253:d=2026121812:VGRD:1829 m above mean sea level:6 hour fcst:
+245:255377397:d=2026121812:TMP:2134 m above mean sea level:6 hour fcst:
+246:256366508:d=2026121812:UGRD:2134 m above mean sea level:6 hour fcst:
+247:258260865:d=2026121812:VGRD:2134 m above mean sea level:6 hour fcst:
+248:260126830:d=2026121812:TMP:2743 m above mean sea level:6 hour fcst:
+249:261095398:d=2026121812:UGRD:2743 m above mean sea level:6 hour fcst:
+250:262988506:d=2026121812:VGRD:2743 m above mean sea level:6 hour fcst:
+251:264853945:d=2026121812:TMP:3658 m above mean sea level:6 hour fcst:
+252:265780597:d=2026121812:UGRD:3658 m above mean sea level:6 hour fcst:
+253:267638101:d=2026121812:VGRD:3658 m above mean sea level:6 hour fcst:
+254:269468149:d=2026121812:TMP:4572 m above mean sea level:6 hour fcst:
+255:270131909:d=2026121812:UGRD:4572 m above mean sea level:6 hour fcst:
+256:271743737:d=2026121812:VGRD:4572 m above mean sea level:6 hour fcst:
+257:273315433:d=2026121812:HGT:0C isotherm:6 hour fcst:
+258:274611355:d=2026121812:RH:0C isotherm:6 hour fcst:
+259:275398027:d=2026121812:PRES:0C isotherm:6 hour fcst:
+260:276275845:d=2026121812:HGT:highest tropospheric freezing level:6 hour fcst:
+261:278245924:d=2026121812:RH:highest tropospheric freezing level:6 hour fcst:
+262:278990272:d=2026121812:PRES:highest tropospheric freezing level:6 hour fcst:
+263:279830061:d=2026121812:HGT:253 K level:6 hour fcst:
+264:280547638:d=2026121812:4LFTX:180-0 mb above ground:6 hour fcst:
+265:281474026:d=2026121812:CAPE:180-0 mb above ground:6 hour fcst:
+266:281942656:d=2026121812:CIN:180-0 mb above ground:6 hour fcst:
+267:282450959:d=2026121812:HPBL:surface:6 hour fcst:
+268:285201238:d=2026121812:HGT:level of adiabatic condensation from sfc:6 hour fcst:
+269:287929088:d=2026121812:PRES:level of adiabatic condensation from sfc:6 hour fcst:
+270:290512049:d=2026121812:CAPE:90-0 mb above ground:6 hour fcst:
+271:290854980:d=2026121812:CIN:90-0 mb above ground:6 hour fcst:
+272:291323866:d=2026121812:CAPE:255-0 mb above ground:6 hour fcst:
+273:291704173:d=2026121812:CIN:255-0 mb above ground:6 hour fcst:
+274:292037321:d=2026121812:HGT:equilibrium level:6 hour fcst:
+275:292603374:d=2026121812:ELMELT:equilibrium level:6 hour fcst:
+276:293389595:d=2026121812:PLPL:255-0 mb above ground:6 hour fcst:
+277:295373427:d=2026121812:CAPE:0-3000 m above ground:6 hour fcst:
+278:295917498:d=2026121812:EFHL:surface:6 hour fcst:
+279:296374177:d=2026121812:UESH:level of free convection:6 hour fcst:
+280:297249073:d=2026121812:VESH:level of free convection:6 hour fcst:
+281:298111031:d=2026121812:UEID:level of free convection:6 hour fcst:
+282:300390476:d=2026121812:VEID:level of free convection:6 hour fcst:
+283:302584608:d=2026121812:CANGLE:0-500 m above ground:6 hour fcst:
+284:303988551:d=2026121812:LAYTH:261 K level - 256 K level:6 hour fcst:
+285:305384584:d=2026121812:DCAPE:400-0 mb above ground:6 hour fcst:
+286:306833518:d=2026121812:RHPW:entire atmosphere:6 hour fcst:
+287:307431673:d=2026121812:NLAT:surface:6 hour fcst:
+288:308194836:d=2026121812:ELON:surface:6 hour fcst:
+289:308680330:d=2026121812:LAND:surface:6 hour fcst:
+290:308726309:d=2026121812:ICEC:surface:6 hour fcst:
+291:308754056:d=2026121812:LMH:surface:6 hour fcst:
+292:308754275:d=2026121812:LMV:surface:6 hour fcst:
+293:308754494:d=2026121812:ALBDO:surface:6 hour fcst:
+294:309856784:d=2026121812:MXSALB:surface:6 hour fcst:
+295:311056626:d=2026121812:WTMP:surface:6 hour fcst:
+296:312023909:d=2026121812:SBTA167:top of atmosphere:6 hour fcst:
+297:314316212:d=2026121812:SBTA168:top of atmosphere:6 hour fcst:
+298:315891555:d=2026121812:SBTA169:top of atmosphere:6 hour fcst:
+299:317541895:d=2026121812:SBTA1610:top of atmosphere:6 hour fcst:
+300:319264396:d=2026121812:SBTA1611:top of atmosphere:6 hour fcst:
+301:320724637:d=2026121812:SBTA1612:top of atmosphere:6 hour fcst:
+302:322748834:d=2026121812:SBTA1613:top of atmosphere:6 hour fcst:
+303:324237762:d=2026121812:SBTA1614:top of atmosphere:6 hour fcst:
+304:325743357:d=2026121812:SBTA1615:top of atmosphere:6 hour fcst:
+305:327239222:d=2026121812:SBTA1616:top of atmosphere:6 hour fcst:
+306:329327755:d=2026121812:SBTA188:top of atmosphere:6 hour fcst:
+307:331018966:d=2026121812:SBTA189:top of atmosphere:6 hour fcst:
+308:332789699:d=2026121812:SBTA1810:top of atmosphere:6 hour fcst:
+309:334607617:d=2026121812:SBTA1811:top of atmosphere:6 hour fcst:
+310:336923954:d=2026121812:SBTA1812:top of atmosphere:6 hour fcst:
+311:338996899:d=2026121812:SBTA1813:top of atmosphere:6 hour fcst:
+312:341347145:d=2026121812:SBTA1814:top of atmosphere:6 hour fcst:
+313:343714274:d=2026121812:SBTA1815:top of atmosphere:6 hour fcst:
+314:346064362:d=2026121812:SBTA1816:top of atmosphere:6 hour fcst:
+
+
+===== AIGFS_sfc_f024 =====
+1:0:d=2026121600:UGRD:100 m above ground:24 hour fcst:
+2:843333:d=2026121600:VGRD:100 m above ground:24 hour fcst:
+3:1696946:d=2026121600:UGRD:10 m above ground:24 hour fcst:
+4:2522327:d=2026121600:VGRD:10 m above ground:24 hour fcst:
+5:3354741:d=2026121600:DPT:2 m above ground:24 hour fcst:
+6:3824055:d=2026121600:TMP:2 m above ground:24 hour fcst:
+7:4301168:d=2026121600:ACPCP:surface:18-24 hour acc fcst:
+8:4301402:d=2026121600:PRMSL:mean sea level:24 hour fcst:
+9:5325291:d=2026121600:TMP:surface:24 hour fcst:
+10:5886961:d=2026121600:PRES:surface:24 hour fcst:
+11:6808128:d=2026121600:APCP:surface:18-24 hour acc fcst:
+12:7108450:d=2026121600:APCP:surface:0-1 day acc fcst:

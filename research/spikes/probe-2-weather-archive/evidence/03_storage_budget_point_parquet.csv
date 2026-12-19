@@ -1,0 +1,8 @@
+table,design,rows_per_city_day,parquet_zstd_bytes_per_row,MB_per_city_year,MB_per_year_5_cities,MB_per_year_10_cities
+HRRR_hourly_runs,24 inits/day x f00..f18 (extended cycles truncated to 18) x 5 vars,2280,39.75,33.08,165.4,330.8
+GEFS_31_members,4 inits/day x f00..f36 every 3h (13 steps) x 31 members x 5 vars; stored long,8060,14.99,44.1,220.5,441.0
+NBM_core_hourly,24 inits/day x f01..f36 x 4 fields,3456,32.66,41.2,206.0,412.0
+NBM_qmd_percentiles,24 inits/day x 12 three-hourly steps to f36 x 21 percentile levels of TMP 2m,6048,15.65,34.56,172.8,345.6
+OBS_hfmetar_5min,5-min HFMETAR,288,25.84,2.72,13.6,27.2
+OBS_asos1min,1-min ASOS,1440,21.49,11.29,56.5,112.9
+OBS_metar_hourly,hourly + specials,30,28.72,0.31,1.6,3.1

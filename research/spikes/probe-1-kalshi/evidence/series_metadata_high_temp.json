@@ -1,0 +1,958 @@
+{
+ "HIGHNY": {
+  "additional_prohibitions": [
+   "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+   "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+  ],
+  "categories": [
+   "Climate and Weather"
+  ],
+  "category": "Climate and Weather",
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/NHIGH.pdf",
+  "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/NHIGH.pdf",
+  "exchange_index": 0,
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "frequency": "daily",
+  "last_updated_ts": "2026-02-26T08:50:31.901806Z",
+  "settlement_sources": [
+   {
+    "name": "National Weather Service",
+    "url": "https://forecast.weather.gov/product.php?site=OKX&product=CLI&issuedby=NYC"
+   }
+  ],
+  "tags": [
+   "Daily temperature"
+  ],
+  "ticker": "HIGHNY",
+  "title": "Highest temperature in NYC"
+ },
+ "KXDENHIGH": {
+  "additional_prohibitions": [
+   "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+   "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+  ],
+  "categories": [
+   "Climate and Weather"
+  ],
+  "category": "Climate and Weather",
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/DENHIGH.pdf",
+  "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/DENHIGH.pdf",
+  "exchange_index": 0,
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "frequency": "daily",
+  "last_updated_ts": "2026-09-28T23:07:07.286091Z",
+  "product_metadata": {
+   "important_info": {
+    "id": "KXDENHIGH-2026-08-11",
+    "markdown": "**Important information:** \n\nEffective Friday, August 14th, daily temperature markets will transition their settlement source from the National Weather Service (NWS) to The Weather Company. The Weather Company utilizes NWS as its primary underlying source, and official settlement data will be accessible at https://weather.com/kalshi.",
+    "message": "",
+    "title": ""
+   }
+  },
+  "settlement_sources": [
+   {
+    "name": "NWS Climatological Report",
+    "url": "https://forecast.weather.gov/product.php?site=BOU&product=CLI&issuedby=DEN"
+   }
+  ],
+  "tags": [
+   "Daily temperature"
+  ],
+  "ticker": "KXDENHIGH",
+  "title": "Highest temperature in Denver"
+ },
+ "KXHIGHAUS": {
+  "additional_prohibitions": [
+   "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+   "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+  ],
+  "categories": [
+   "Climate and Weather"
+  ],
+  "category": "Climate and Weather",
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/GLOBALTEMPERATURE.pdf",
+  "exchange_index": 0,
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "frequency": "daily",
+  "last_updated_ts": "2026-12-18T17:19:21.373153Z",
+  "product_metadata": {
+   "important_info": {
+    "id": "GLOBALTEMPERATURE-bulk-2026-09-02",
+    "markdown": "**Important information:** If it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+    "message": "",
+    "title": ""
+   }
+  },
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ],
+  "tags": [
+   "Daily temperature"
+  ],
+  "ticker": "KXHIGHAUS",
+  "title": "Highest temperature in Austin"
+ },
+ "KXHIGHCHI": {
+  "additional_prohibitions": [
+   "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+   "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+  ],
+  "categories": [
+   "Climate and Weather"
+  ],
+  "category": "Climate and Weather",
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/GLOBALTEMPERATURE.pdf",
+  "exchange_index": 0,
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "frequency": "daily",
+  "last_updated_ts": "2026-12-18T17:19:21.589672Z",
+  "product_metadata": {
+   "important_info": {
+    "id": "GLOBALTEMPERATURE-bulk-2026-09-02",
+    "markdown": "**Important information:** If it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+    "message": "",
+    "title": ""
+   }
+  },
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ],
+  "tags": [
+   "Daily temperature"
+  ],
+  "ticker": "KXHIGHCHI",
+  "title": "Highest temperature in Chicago"
+ },
+ "KXHIGHDEN": {
+  "additional_prohibitions": [
+   "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+   "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+  ],
+  "categories": [
+   "Climate and Weather"
+  ],
+  "category": "Climate and Weather",
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/GLOBALTEMPERATURE.pdf",
+  "exchange_index": 0,
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "frequency": "daily",
+  "last_updated_ts": "2026-12-18T17:19:21.872753Z",
+  "product_metadata": {
+   "important_info": {
+    "id": "GLOBALTEMPERATURE-bulk-2026-09-02",
+    "markdown": "**Important information:** If it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+    "message": "",
+    "title": ""
+   }
+  },
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ],
+  "tags": [
+   "Daily temperature"
+  ],
+  "ticker": "KXHIGHDEN",
+  "title": "Highest temperature in Denver"
+ },
+ "KXHIGHHOU": {
+  "additional_prohibitions": [
+   "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+   "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+  ],
+  "categories": [
+   "Climate and Weather"
+  ],
+  "category": "Climate and Weather",
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/HOUHIGH.pdf",
+  "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/HOUHIGH.pdf",
+  "exchange_index": 0,
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "frequency": "daily",
+  "last_updated_ts": "2026-10-09T04:27:38.316492Z",
+  "product_metadata": {
+   "important_info": {
+    "id": "WEATHER-2025-3-3",
+    "markdown": "**Important information:** Not all weather data is the same. See the rules for more details.",
+    "message": "Not all weather data is the same. While checking a source like AccuWeather or Google Weather may help guide your decision, the official and final value used to determine this market is the highest temperature as reported by the relevant NWS Daily Climate Report linked in the rules.",
+    "title": "Important information: "
+   }
+  },
+  "settlement_sources": [
+   {
+    "name": "NWS Climatological Report Houston",
+    "url": "https://forecast.weather.gov/product.php?site=HGX&product=CLI&issuedby=HOU"
+   }
+  ],
+  "tags": [
+   "Daily temperature"
+  ],
+  "ticker": "KXHIGHHOU",
+  "title": "Highest temperature in Houston"
+ },
+ "KXHIGHLAX": {
+  "additional_prohibitions": [
+   "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+   "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+  ],
+  "categories": [
+   "Climate and Weather"
+  ],
+  "category": "Climate and Weather",
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/GLOBALTEMPERATURE.pdf",
+  "exchange_index": 0,
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "frequency": "daily",
+  "last_updated_ts": "2026-12-18T17:19:21.933925Z",
+  "product_metadata": {
+   "important_info": {
+    "id": "GLOBALTEMPERATURE-bulk-2026-09-02",
+    "markdown": "**Important information:** If it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+    "message": "",
+    "title": ""
+   }
+  },
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ],
+  "tags": [
+   "Daily temperature"
+  ],
+  "ticker": "KXHIGHLAX",
+  "title": "Highest temperature in Los Angeles"
+ },
+ "KXHIGHMIA": {
+  "additional_prohibitions": [
+   "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+   "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+  ],
+  "categories": [
+   "Climate and Weather"
+  ],
+  "category": "Climate and Weather",
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/GLOBALTEMPERATURE.pdf",
+  "exchange_index": 0,
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "frequency": "daily",
+  "last_updated_ts": "2026-12-18T17:19:21.985622Z",
+  "product_metadata": {
+   "important_info": {
+    "id": "GLOBALTEMPERATURE-bulk-2026-09-02",
+    "markdown": "**Important information:** If it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+    "message": "",
+    "title": ""
+   }
+  },
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ],
+  "tags": [
+   "Daily temperature"
+  ],
+  "ticker": "KXHIGHMIA",
+  "title": "Highest temperature in Miami"
+ },
+ "KXHIGHNY": {
+  "additional_prohibitions": [
+   "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+   "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+  ],
+  "categories": [
+   "Climate and Weather"
+  ],
+  "category": "Climate and Weather",
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/GLOBALTEMPERATURE.pdf",
+  "exchange_index": 0,
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "frequency": "daily",
+  "last_updated_ts": "2026-12-18T17:19:22.028246Z",
+  "product_metadata": {
+   "important_info": {
+    "id": "GLOBALTEMPERATURE-bulk-2026-09-02",
+    "markdown": "**Important information:** If it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+    "message": "",
+    "title": ""
+   }
+  },
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ],
+  "tags": [
+   "Daily temperature"
+  ],
+  "ticker": "KXHIGHNY",
+  "title": "Highest temperature in NYC"
+ },
+ "KXHIGHPHIL": {
+  "additional_prohibitions": [
+   "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+   "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+  ],
+  "categories": [
+   "Climate and Weather"
+  ],
+  "category": "Climate and Weather",
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/GLOBALTEMPERATURE.pdf",
+  "exchange_index": 0,
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "frequency": "daily",
+  "last_updated_ts": "2026-12-18T17:19:22.087403Z",
+  "product_metadata": {
+   "important_info": {
+    "id": "GLOBALTEMPERATURE-bulk-2026-09-02",
+    "markdown": "**Important information:** If it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+    "message": "",
+    "title": ""
+   }
+  },
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ],
+  "tags": [
+   "Daily temperature"
+  ],
+  "ticker": "KXHIGHPHIL",
+  "title": "Highest temperature in Philadelphia"
+ },
+ "KXHIGHTATL": {
+  "additional_prohibitions": [
+   "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+   "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+  ],
+  "categories": [
+   "Climate and Weather"
+  ],
+  "category": "Climate and Weather",
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/GLOBALTEMPERATURE.pdf",
+  "exchange_index": 0,
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "frequency": "daily",
+  "last_updated_ts": "2026-12-18T17:19:22.122128Z",
+  "product_metadata": {
+   "important_info": {
+    "id": "GLOBALTEMPERATURE-bulk-2026-09-02",
+    "markdown": "**Important information:** If it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+    "message": "",
+    "title": ""
+   }
+  },
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ],
+  "tags": [
+   "Daily temperature"
+  ],
+  "ticker": "KXHIGHTATL",
+  "title": "Atlanta Max Temperature"
+ },
+ "KXHIGHTBOS": {
+  "additional_prohibitions": [
+   "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+   "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+  ],
+  "categories": [
+   "Climate and Weather"
+  ],
+  "category": "Climate and Weather",
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/GLOBALTEMPERATURE.pdf",
+  "exchange_index": 0,
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "frequency": "daily",
+  "last_updated_ts": "2026-12-18T17:19:22.183801Z",
+  "product_metadata": {
+   "important_info": {
+    "id": "GLOBALTEMPERATURE-bulk-2026-09-02",
+    "markdown": "**Important information:** If it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+    "message": "",
+    "title": ""
+   }
+  },
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ],
+  "tags": [
+   "Daily temperature"
+  ],
+  "ticker": "KXHIGHTBOS",
+  "title": "Boston Maximum Daily Temperature"
+ },
+ "KXHIGHTDAL": {
+  "additional_prohibitions": [
+   "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+   "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+  ],
+  "categories": [
+   "Climate and Weather"
+  ],
+  "category": "Climate and Weather",
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/GLOBALTEMPERATURE.pdf",
+  "exchange_index": 0,
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "frequency": "daily",
+  "last_updated_ts": "2026-12-18T17:19:22.241099Z",
+  "product_metadata": {
+   "important_info": {
+    "id": "GLOBALTEMPERATURE-bulk-2026-09-02",
+    "markdown": "**Important information:** If it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+    "message": "",
+    "title": ""
+   }
+  },
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ],
+  "tags": [
+   "Daily temperature"
+  ],
+  "ticker": "KXHIGHTDAL",
+  "title": "Dallas Maximum Temperature"
+ },
+ "KXHIGHTDC": {
+  "additional_prohibitions": [
+   "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+   "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+  ],
+  "categories": [
+   "Climate and Weather"
+  ],
+  "category": "Climate and Weather",
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/GLOBALTEMPERATURE.pdf",
+  "exchange_index": 0,
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "frequency": "daily",
+  "last_updated_ts": "2026-12-18T17:19:22.299613Z",
+  "product_metadata": {
+   "important_info": {
+    "id": "GLOBALTEMPERATURE-bulk-2026-09-02",
+    "markdown": "**Important information:** If it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+    "message": "",
+    "title": ""
+   }
+  },
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ],
+  "tags": [
+   "Daily temperature"
+  ],
+  "ticker": "KXHIGHTDC",
+  "title": "Washington DC Daily Max Temp"
+ },
+ "KXHIGHTEWR": {
+  "additional_prohibitions": [
+   "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+   "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+  ],
+  "categories": [
+   "Climate and Weather"
+  ],
+  "category": "Climate and Weather",
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/GLOBALTEMPERATURE.pdf",
+  "exchange_index": 0,
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "frequency": "daily",
+  "last_updated_ts": "2026-12-18T17:19:22.335468Z",
+  "product_metadata": {
+   "important_info": {
+    "id": "GLOBALTEMPERATURE-bulk-2026-09-02",
+    "markdown": "**Important information:** If it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+    "message": "",
+    "title": ""
+   }
+  },
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ],
+  "tags": [
+   "Daily temperature"
+  ],
+  "ticker": "KXHIGHTEWR",
+  "title": "Newark, NJ (EWR) Daily Max Temp"
+ },
+ "KXHIGHTHOU": {
+  "additional_prohibitions": [
+   "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+   "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+  ],
+  "categories": [
+   "Climate and Weather"
+  ],
+  "category": "Climate and Weather",
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/GLOBALTEMPERATURE.pdf",
+  "exchange_index": 0,
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "frequency": "daily",
+  "last_updated_ts": "2026-12-18T17:19:22.393008Z",
+  "product_metadata": {
+   "important_info": {
+    "id": "GLOBALTEMPERATURE-bulk-2026-09-02",
+    "markdown": "**Important information:** If it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+    "message": "",
+    "title": ""
+   }
+  },
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ],
+  "tags": [
+   "Daily temperature"
+  ],
+  "ticker": "KXHIGHTHOU",
+  "title": "Daily High Temperature Houston"
+ },
+ "KXHIGHTLV": {
+  "additional_prohibitions": [
+   "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+   "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+  ],
+  "categories": [
+   "Climate and Weather"
+  ],
+  "category": "Climate and Weather",
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/GLOBALTEMPERATURE.pdf",
+  "exchange_index": 0,
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "frequency": "daily",
+  "last_updated_ts": "2026-12-18T17:19:22.44602Z",
+  "product_metadata": {
+   "important_info": {
+    "id": "GLOBALTEMPERATURE-bulk-2026-09-02",
+    "markdown": "**Important information:** If it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+    "message": "",
+    "title": ""
+   }
+  },
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ],
+  "tags": [
+   "Daily temperature"
+  ],
+  "ticker": "KXHIGHTLV",
+  "title": "Las Vegas Max Daily Temperature"
+ },
+ "KXHIGHTMIN": {
+  "additional_prohibitions": [
+   "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+   "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+  ],
+  "categories": [
+   "Climate and Weather"
+  ],
+  "category": "Climate and Weather",
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/GLOBALTEMPERATURE.pdf",
+  "exchange_index": 0,
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "frequency": "daily",
+  "last_updated_ts": "2026-12-18T17:19:22.48303Z",
+  "product_metadata": {
+   "important_info": {
+    "id": "GLOBALTEMPERATURE-bulk-2026-09-02",
+    "markdown": "**Important information:** If it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+    "message": "",
+    "title": ""
+   }
+  },
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ],
+  "tags": [
+   "Daily temperature"
+  ],
+  "ticker": "KXHIGHTMIN",
+  "title": "Minneapolis Daily High Temperature"
+ },
+ "KXHIGHTNOLA": {
+  "additional_prohibitions": [
+   "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+   "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+  ],
+  "categories": [
+   "Climate and Weather"
+  ],
+  "category": "Climate and Weather",
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/GLOBALTEMPERATURE.pdf",
+  "exchange_index": 0,
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "frequency": "daily",
+  "last_updated_ts": "2026-12-18T17:19:22.515038Z",
+  "product_metadata": {
+   "important_info": {
+    "id": "GLOBALTEMPERATURE-bulk-2026-09-02",
+    "markdown": "**Important information:** If it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+    "message": "",
+    "title": ""
+   }
+  },
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ],
+  "tags": [
+   "Daily temperature"
+  ],
+  "ticker": "KXHIGHTNOLA",
+  "title": "New Orleans Max temp Daily"
+ },
+ "KXHIGHTOKC": {
+  "additional_prohibitions": [
+   "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+   "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+  ],
+  "categories": [
+   "Climate and Weather"
+  ],
+  "category": "Climate and Weather",
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/GLOBALTEMPERATURE.pdf",
+  "exchange_index": 0,
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "frequency": "daily",
+  "last_updated_ts": "2026-12-18T17:19:22.551708Z",
+  "product_metadata": {
+   "important_info": {
+    "id": "GLOBALTEMPERATURE-bulk-2026-09-02",
+    "markdown": "**Important information:** If it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+    "message": "",
+    "title": ""
+   }
+  },
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ],
+  "tags": [
+   "Daily temperature"
+  ],
+  "ticker": "KXHIGHTOKC",
+  "title": "Oklahoma City Maximum High Temperature"
+ },
+ "KXHIGHTPHX": {
+  "additional_prohibitions": [
+   "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+   "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+  ],
+  "categories": [
+   "Climate and Weather"
+  ],
+  "category": "Climate and Weather",
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/GLOBALTEMPERATURE.pdf",
+  "exchange_index": 0,
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "frequency": "daily",
+  "last_updated_ts": "2026-12-18T17:19:22.651389Z",
+  "product_metadata": {
+   "important_info": {
+    "id": "GLOBALTEMPERATURE-bulk-2026-09-02",
+    "markdown": "**Important information:** If it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+    "message": "",
+    "title": ""
+   }
+  },
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ],
+  "tags": [
+   "Daily temperature"
+  ],
+  "ticker": "KXHIGHTPHX",
+  "title": "Phoenix High Temperature Daily"
+ },
+ "KXHIGHTSAN": {
+  "additional_prohibitions": [
+   "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+   "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+  ],
+  "categories": [
+   "Climate and Weather"
+  ],
+  "category": "Climate and Weather",
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/GLOBALTEMPERATURE.pdf",
+  "exchange_index": 0,
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "frequency": "daily",
+  "last_updated_ts": "2026-12-18T17:19:22.709826Z",
+  "product_metadata": {
+   "important_info": {
+    "id": "GLOBALTEMPERATURE-bulk-2026-09-02",
+    "markdown": "**Important information:** If it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+    "message": "",
+    "title": ""
+   }
+  },
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ],
+  "tags": [
+   "Daily temperature"
+  ],
+  "ticker": "KXHIGHTSAN",
+  "title": "High Temperature San Diego"
+ },
+ "KXHIGHTSATX": {
+  "additional_prohibitions": [
+   "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+   "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+  ],
+  "categories": [
+   "Climate and Weather"
+  ],
+  "category": "Climate and Weather",
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/GLOBALTEMPERATURE.pdf",
+  "exchange_index": 0,
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "frequency": "daily",
+  "last_updated_ts": "2026-12-18T17:19:22.744174Z",
+  "product_metadata": {
+   "important_info": {
+    "id": "GLOBALTEMPERATURE-bulk-2026-09-02",
+    "markdown": "**Important information:** If it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+    "message": "",
+    "title": ""
+   }
+  },
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ],
+  "tags": [
+   "Daily temperature"
+  ],
+  "ticker": "KXHIGHTSATX",
+  "title": "San Antonio Daily Maximum Temperature"
+ },
+ "KXHIGHTSEA": {
+  "additional_prohibitions": [
+   "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+   "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+  ],
+  "categories": [
+   "Climate and Weather"
+  ],
+  "category": "Climate and Weather",
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/GLOBALTEMPERATURE.pdf",
+  "exchange_index": 0,
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "frequency": "daily",
+  "last_updated_ts": "2026-12-18T17:19:22.859393Z",
+  "product_metadata": {
+   "important_info": {
+    "id": "GLOBALTEMPERATURE-bulk-2026-09-02",
+    "markdown": "**Important information:** If it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+    "message": "",
+    "title": ""
+   }
+  },
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ],
+  "tags": [
+   "Daily temperature"
+  ],
+  "ticker": "KXHIGHTSEA",
+  "title": "Seattle Maximum Temperature Daily"
+ },
+ "KXHIGHTSFO": {
+  "additional_prohibitions": [
+   "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+   "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+  ],
+  "categories": [
+   "Climate and Weather"
+  ],
+  "category": "Climate and Weather",
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/GLOBALTEMPERATURE.pdf",
+  "exchange_index": 0,
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "frequency": "daily",
+  "last_updated_ts": "2026-12-18T17:19:22.907506Z",
+  "product_metadata": {
+   "important_info": {
+    "id": "GLOBALTEMPERATURE-bulk-2026-09-02",
+    "markdown": "**Important information:** If it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+    "message": "",
+    "title": ""
+   }
+  },
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ],
+  "tags": [
+   "Daily temperature"
+  ],
+  "ticker": "KXHIGHTSFO",
+  "title": "San Francisco High Temperature Daily"
+ },
+ "KXHIGHTTTN": {
+  "additional_prohibitions": [
+   "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+   "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+  ],
+  "categories": [
+   "Climate and Weather"
+  ],
+  "category": "Climate and Weather",
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/GLOBALTEMPERATURE.pdf",
+  "exchange_index": 0,
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "frequency": "daily",
+  "last_updated_ts": "2026-12-18T17:19:22.974184Z",
+  "product_metadata": {
+   "important_info": {
+    "id": "GLOBALTEMPERATURE-bulk-2026-09-02",
+    "markdown": "**Important information:** If it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+    "message": "",
+    "title": ""
+   }
+  },
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ],
+  "tags": [
+   "Daily temperature"
+  ],
+  "ticker": "KXHIGHTTTN",
+  "title": "Trenton, NJ Daily Max Temp"
+ },
+ "KXHOUHIGH": {
+  "additional_prohibitions": [
+   "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+   "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+  ],
+  "categories": [
+   "Climate and Weather"
+  ],
+  "category": "Climate and Weather",
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/HOUHIGH.pdf",
+  "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/HOUHIGH.pdf",
+  "exchange_index": 0,
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "frequency": "daily",
+  "last_updated_ts": "2026-10-09T04:27:38.305895Z",
+  "settlement_sources": [
+   {
+    "name": "NWS Climatological Report Houston",
+    "url": "https://forecast.weather.gov/product.php?site=HGX&product=CLI&issuedby=HOU"
+   }
+  ],
+  "tags": [
+   "Daily temperature"
+  ],
+  "ticker": "KXHOUHIGH",
+  "title": "Highest temperature in Houston"
+ }
+}

@@ -1,0 +1,57 @@
+station,sample,date,http,header,rows,rows_with_tmpf,non_integer_tmpf_values,sample_values
+NYC,1min,2005-12-15,200,"station,station_name,valid(UTC),tmpf",1440,1440,0,21 22 21 22 21
+NYC,5min,2005-12-15,200,"station,station_name,valid(UTC),tmpf",288,288,0,21 21 21 22 21
+LGA,1min,2005-12-15,200,"station,station_name,valid(UTC),tmpf",1440,1440,0,23 23 22 22 23
+LGA,5min,2005-12-15,200,"station,station_name,valid(UTC),tmpf",288,288,0,23 23 23 22 22
+MDW,1min,2005-12-15,200,"station,station_name,valid(UTC),tmpf",1440,1438,0,33 33 33 33 33
+MDW,5min,2005-12-15,200,"station,station_name,valid(UTC),tmpf",288,287,0,33 33 33 33 34
+MIA,1min,2005-12-15,200,"station,station_name,valid(UTC),tmpf",1433,1430,0,71 71 70 70 70
+MIA,5min,2005-12-15,200,"station,station_name,valid(UTC),tmpf",287,286,0,71 68 68 68 69
+NYC,1min,2010-12-15,200,"station,station_name,valid(UTC),tmpf",1440,1440,0,21 20 20 20 20
+NYC,5min,2010-12-15,200,"station,station_name,valid(UTC),tmpf",288,288,0,21 21 20 20 20
+LGA,1min,2010-12-15,200,"station,station_name,valid(UTC),tmpf",1440,1440,0,23 24 24 24 24
+LGA,5min,2010-12-15,200,"station,station_name,valid(UTC),tmpf",288,288,0,23 23 24 24 23
+MDW,1min,2010-12-15,200,"station,station_name,valid(UTC),tmpf",1429,1427,0,16 16 16 16 17
+MDW,5min,2010-12-15,200,"station,station_name,valid(UTC),tmpf",286,285,0,16 17 17 17 16
+MIA,1min,2010-12-15,200,"station,station_name,valid(UTC),tmpf",1440,1440,0,48 48 48 48 48
+MIA,5min,2010-12-15,200,"station,station_name,valid(UTC),tmpf",288,288,0,48 48 48 48 47
+NYC,1min,2015-12-15,200,"station,station_name,valid(UTC),tmpf",1440,1440,0,64 64 64 64 64
+NYC,5min,2015-12-15,200,"station,station_name,valid(UTC),tmpf",288,288,0,64 64 64 64 64
+LGA,1min,2015-12-15,200,"station,station_name,valid(UTC),tmpf",1440,1440,0,61 61 61 61 61
+LGA,5min,2015-12-15,200,"station,station_name,valid(UTC),tmpf",288,288,0,61 61 61 60 59
+MDW,1min,2015-12-15,200,"station,station_name,valid(UTC),tmpf",1440,1440,0,47 47 47 47 47
+MDW,5min,2015-12-15,200,"station,station_name,valid(UTC),tmpf",288,288,0,47 48 47 47 47
+MIA,1min,2015-12-15,200,"station,station_name,valid(UTC),tmpf",1440,1440,0,77 77 77 77 77
+MIA,5min,2015-12-15,200,"station,station_name,valid(UTC),tmpf",288,288,0,77 77 77 77 77
+NYC,1min,2020-12-15,200,"station,station_name,valid(UTC),tmpf",840,840,0,37 37 38 38 37
+NYC,5min,2020-12-15,200,"station,station_name,valid(UTC),tmpf",168,168,0,37 38 37 38 38
+LGA,1min,2020-12-15,200,"station,station_name,valid(UTC),tmpf",1440,1440,0,41 41 41 41 41
+LGA,5min,2020-12-15,200,"station,station_name,valid(UTC),tmpf",288,288,0,41 41 41 41 41
+MDW,1min,2020-12-15,200,"station,station_name,valid(UTC),tmpf",1440,1440,0,28 28 28 28 28
+MDW,5min,2020-12-15,200,"station,station_name,valid(UTC),tmpf",288,288,0,28 28 28 28 28
+MIA,1min,2020-12-15,200,"station,station_name,valid(UTC),tmpf",1440,1421,0,78 78 78 78 78
+MIA,5min,2020-12-15,200,"station,station_name,valid(UTC),tmpf",288,283,0,78 78 78 77 77
+NYC,1min,2023-12-15,200,"station,station_name,valid(UTC),tmpf",0,0,0,
+NYC,5min,2023-12-15,200,"station,station_name,valid(UTC),tmpf",0,0,0,
+LGA,1min,2023-12-15,200,"station,station_name,valid(UTC),tmpf",1440,1440,0,40 41 41 41 41
+LGA,5min,2023-12-15,200,"station,station_name,valid(UTC),tmpf",288,288,0,40 41 41 40 40
+MDW,1min,2023-12-15,200,"station,station_name,valid(UTC),tmpf",1440,1440,0,48 47 45 45 46
+MDW,5min,2023-12-15,200,"station,station_name,valid(UTC),tmpf",288,288,0,48 46 46 45 45
+MIA,1min,2023-12-15,200,"station,station_name,valid(UTC),tmpf",1440,1440,0,72 72 72 72 72
+MIA,5min,2023-12-15,200,"station,station_name,valid(UTC),tmpf",288,288,0,72 72 72 72 73
+NYC,1min,2025-12-15,200,"station,station_name,valid(UTC),tmpf",1207,1207,0,22 22 22 22 21
+NYC,5min,2025-12-15,200,"station,station_name,valid(UTC),tmpf",242,242,0,22 22 22 22 22
+LGA,1min,2025-12-15,200,"station,station_name,valid(UTC),tmpf",247,246,0,29 29 29 29 29
+LGA,5min,2025-12-15,200,"station,station_name,valid(UTC),tmpf",49,49,0,29 29 29 29 29
+MDW,1min,2025-12-15,200,"station,station_name,valid(UTC),tmpf",1440,1440,0,6 6 6 6 6
+MDW,5min,2025-12-15,200,"station,station_name,valid(UTC),tmpf",288,288,0,6 6 6 6 5
+MIA,1min,2025-12-15,200,"station,station_name,valid(UTC),tmpf",1096,1095,0,71 71 71 71 71
+MIA,5min,2025-12-15,200,"station,station_name,valid(UTC),tmpf",219,219,0,71 71 71 71 71
+NYC,1min,2026-12-15,200,"station,station_name,valid(UTC),tmpf",0,0,0,
+NYC,5min,2026-12-15,200,"station,station_name,valid(UTC),tmpf",0,0,0,
+LGA,1min,2026-12-15,200,"station,station_name,valid(UTC),tmpf",0,0,0,
+LGA,5min,2026-12-15,200,"station,station_name,valid(UTC),tmpf",0,0,0,
+MDW,1min,2026-12-15,200,"station,station_name,valid(UTC),tmpf",0,0,0,
+MDW,5min,2026-12-15,200,"station,station_name,valid(UTC),tmpf",0,0,0,
+MIA,1min,2026-12-15,200,"station,station_name,valid(UTC),tmpf",0,0,0,
+MIA,5min,2026-12-15,200,"station,station_name,valid(UTC),tmpf",0,0,0,

@@ -1,0 +1,772 @@
+{
+ "KXHIGHAUS": {
+  "cli_issuing_wfo": "KEWX",
+  "cli_latest_product_id": "202612190807-KEWX-CDUS44-CLIAUS",
+  "cli_pil": "CLIAUS",
+  "cli_pil_in_rules_primary": "CLIAUS",
+  "cli_station_name_in_product": "AUSTIN BERGSTROM",
+  "close_time_summer_example": {
+   "close_local_clock": "2026-07-17T00:59:00-05:00",
+   "close_local_standard_time": "2026-07-16T23:59:00 LST",
+   "close_time_utc": "2026-07-17T05:59:00Z"
+  },
+  "close_time_winter_example": {
+   "close_local_clock": "2026-12-11T01:00:00-06:00",
+   "close_local_standard_time": "2026-12-11T01:00:00 LST",
+   "close_time_utc": "2026-12-11T07:00:00Z"
+  },
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "first_settled_event_date": "2023-05-11",
+  "iana_tz": "America/Chicago",
+  "iem_cli_station_id": "KAUS",
+  "iem_cli_station_name": "Austin Bergstrom",
+  "latest_early_close_condition": "The Last Trading Time will be 11:59 PM local time on December 20, 2026 regardless of any data releases or events occurring. Expiration will occur on the sooner of the first 7:00 or 8:00\nAM ET following the release of the data for December 20, 2026, or one week after December 20, 2026.",
+  "latest_rules_primary": "If the maximum temperature recorded at Austin (CLIAUS) for Dec 18, 2026, is between 62-63° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+  "latest_rules_secondary": "Not all weather data is the same. While checking a source like AccuWeather or Google Weather may help guide your decision, the official and final value used to determine this market is the maximum/minimum temperature as reported by the Weather Company.\n\nReading weather data\nPreliminary Weather Company data may be subject to rounding and conversion differences from the final reported value.\nUse caution when interpreting preliminary Weather Company readings.\n\nIf it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+  "series_title": "Highest temperature in Austin",
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ]
+ },
+ "KXHIGHCHI": {
+  "cli_issuing_wfo": "KLOT",
+  "cli_latest_product_id": "202612190639-KLOT-CDUS43-CLIMDW",
+  "cli_pil": "CLIMDW",
+  "cli_pil_in_rules_primary": "CLIMDW",
+  "cli_station_name_in_product": "CHICAGO-MIDWAY",
+  "close_time_summer_example": {
+   "close_local_clock": "2026-07-17T00:59:00-05:00",
+   "close_local_standard_time": "2026-07-16T23:59:00 LST",
+   "close_time_utc": "2026-07-17T05:59:00Z"
+  },
+  "close_time_winter_example": {
+   "close_local_clock": "2026-12-11T01:00:00-06:00",
+   "close_local_standard_time": "2026-12-11T01:00:00 LST",
+   "close_time_utc": "2026-12-11T07:00:00Z"
+  },
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "first_settled_event_date": "2021-08-19",
+  "iana_tz": "America/Chicago",
+  "iem_cli_station_id": "KMDW",
+  "iem_cli_station_name": "CHICAGO",
+  "latest_early_close_condition": "The Last Trading Time will be 11:59 PM local time on December 20, 2026 regardless of any data releases or events occurring. Expiration will occur on the sooner of the first 7:00 or 8:00\nAM ET following the release of the data for December 20, 2026, or one week after December 20, 2026.",
+  "latest_rules_primary": "If the maximum temperature recorded at Chicago (CLIMDW) for Dec 18, 2026, is between 30-31° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+  "latest_rules_secondary": "Not all weather data is the same. While checking a source like AccuWeather or Google Weather may help guide your decision, the official and final value used to determine this market is the maximum/minimum temperature as reported by the Weather Company.\n\nReading weather data\nPreliminary Weather Company data may be subject to rounding and conversion differences from the final reported value.\nUse caution when interpreting preliminary Weather Company readings.\n\nIf it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+  "series_title": "Highest temperature in Chicago",
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ]
+ },
+ "KXHIGHDEN": {
+  "cli_issuing_wfo": "KBOU",
+  "cli_latest_product_id": "202612190731-KBOU-CDUS45-CLIDEN",
+  "cli_pil": "CLIDEN",
+  "cli_pil_in_rules_primary": "CLIDEN",
+  "cli_station_name_in_product": "DENVER CO",
+  "close_time_summer_example": {
+   "close_local_clock": "2026-07-17T00:59:00-06:00",
+   "close_local_standard_time": "2026-07-16T23:59:00 LST",
+   "close_time_utc": "2026-07-17T06:59:00Z"
+  },
+  "close_time_winter_example": {
+   "close_local_clock": "2026-12-11T01:00:00-07:00",
+   "close_local_standard_time": "2026-12-11T01:00:00 LST",
+   "close_time_utc": "2026-12-11T08:00:00Z"
+  },
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "first_settled_event_date": "2024-11-20",
+  "iana_tz": "America/Denver",
+  "iem_cli_station_id": "KDEN",
+  "iem_cli_station_name": "DENVER INTNL ARPT",
+  "latest_early_close_condition": "The Last Trading Time will be 11:59 PM local time on December 20, 2026 regardless of any data releases or events occurring. Expiration will occur on the sooner of the first 7:00 or 8:00\nAM ET following the release of the data for December 20, 2026, or one week after December 20, 2026.",
+  "latest_rules_primary": "If the maximum temperature recorded at Denver (CLIDEN) for Dec 18, 2026, is between 46-47° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+  "latest_rules_secondary": "Not all weather data is the same. While checking a source like AccuWeather or Google Weather may help guide your decision, the official and final value used to determine this market is the maximum/minimum temperature as reported by the Weather Company.\n\nReading weather data\nPreliminary Weather Company data may be subject to rounding and conversion differences from the final reported value.\nUse caution when interpreting preliminary Weather Company readings.\n\nIf it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+  "series_title": "Highest temperature in Denver",
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ]
+ },
+ "KXHIGHLAX": {
+  "cli_issuing_wfo": "KLOX",
+  "cli_latest_product_id": "202612190130-KLOX-CDUS46-CLILAX",
+  "cli_pil": "CLILAX",
+  "cli_pil_in_rules_primary": "CLILAX",
+  "cli_station_name_in_product": "LOS ANGELES INTL AIRPORT CA",
+  "close_time_summer_example": {
+   "close_local_clock": "2026-07-17T00:59:00-07:00",
+   "close_local_standard_time": "2026-07-16T23:59:00 LST",
+   "close_time_utc": "2026-07-17T07:59:00Z"
+  },
+  "close_time_winter_example": {
+   "close_local_clock": "2026-12-10T01:00:00-08:00",
+   "close_local_standard_time": "2026-12-10T01:00:00 LST",
+   "close_time_utc": "2026-12-10T09:00:00Z"
+  },
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "first_settled_event_date": "2025-01-05",
+  "iana_tz": "America/Los_Angeles",
+  "iem_cli_station_id": "KLAX",
+  "iem_cli_station_name": "LOS ANGELES INTL",
+  "latest_early_close_condition": "The Last Trading Time will be 11:59 PM local time on December 20, 2026 regardless of any data releases or events occurring. Expiration will occur on the sooner of the first 7:00 or 8:00\nAM ET following the release of the data for December 20, 2026, or one week after December 20, 2026.",
+  "latest_rules_primary": "If the maximum temperature recorded at Los Angeles (CLILAX) for Dec 17, 2026, is between 72-73° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+  "latest_rules_secondary": "Not all weather data is the same. While checking a source like AccuWeather or Google Weather may help guide your decision, the official and final value used to determine this market is the maximum/minimum temperature as reported by the Weather Company.\n\nReading weather data\nPreliminary Weather Company data may be subject to rounding and conversion differences from the final reported value.\nUse caution when interpreting preliminary Weather Company readings.\n\nIf it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+  "series_title": "Highest temperature in Los Angeles",
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ]
+ },
+ "KXHIGHMIA": {
+  "cli_issuing_wfo": "KMFL",
+  "cli_latest_product_id": "202612190923-KMFL-CDUS42-CLIMIA",
+  "cli_pil": "CLIMIA",
+  "cli_pil_in_rules_primary": "CLIMIA",
+  "cli_station_name_in_product": "MIAMI",
+  "close_time_summer_example": {
+   "close_local_clock": "2026-07-17T00:59:00-04:00",
+   "close_local_standard_time": "2026-07-16T23:59:00 LST",
+   "close_time_utc": "2026-07-17T04:59:00Z"
+  },
+  "close_time_winter_example": {
+   "close_local_clock": "2026-12-11T01:00:00-05:00",
+   "close_local_standard_time": "2026-12-11T01:00:00 LST",
+   "close_time_utc": "2026-12-11T06:00:00Z"
+  },
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "first_settled_event_date": "2023-05-11",
+  "iana_tz": "America/New_York",
+  "iem_cli_station_id": "KMIA",
+  "iem_cli_station_name": "MIAMI INTL AIRPORT",
+  "latest_early_close_condition": "The Last Trading Time will be 11:59 PM local time on December 20, 2026 regardless of any data releases or events occurring. Expiration will occur on the sooner of the first 7:00 or 8:00\nAM ET following the release of the data for December 20, 2026, or one week after December 20, 2026.",
+  "latest_rules_primary": "If the maximum temperature recorded at Miami (CLIMIA) for Dec 18, 2026, is between 75-76° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+  "latest_rules_secondary": "Not all weather data is the same. While checking a source like AccuWeather or Google Weather may help guide your decision, the official and final value used to determine this market is the maximum/minimum temperature as reported by the Weather Company.\n\nReading weather data\nPreliminary Weather Company data may be subject to rounding and conversion differences from the final reported value.\nUse caution when interpreting preliminary Weather Company readings.\n\nIf it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+  "series_title": "Highest temperature in Miami",
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ]
+ },
+ "KXHIGHNY": {
+  "cli_issuing_wfo": "KOKX",
+  "cli_latest_product_id": "202612190621-KOKX-CDUS41-CLINYC",
+  "cli_pil": "CLINYC",
+  "cli_pil_in_rules_primary": "CLINYC",
+  "cli_station_name_in_product": "CENTRAL PARK NY",
+  "close_time_summer_example": {
+   "close_local_clock": "2026-07-17T00:59:00-04:00",
+   "close_local_standard_time": "2026-07-16T23:59:00 LST",
+   "close_time_utc": "2026-07-17T04:59:00Z"
+  },
+  "close_time_winter_example": {
+   "close_local_clock": "2026-12-11T01:00:00-05:00",
+   "close_local_standard_time": "2026-12-11T01:00:00 LST",
+   "close_time_utc": "2026-12-11T06:00:00Z"
+  },
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "first_settled_event_date": "2021-08-06",
+  "iana_tz": "America/New_York",
+  "iem_cli_station_id": "KNYC",
+  "iem_cli_station_name": "NEW YORK CITY",
+  "latest_early_close_condition": "The Last Trading Time will be 11:59 PM local time on December 20, 2026 regardless of any data releases or events occurring. Expiration will occur on the sooner of the first 7:00 or 8:00\nAM ET following the release of the data for December 20, 2026, or one week after December 20, 2026.",
+  "latest_rules_primary": "If the maximum temperature recorded at New York City (CLINYC) for Dec 18, 2026, is between 44-45° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+  "latest_rules_secondary": "Not all weather data is the same. While checking a source like AccuWeather or Google Weather may help guide your decision, the official and final value used to determine this market is the maximum/minimum temperature as reported by the Weather Company.\n\nReading weather data\nPreliminary Weather Company data may be subject to rounding and conversion differences from the final reported value.\nUse caution when interpreting preliminary Weather Company readings.\n\nIf it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+  "series_title": "Highest temperature in NYC",
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ]
+ },
+ "KXHIGHPHIL": {
+  "cli_issuing_wfo": "KPHI",
+  "cli_latest_product_id": "202612190556-KPHI-CDUS41-CLIPHL",
+  "cli_pil": "CLIPHL",
+  "cli_pil_in_rules_primary": "CLIPHL",
+  "cli_station_name_in_product": "PHILADELPHIA PA",
+  "close_time_summer_example": {
+   "close_local_clock": "2026-07-17T00:59:00-04:00",
+   "close_local_standard_time": "2026-07-16T23:59:00 LST",
+   "close_time_utc": "2026-07-17T04:59:00Z"
+  },
+  "close_time_winter_example": {
+   "close_local_clock": "2026-12-11T01:00:00-05:00",
+   "close_local_standard_time": "2026-12-11T01:00:00 LST",
+   "close_time_utc": "2026-12-11T06:00:00Z"
+  },
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "first_settled_event_date": "2024-11-20",
+  "iana_tz": "America/New_York",
+  "iem_cli_station_id": "KPHL",
+  "iem_cli_station_name": "PHILADELPHIA INTL",
+  "latest_early_close_condition": "The Last Trading Time will be 11:59 PM local time on December 20, 2026 regardless of any data releases or events occurring. Expiration will occur on the sooner of the first 7:00 or 8:00\nAM ET following the release of the data for December 20, 2026, or one week after December 20, 2026.",
+  "latest_rules_primary": "If the maximum temperature recorded at Philadelphia (CLIPHL) for Dec 18, 2026, is between 45-46° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+  "latest_rules_secondary": "Not all weather data is the same. While checking a source like AccuWeather or Google Weather may help guide your decision, the official and final value used to determine this market is the maximum/minimum temperature as reported by the Weather Company.\n\nReading weather data\nPreliminary Weather Company data may be subject to rounding and conversion differences from the final reported value.\nUse caution when interpreting preliminary Weather Company readings.\n\nIf it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+  "series_title": "Highest temperature in Philadelphia",
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ]
+ },
+ "KXHIGHTATL": {
+  "cli_issuing_wfo": "KFFC",
+  "cli_latest_product_id": "202612190138-KFFC-CDUS42-CLIATL",
+  "cli_pil": "CLIATL",
+  "cli_pil_in_rules_primary": "CLIATL",
+  "cli_station_name_in_product": "ATLANTA",
+  "close_time_summer_example": {
+   "close_local_clock": "2026-07-17T01:00:00-04:00",
+   "close_local_standard_time": "2026-07-17T00:00:00 LST",
+   "close_time_utc": "2026-07-17T05:00:00Z"
+  },
+  "close_time_winter_example": {
+   "close_local_clock": "2026-12-11T01:00:00-05:00",
+   "close_local_standard_time": "2026-12-11T01:00:00 LST",
+   "close_time_utc": "2026-12-11T06:00:00Z"
+  },
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "first_settled_event_date": "2026-02-04",
+  "iana_tz": "America/New_York",
+  "iem_cli_station_id": "KATL",
+  "iem_cli_station_name": "ATLANTA INTL ARPT",
+  "latest_early_close_condition": "The Last Trading Time will be 11:59 PM local time on December 20, 2026 regardless of any data releases or events occurring. Expiration will occur on the sooner of the first 7:00 or 8:00\nAM ET following the release of the data for December 20, 2026, or one week after December 20, 2026.",
+  "latest_rules_primary": "If the maximum temperature recorded at Atlanta (CLIATL) for Dec 18, 2026, is between 49-50° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+  "latest_rules_secondary": "Not all weather data is the same. While checking a source like AccuWeather or Google Weather may help guide your decision, the official and final value used to determine this market is the maximum/minimum temperature as reported by the Weather Company.\n\nReading weather data\nPreliminary Weather Company data may be subject to rounding and conversion differences from the final reported value.\nUse caution when interpreting preliminary Weather Company readings.\n\nIf it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+  "series_title": "Atlanta Max Temperature",
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ]
+ },
+ "KXHIGHTBOS": {
+  "cli_issuing_wfo": "KBOX",
+  "cli_latest_product_id": "202612190534-KBOX-CDUS41-CLIBOS",
+  "cli_pil": "CLIBOS",
+  "cli_pil_in_rules_primary": "CLIBOS",
+  "cli_station_name_in_product": "BOSTON MA",
+  "close_time_summer_example": {
+   "close_local_clock": "2026-07-17T01:00:00-04:00",
+   "close_local_standard_time": "2026-07-17T00:00:00 LST",
+   "close_time_utc": "2026-07-17T05:00:00Z"
+  },
+  "close_time_winter_example": {
+   "close_local_clock": "2026-12-11T01:00:00-05:00",
+   "close_local_standard_time": "2026-12-11T01:00:00 LST",
+   "close_time_utc": "2026-12-11T06:00:00Z"
+  },
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "first_settled_event_date": "2026-02-05",
+  "iana_tz": "America/New_York",
+  "iem_cli_station_id": "KBOS",
+  "iem_cli_station_name": "BOSTON/LOGAN INTL",
+  "latest_early_close_condition": "The Last Trading Time will be 11:59 PM local time on December 20, 2026 regardless of any data releases or events occurring. Expiration will occur on the sooner of the first 7:00 or 8:00\nAM ET following the release of the data for December 20, 2026, or one week after December 20, 2026.",
+  "latest_rules_primary": "If the maximum temperature recorded at Boston (CLIBOS) for Dec 18, 2026, is between 42-43° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+  "latest_rules_secondary": "Not all weather data is the same. While checking a source like AccuWeather or Google Weather may help guide your decision, the official and final value used to determine this market is the maximum/minimum temperature as reported by the Weather Company.\n\nReading weather data\nPreliminary Weather Company data may be subject to rounding and conversion differences from the final reported value.\nUse caution when interpreting preliminary Weather Company readings.\n\nIf it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+  "series_title": "Boston Maximum Daily Temperature",
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ]
+ },
+ "KXHIGHTDAL": {
+  "cli_issuing_wfo": "KFWD",
+  "cli_latest_product_id": "202612190050-KFWD-CDUS44-CLIDFW",
+  "cli_pil": "CLIDFW",
+  "cli_pil_in_rules_primary": "CLIDFW",
+  "cli_station_name_in_product": "DALLAS/FORT WORTH",
+  "close_time_summer_example": {
+   "close_local_clock": "2026-07-17T01:00:00-05:00",
+   "close_local_standard_time": "2026-07-17T00:00:00 LST",
+   "close_time_utc": "2026-07-17T06:00:00Z"
+  },
+  "close_time_winter_example": {
+   "close_local_clock": "2026-12-11T01:00:00-06:00",
+   "close_local_standard_time": "2026-12-11T01:00:00 LST",
+   "close_time_utc": "2026-12-11T07:00:00Z"
+  },
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "first_settled_event_date": "2026-02-11",
+  "iana_tz": "America/Chicago",
+  "iem_cli_station_id": "KDFW",
+  "iem_cli_station_name": "DALLAS/FT WORTH",
+  "latest_early_close_condition": "The Last Trading Time will be 11:59 PM local time on December 20, 2026 regardless of any data releases or events occurring. Expiration will occur on the sooner of the first 7:00 or 8:00\nAM ET following the release of the data for December 20, 2026, or one week after December 20, 2026.",
+  "latest_rules_primary": "If the maximum temperature recorded at Dallas (CLIDFW) for Dec 18, 2026, is between 56-57° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+  "latest_rules_secondary": "Not all weather data is the same. While checking a source like AccuWeather or Google Weather may help guide your decision, the official and final value used to determine this market is the maximum/minimum temperature as reported by the Weather Company.\n\nReading weather data\nPreliminary Weather Company data may be subject to rounding and conversion differences from the final reported value.\nUse caution when interpreting preliminary Weather Company readings.\n\nIf it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+  "series_title": "Dallas Maximum Temperature",
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ]
+ },
+ "KXHIGHTDC": {
+  "cli_issuing_wfo": "KLWX",
+  "cli_latest_product_id": "202612190720-KLWX-CDUS41-CLIDCA",
+  "cli_pil": "CLIDCA",
+  "cli_pil_in_rules_primary": "CLIDCA",
+  "cli_station_name_in_product": "WASHINGTON NATIONAL DC",
+  "close_time_summer_example": {
+   "close_local_clock": "2026-07-17T01:00:00-04:00",
+   "close_local_standard_time": "2026-07-17T00:00:00 LST",
+   "close_time_utc": "2026-07-17T05:00:00Z"
+  },
+  "close_time_winter_example": {
+   "close_local_clock": "2026-12-11T01:00:00-05:00",
+   "close_local_standard_time": "2026-12-11T01:00:00 LST",
+   "close_time_utc": "2026-12-11T06:00:00Z"
+  },
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "first_settled_event_date": "2026-01-14",
+  "iana_tz": "America/New_York",
+  "iem_cli_station_id": "KDCA",
+  "iem_cli_station_name": "WASHINGTON/NATIONAL",
+  "latest_early_close_condition": "The Last Trading Time will be 11:59 PM local time on December 20, 2026 regardless of any data releases or events occurring. Expiration will occur on the sooner of the first 7:00 or 8:00\nAM ET following the release of the data for December 20, 2026, or one week after December 20, 2026.",
+  "latest_rules_primary": "If the maximum temperature recorded at Washington DC (CLIDCA) for Dec 18, 2026, is between 47-48° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+  "latest_rules_secondary": "Not all weather data is the same. While checking a source like AccuWeather or Google Weather may help guide your decision, the official and final value used to determine this market is the maximum/minimum temperature as reported by the Weather Company.\n\nReading weather data\nPreliminary Weather Company data may be subject to rounding and conversion differences from the final reported value.\nUse caution when interpreting preliminary Weather Company readings.\n\nIf it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+  "series_title": "Washington DC Daily Max Temp",
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ]
+ },
+ "KXHIGHTEWR": {
+  "cli_issuing_wfo": "KOKX",
+  "cli_latest_product_id": "202612190621-KOKX-CDUS41-CLIEWR",
+  "cli_pil": "CLIEWR",
+  "cli_pil_in_rules_primary": "CLIEWR",
+  "cli_station_name_in_product": "NEWARK NJ",
+  "close_time_summer_example": null,
+  "close_time_winter_example": {
+   "close_local_clock": "2026-12-11T01:00:00-05:00",
+   "close_local_standard_time": "2026-12-11T01:00:00 LST",
+   "close_time_utc": "2026-12-11T06:00:00Z"
+  },
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "first_settled_event_date": "2026-08-26",
+  "iana_tz": "America/New_York",
+  "iem_cli_station_id": "KEWR",
+  "iem_cli_station_name": "NEWARK INTL AIRPORT",
+  "latest_early_close_condition": "The Last Trading Time will be 11:59 PM local time on December 20, 2026 regardless of any data releases or events occurring. Expiration will occur on the sooner of the first 7:00 or 8:00\nAM ET following the release of the data for December 20, 2026, or one week after December 20, 2026.",
+  "latest_rules_primary": "If the maximum temperature recorded at Newark (CLIEWR) for Dec 18, 2026, is between 44-45° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+  "latest_rules_secondary": "Not all weather data is the same. While checking a source like AccuWeather or Google Weather may help guide your decision, the official and final value used to determine this market is the maximum/minimum temperature as reported by the Weather Company.\n\nReading weather data\nPreliminary Weather Company data may be subject to rounding and conversion differences from the final reported value.\nUse caution when interpreting preliminary Weather Company readings.\n\nIf it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+  "series_title": "Newark, NJ (EWR) Daily Max Temp",
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ]
+ },
+ "KXHIGHTHOU": {
+  "cli_issuing_wfo": "KHGX",
+  "cli_latest_product_id": "202612190730-KHGX-CDUS44-CLIHOU",
+  "cli_pil": "CLIHOU",
+  "cli_pil_in_rules_primary": "CLIHOU",
+  "cli_station_name_in_product": "HOUSTON/HOBBY AIRPORT",
+  "close_time_summer_example": {
+   "close_local_clock": "2026-07-17T01:00:00-05:00",
+   "close_local_standard_time": "2026-07-17T00:00:00 LST",
+   "close_time_utc": "2026-07-17T06:00:00Z"
+  },
+  "close_time_winter_example": {
+   "close_local_clock": "2026-12-11T01:00:00-06:00",
+   "close_local_standard_time": "2026-12-11T01:00:00 LST",
+   "close_time_utc": "2026-12-11T07:00:00Z"
+  },
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "first_settled_event_date": "2026-02-11",
+  "iana_tz": "America/Chicago",
+  "iem_cli_station_id": "KHOU",
+  "iem_cli_station_name": "HOUSTON/HOBBY AIRPORT",
+  "latest_early_close_condition": "The Last Trading Time will be 11:59 PM local time on December 20, 2026 regardless of any data releases or events occurring. Expiration will occur on the sooner of the first 7:00 or 8:00\nAM ET following the release of the data for December 20, 2026, or one week after December 20, 2026.",
+  "latest_rules_primary": "If the maximum temperature recorded at Houston (CLIHOU) for Dec 18, 2026, is between 59-60° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+  "latest_rules_secondary": "Not all weather data is the same. While checking a source like AccuWeather or Google Weather may help guide your decision, the official and final value used to determine this market is the maximum/minimum temperature as reported by the Weather Company.\n\nReading weather data\nPreliminary Weather Company data may be subject to rounding and conversion differences from the final reported value.\nUse caution when interpreting preliminary Weather Company readings.\n\nIf it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+  "series_title": "Daily High Temperature Houston",
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ]
+ },
+ "KXHIGHTLV": {
+  "cli_issuing_wfo": "KVEF",
+  "cli_latest_product_id": "202612190030-KVEF-CDUS45-CLILAS",
+  "cli_pil": "CLILAS",
+  "cli_pil_in_rules_primary": "CLILAS",
+  "cli_station_name_in_product": "LAS VEGAS NV",
+  "close_time_summer_example": {
+   "close_local_clock": "2026-07-17T01:00:00-07:00",
+   "close_local_standard_time": "2026-07-17T00:00:00 LST",
+   "close_time_utc": "2026-07-17T08:00:00Z"
+  },
+  "close_time_winter_example": {
+   "close_local_clock": "2026-12-10T01:00:00-08:00",
+   "close_local_standard_time": "2026-12-10T01:00:00 LST",
+   "close_time_utc": "2026-12-10T09:00:00Z"
+  },
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "first_settled_event_date": "2026-01-14",
+  "iana_tz": "America/Los_Angeles",
+  "iem_cli_station_id": "KLAS",
+  "iem_cli_station_name": "LAS VEGAS/MCCARRAN",
+  "latest_early_close_condition": "The Last Trading Time will be 11:59 PM local time on December 20, 2026 regardless of any data releases or events occurring. Expiration will occur on the sooner of the first 7:00 or 8:00\nAM ET following the release of the data for December 20, 2026, or one week after December 20, 2026.",
+  "latest_rules_primary": "If the maximum temperature recorded at Las Vegas (CLILAS) for Dec 17, 2026, is between 57-58° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+  "latest_rules_secondary": "Not all weather data is the same. While checking a source like AccuWeather or Google Weather may help guide your decision, the official and final value used to determine this market is the maximum/minimum temperature as reported by the Weather Company.\n\nReading weather data\nPreliminary Weather Company data may be subject to rounding and conversion differences from the final reported value.\nUse caution when interpreting preliminary Weather Company readings.\n\nIf it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+  "series_title": "Las Vegas Max Daily Temperature",
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ]
+ },
+ "KXHIGHTMIN": {
+  "cli_issuing_wfo": "KMPX",
+  "cli_latest_product_id": "202612190052-KMPX-CDUS43-CLIMSP",
+  "cli_pil": "CLIMSP",
+  "cli_pil_in_rules_primary": "CLIMSP",
+  "cli_station_name_in_product": "TWIN CITIES MN",
+  "close_time_summer_example": {
+   "close_local_clock": "2026-07-17T01:00:00-05:00",
+   "close_local_standard_time": "2026-07-17T00:00:00 LST",
+   "close_time_utc": "2026-07-17T06:00:00Z"
+  },
+  "close_time_winter_example": {
+   "close_local_clock": "2026-12-11T01:00:00-06:00",
+   "close_local_standard_time": "2026-12-11T01:00:00 LST",
+   "close_time_utc": "2026-12-11T07:00:00Z"
+  },
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "first_settled_event_date": "2026-02-04",
+  "iana_tz": "America/Chicago",
+  "iem_cli_station_id": "KMSP",
+  "iem_cli_station_name": "MINNEAPOLIS",
+  "latest_early_close_condition": "The Last Trading Time will be 11:59 PM local time on December 20, 2026 regardless of any data releases or events occurring. Expiration will occur on the sooner of the first 7:00 or 8:00\nAM ET following the release of the data for December 20, 2026, or one week after December 20, 2026.",
+  "latest_rules_primary": "If the maximum temperature recorded at Minneapolis (CLIMSP) for Dec 18, 2026, is between 23-24° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+  "latest_rules_secondary": "Not all weather data is the same. While checking a source like AccuWeather or Google Weather may help guide your decision, the official and final value used to determine this market is the maximum/minimum temperature as reported by the Weather Company.\n\nReading weather data\nPreliminary Weather Company data may be subject to rounding and conversion differences from the final reported value.\nUse caution when interpreting preliminary Weather Company readings.\n\nIf it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+  "series_title": "Minneapolis Daily High Temperature",
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ]
+ },
+ "KXHIGHTNOLA": {
+  "cli_issuing_wfo": "KLIX",
+  "cli_latest_product_id": "202612190850-KLIX-CDUS44-CLIMSY",
+  "cli_pil": "CLIMSY",
+  "cli_pil_in_rules_primary": "CLIMSY",
+  "cli_station_name_in_product": "NEW ORLEANS",
+  "close_time_summer_example": {
+   "close_local_clock": "2026-07-17T01:00:00-05:00",
+   "close_local_standard_time": "2026-07-17T00:00:00 LST",
+   "close_time_utc": "2026-07-17T06:00:00Z"
+  },
+  "close_time_winter_example": {
+   "close_local_clock": "2026-12-11T01:00:00-06:00",
+   "close_local_standard_time": "2026-12-11T01:00:00 LST",
+   "close_time_utc": "2026-12-11T07:00:00Z"
+  },
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "first_settled_event_date": "2026-01-14",
+  "iana_tz": "America/Chicago",
+  "iem_cli_station_id": "KMSY",
+  "iem_cli_station_name": "NEW ORLEANS",
+  "latest_early_close_condition": "The Last Trading Time will be 11:59 PM local time on December 20, 2026 regardless of any data releases or events occurring. Expiration will occur on the sooner of the first 7:00 or 8:00\nAM ET following the release of the data for December 20, 2026, or one week after December 20, 2026.",
+  "latest_rules_primary": "If the maximum temperature recorded at New Orleans (CLIMSY) for Dec 18, 2026, is between 56-57° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+  "latest_rules_secondary": "Not all weather data is the same. While checking a source like AccuWeather or Google Weather may help guide your decision, the official and final value used to determine this market is the maximum/minimum temperature as reported by the Weather Company.\n\nReading weather data\nPreliminary Weather Company data may be subject to rounding and conversion differences from the final reported value.\nUse caution when interpreting preliminary Weather Company readings.\n\nIf it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+  "series_title": "New Orleans Max temp Daily",
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ]
+ },
+ "KXHIGHTOKC": {
+  "cli_issuing_wfo": "KOUN",
+  "cli_latest_product_id": "202612190725-KOUN-CDUS44-CLIOKC",
+  "cli_pil": "CLIOKC",
+  "cli_pil_in_rules_primary": "CLIOKC",
+  "cli_station_name_in_product": "OKLAHOMA CITY",
+  "close_time_summer_example": {
+   "close_local_clock": "2026-07-17T01:00:00-05:00",
+   "close_local_standard_time": "2026-07-17T00:00:00 LST",
+   "close_time_utc": "2026-07-17T06:00:00Z"
+  },
+  "close_time_winter_example": {
+   "close_local_clock": "2026-12-11T01:00:00-06:00",
+   "close_local_standard_time": "2026-12-11T01:00:00 LST",
+   "close_time_utc": "2026-12-11T07:00:00Z"
+  },
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "first_settled_event_date": "2026-02-11",
+  "iana_tz": "America/Chicago",
+  "iem_cli_station_id": "KOKC",
+  "iem_cli_station_name": "OKLAHOMA CITY(AWOS)",
+  "latest_early_close_condition": "The Last Trading Time will be 11:59 PM local time on December 20, 2026 regardless of any data releases or events occurring. Expiration will occur on the sooner of the first 7:00 or 8:00\nAM ET following the release of the data for December 20, 2026, or one week after December 20, 2026.",
+  "latest_rules_primary": "If the maximum temperature recorded at Oklahoma City (CLIOKC) for Dec 18, 2026, is between 46-47° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+  "latest_rules_secondary": "Not all weather data is the same. While checking a source like AccuWeather or Google Weather may help guide your decision, the official and final value used to determine this market is the maximum/minimum temperature as reported by the Weather Company.\n\nReading weather data\nPreliminary Weather Company data may be subject to rounding and conversion differences from the final reported value.\nUse caution when interpreting preliminary Weather Company readings.\n\nIf it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+  "series_title": "Oklahoma City Maximum High Temperature",
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ]
+ },
+ "KXHIGHTPHX": {
+  "cli_issuing_wfo": "KPSR",
+  "cli_latest_product_id": "202612190111-KPSR-CDUS45-CLIPHX",
+  "cli_pil": "CLIPHX",
+  "cli_pil_in_rules_primary": "CLIPHX",
+  "cli_station_name_in_product": "PHOENIX AZ",
+  "close_time_summer_example": {
+   "close_local_clock": "2026-07-17T00:00:00-07:00",
+   "close_local_standard_time": "2026-07-17T00:00:00 LST",
+   "close_time_utc": "2026-07-17T07:00:00Z"
+  },
+  "close_time_winter_example": {
+   "close_local_clock": "2026-12-11T00:00:00-07:00",
+   "close_local_standard_time": "2026-12-11T00:00:00 LST",
+   "close_time_utc": "2026-12-11T07:00:00Z"
+  },
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "first_settled_event_date": "2026-02-04",
+  "iana_tz": "America/Phoenix",
+  "iem_cli_station_id": "KPHX",
+  "iem_cli_station_name": "PHOENIX/SKY HARBOR",
+  "latest_early_close_condition": "The Last Trading Time will be 11:59 PM local time on December 20, 2026 regardless of any data releases or events occurring. Expiration will occur on the sooner of the first 7:00 or 8:00\nAM ET following the release of the data for December 20, 2026, or one week after December 20, 2026.",
+  "latest_rules_primary": "If the maximum temperature recorded at Phoenix (CLIPHX) for Dec 18, 2026, is between 69-70° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+  "latest_rules_secondary": "Not all weather data is the same. While checking a source like AccuWeather or Google Weather may help guide your decision, the official and final value used to determine this market is the maximum/minimum temperature as reported by the Weather Company.\n\nReading weather data\nPreliminary Weather Company data may be subject to rounding and conversion differences from the final reported value.\nUse caution when interpreting preliminary Weather Company readings.\n\nIf it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+  "series_title": "Phoenix High Temperature Daily",
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ]
+ },
+ "KXHIGHTSAN": {
+  "cli_issuing_wfo": "KSGX",
+  "cli_latest_product_id": "202612190019-KSGX-CDUS46-CLISAN",
+  "cli_pil": "CLISAN",
+  "cli_pil_in_rules_primary": "CLISAN",
+  "cli_station_name_in_product": "SAN DIEGO INTL AIRPORT CA",
+  "close_time_summer_example": null,
+  "close_time_winter_example": {
+   "close_local_clock": "2026-12-10T01:00:00-08:00",
+   "close_local_standard_time": "2026-12-10T01:00:00 LST",
+   "close_time_utc": "2026-12-10T09:00:00Z"
+  },
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "first_settled_event_date": "2026-08-19",
+  "iana_tz": "America/Los_Angeles",
+  "iem_cli_station_id": "KSAN",
+  "iem_cli_station_name": "SAN DIEGO/LINDBERG",
+  "latest_early_close_condition": "The Last Trading Time will be 11:59 PM local time on December 20, 2026 regardless of any data releases or events occurring. Expiration will occur on the sooner of the first 7:00 or 8:00\nAM ET following the release of the data for December 20, 2026, or one week after December 20, 2026.",
+  "latest_rules_primary": "If the maximum temperature recorded at San Diego (CLISAN) for Dec 17, 2026, is between 71-72° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+  "latest_rules_secondary": "Not all weather data is the same. While checking a source like AccuWeather or Google Weather may help guide your decision, the official and final value used to determine this market is the maximum/minimum temperature as reported by the Weather Company.\n\nReading weather data\nPreliminary Weather Company data may be subject to rounding and conversion differences from the final reported value.\nUse caution when interpreting preliminary Weather Company readings.\n\nIf it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+  "series_title": "High Temperature San Diego",
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ]
+ },
+ "KXHIGHTSATX": {
+  "cli_issuing_wfo": "KEWX",
+  "cli_latest_product_id": "202612190807-KEWX-CDUS44-CLISAT",
+  "cli_pil": "CLISAT",
+  "cli_pil_in_rules_primary": "CLISAT",
+  "cli_station_name_in_product": "SAN ANTONIO",
+  "close_time_summer_example": {
+   "close_local_clock": "2026-07-17T01:00:00-05:00",
+   "close_local_standard_time": "2026-07-17T00:00:00 LST",
+   "close_time_utc": "2026-07-17T06:00:00Z"
+  },
+  "close_time_winter_example": {
+   "close_local_clock": "2026-12-11T01:00:00-06:00",
+   "close_local_standard_time": "2026-12-11T01:00:00 LST",
+   "close_time_utc": "2026-12-11T07:00:00Z"
+  },
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "first_settled_event_date": "2026-02-11",
+  "iana_tz": "America/Chicago",
+  "iem_cli_station_id": "KSAT",
+  "iem_cli_station_name": "SAN ANTONIO INTL",
+  "latest_early_close_condition": "The Last Trading Time will be 11:59 PM local time on December 20, 2026 regardless of any data releases or events occurring. Expiration will occur on the sooner of the first 7:00 or 8:00\nAM ET following the release of the data for December 20, 2026, or one week after December 20, 2026.",
+  "latest_rules_primary": "If the maximum temperature recorded at San Antonio (CLISAT) for Dec 18, 2026, is between 62-63° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+  "latest_rules_secondary": "Not all weather data is the same. While checking a source like AccuWeather or Google Weather may help guide your decision, the official and final value used to determine this market is the maximum/minimum temperature as reported by the Weather Company.\n\nReading weather data\nPreliminary Weather Company data may be subject to rounding and conversion differences from the final reported value.\nUse caution when interpreting preliminary Weather Company readings.\n\nIf it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+  "series_title": "San Antonio Daily Maximum Temperature",
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ]
+ },
+ "KXHIGHTSEA": {
+  "cli_issuing_wfo": "KSEW",
+  "cli_latest_product_id": "202612190216-KSEW-CDUS46-CLISEA",
+  "cli_pil": "CLISEA",
+  "cli_pil_in_rules_primary": "CLISEA",
+  "cli_station_name_in_product": "SEATTLE-TACOMA WA AIRPORT",
+  "close_time_summer_example": {
+   "close_local_clock": "2026-07-17T01:00:00-07:00",
+   "close_local_standard_time": "2026-07-17T00:00:00 LST",
+   "close_time_utc": "2026-07-17T08:00:00Z"
+  },
+  "close_time_winter_example": {
+   "close_local_clock": "2026-12-10T01:00:00-08:00",
+   "close_local_standard_time": "2026-12-10T01:00:00 LST",
+   "close_time_utc": "2026-12-10T09:00:00Z"
+  },
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "first_settled_event_date": "2026-01-14",
+  "iana_tz": "America/Los_Angeles",
+  "iem_cli_station_id": "KSEA",
+  "iem_cli_station_name": "SEATTLE-TACOMA INTL",
+  "latest_early_close_condition": "The Last Trading Time will be 11:59 PM local time on December 20, 2026 regardless of any data releases or events occurring. Expiration will occur on the sooner of the first 7:00 or 8:00\nAM ET following the release of the data for December 20, 2026, or one week after December 20, 2026.",
+  "latest_rules_primary": "If the maximum temperature recorded at Seattle (CLISEA) for Dec 17, 2026, is between 47-48° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+  "latest_rules_secondary": "Not all weather data is the same. While checking a source like AccuWeather or Google Weather may help guide your decision, the official and final value used to determine this market is the maximum/minimum temperature as reported by the Weather Company.\n\nReading weather data\nPreliminary Weather Company data may be subject to rounding and conversion differences from the final reported value.\nUse caution when interpreting preliminary Weather Company readings.\n\nIf it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+  "series_title": "Seattle Maximum Temperature Daily",
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ]
+ },
+ "KXHIGHTSFO": {
+  "cli_issuing_wfo": "KMTR",
+  "cli_latest_product_id": "202612190053-KMTR-CDUS46-CLISFO",
+  "cli_pil": "CLISFO",
+  "cli_pil_in_rules_primary": "CLISFO",
+  "cli_station_name_in_product": "SAN FRANCISCO AIRPORT",
+  "close_time_summer_example": {
+   "close_local_clock": "2026-07-17T01:00:00-07:00",
+   "close_local_standard_time": "2026-07-17T00:00:00 LST",
+   "close_time_utc": "2026-07-17T08:00:00Z"
+  },
+  "close_time_winter_example": {
+   "close_local_clock": "2026-12-10T01:00:00-08:00",
+   "close_local_standard_time": "2026-12-10T01:00:00 LST",
+   "close_time_utc": "2026-12-10T09:00:00Z"
+  },
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "first_settled_event_date": "2026-01-14",
+  "iana_tz": "America/Los_Angeles",
+  "iem_cli_station_id": "KSFO",
+  "iem_cli_station_name": "SAN FRANCISCO INTL",
+  "latest_early_close_condition": "The Last Trading Time will be 11:59 PM local time on December 20, 2026 regardless of any data releases or events occurring. Expiration will occur on the sooner of the first 7:00 or 8:00\nAM ET following the release of the data for December 20, 2026, or one week after December 20, 2026.",
+  "latest_rules_primary": "If the maximum temperature recorded at San Francisco (CLISFO) for Dec 17, 2026, is between 57-58° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+  "latest_rules_secondary": "Not all weather data is the same. While checking a source like AccuWeather or Google Weather may help guide your decision, the official and final value used to determine this market is the maximum/minimum temperature as reported by the Weather Company.\n\nReading weather data\nPreliminary Weather Company data may be subject to rounding and conversion differences from the final reported value.\nUse caution when interpreting preliminary Weather Company readings.\n\nIf it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+  "series_title": "San Francisco High Temperature Daily",
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ]
+ },
+ "KXHIGHTTTN": {
+  "cli_issuing_wfo": "KPHI",
+  "cli_latest_product_id": "202612190556-KPHI-CDUS41-CLITTN",
+  "cli_pil": "CLITTN",
+  "cli_pil_in_rules_primary": "CLITTN",
+  "cli_station_name_in_product": "TRENTON NJ",
+  "close_time_summer_example": null,
+  "close_time_winter_example": {
+   "close_local_clock": "2026-12-11T01:00:00-05:00",
+   "close_local_standard_time": "2026-12-11T01:00:00 LST",
+   "close_time_utc": "2026-12-11T06:00:00Z"
+  },
+  "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "fee_multiplier": 1,
+  "fee_type": "quadratic",
+  "first_settled_event_date": "2026-08-26",
+  "iana_tz": "America/New_York",
+  "iem_cli_station_id": "KTTN",
+  "iem_cli_station_name": "TRENTON/MERCER CO.",
+  "latest_early_close_condition": "The Last Trading Time will be 11:59 PM local time on December 20, 2026 regardless of any data releases or events occurring. Expiration will occur on the sooner of the first 7:00 or 8:00\nAM ET following the release of the data for December 20, 2026, or one week after December 20, 2026.",
+  "latest_rules_primary": "If the maximum temperature recorded at Trenton (CLITTN) for Dec 18, 2026, is between 43-44° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+  "latest_rules_secondary": "Not all weather data is the same. While checking a source like AccuWeather or Google Weather may help guide your decision, the official and final value used to determine this market is the maximum/minimum temperature as reported by the Weather Company.\n\nReading weather data\nPreliminary Weather Company data may be subject to rounding and conversion differences from the final reported value.\nUse caution when interpreting preliminary Weather Company readings.\n\nIf it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above.",
+  "series_title": "Trenton, NJ Daily Max Temp",
+  "settlement_sources": [
+   {
+    "name": "The Weather Company",
+    "url": "https://weather.com/kalshi"
+   }
+  ]
+ }
+}

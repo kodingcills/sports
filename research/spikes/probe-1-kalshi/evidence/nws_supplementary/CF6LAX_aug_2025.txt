@@ -1,0 +1,177 @@
+
+014 
+CXUS56 KLOX 021155
+CF6LAX
+PRELIMINARY LOCAL CLIMATOLOGICAL DATA (WS FORM: F-6)
+
+                                          STATION:   LOS ANGELES INTL AIRPORT CA
+                                          MONTH:     AUGUST
+                                          YEAR:      2025
+                                          LATITUDE:   33 55 N      
+                                          LONGITUDE: 118 24 W    
+
+  TEMPERATURE IN F:       :PCPN:    SNOW:  WIND      :SUNSHINE: SKY     :PK WND 
+================================================================================
+1   2   3   4   5  6A  6B    7    8   9   10  11  12  13   14  15   16   17  18
+                                     12Z  AVG MX 2MIN
+DY MAX MIN AVG DEP HDD CDD  WTR  SNW DPTH SPD SPD DIR MIN PSBL S-S WX    SPD DR
+================================================================================
+
+ 1  74  62  68  -2   0   3 0.00    M    M  7.5 16 260   M    M   5 8      23 230
+================================================================================
+SM   74   62         0   3  0.00    M      7.5          M        5              
+================================================================================
+AV 74.0 62.0                               7.5 FASTST   M    M   5    MAX(MPH)  
+                                 MISC ---->    16 260                 23 230   
+================================================================================
+NOTES:
+# LAST OF SEVERAL OCCURRENCES
+
+COLUMN 17 PEAK WIND IN M.P.H.
+
+PRELIMINARY LOCAL CLIMATOLOGICAL DATA (WS FORM: F-6) , PAGE 2
+
+                                          STATION:   LOS ANGELES INTL AIRPORT CA
+                                          MONTH:     AUGUST
+                                          YEAR:      2025
+                                          LATITUDE:   33 55 N      
+                                          LONGITUDE: 118 24 W                   
+
+[TEMPERATURE DATA]      [PRECIPITATION DATA]       SYMBOLS USED IN COLUMN 16    
+
+AVERAGE MONTHLY: 68.0   TOTAL FOR MONTH:   0.00    1 = FOG OR MIST              
+DPTR FM NORMAL:  -2.0   DPTR FM NORMAL:    0.00    2 = FOG REDUCING VISIBILITY  
+HIGHEST:    74 ON  1    GRTST 24HR  0.00 ON  1- 1      TO 1/4 MILE OR LESS      
+LOWEST:     62 ON  1                               3 = THUNDER                  
+                        SNOW, ICE PELLETS, HAIL    4 = ICE PELLETS              
+                        TOTAL MONTH:  M            5 = HAIL                     
+                        GRTST 24HR    M  ON   M    6 = FREEZING RAIN OR DRIZZLE 
+                        GRTST DEPTH:  M  ON   M    7 = DUSTSTORM OR SANDSTORM:  
+                                                       VSBY 1/2 MILE OR LESS    
+                                                   8 = SMOKE OR HAZE            
+[NO. OF DAYS WITH]      [WEATHER - DAYS WITH]      9 = BLOWING SNOW             
+                                                   X = TORNADO                  
+MAX 32 OR BELOW:   0    0.01 INCH OR MORE:   0                      
+MAX 90 OR ABOVE:   0    0.10 INCH OR MORE:   0                      
+MIN 32 OR BELOW:   0    0.50 INCH OR MORE:   0                      
+MIN  0 OR BELOW:   0    1.00 INCH OR MORE:   0                        
+
+[HDD (BASE 65) ]                                                                
+TOTAL THIS MO.     0    CLEAR  (SCALE 0-3)   0                                  
+DPTR FM NORMAL     0    PTCLDY (SCALE 4-7)   1                                  
+TOTAL FM JUL 1     0    CLOUDY (SCALE 8-10)  0                                  
+DPTR FM NORMAL    -2                                                            
+
+[CDD (BASE 65) ]                                                                
+TOTAL THIS MO.     3                                                            
+DPTR FM NORMAL    -2    [PRESSURE DATA]                                         
+TOTAL FM JAN 1   183    HIGHEST SLP M ON M        
+DPTR FM NORMAL   -82    LOWEST  SLP 30.01 ON  1        
+
+[REMARKS]
+
+
+
+472 
+CXUS56 KLOX 011155
+CF6LAX
+PRELIMINARY LOCAL CLIMATOLOGICAL DATA (WS FORM: F-6)
+
+                                          STATION:   LOS ANGELES INTL AIRPORT CA
+                                          MONTH:     JULY
+                                          YEAR:      2025
+                                          LATITUDE:   33 55 N      
+                                          LONGITUDE: 118 24 W    
+
+  TEMPERATURE IN F:       :PCPN:    SNOW:  WIND      :SUNSHINE: SKY     :PK WND 
+================================================================================
+1   2   3   4   5  6A  6B    7    8   9   10  11  12  13   14  15   16   17  18
+                                     12Z  AVG MX 2MIN
+DY MAX MIN AVG DEP HDD CDD  WTR  SNW DPTH SPD SPD DIR MIN PSBL S-S WX    SPD DR
+================================================================================
+
+ 1  70  60  65  -3   0   0 0.00    M    M  9.7 18 250   M    M   7        28 270
+ 2  70  60  65  -3   0   0 0.00    M    M  7.3 16 260   M    M   6        23 230
+ 3  73  63  68  -1   0   3 0.00    M    M  8.1 15 260   M    M   6        23 250
+ 4  74  62  68  -1   0   3 0.00    M    M  7.6 17 250   M    M   6 1      26 190
+ 5  73  63  68  -1   0   3 0.00    M    M  7.9 17 260   M    M   4 18     24 230
+ 6  71  61  66  -3   0   1 0.00    M    M  8.1 16 260   M    M   2 18     21 260
+ 7  72  62  67  -2   0   2 0.00    M    M  8.5 18 250   M    M   5 8      24 270
+ 8  73  62  68  -1   0   3 0.00    M    M  9.1 20 270   M    M   3        26 240
+ 9  75  63  69   0   0   4 0.00    M    M  8.1 17 270   M    M   3 8      24 280
+10  75  62  69   0   0   4 0.00    M    M  6.9 15 240   M    M   2        23 230
+11  75  63  69   0   0   4 0.00    M    M  7.2 16 260   M    M   5        23 200
+12  75  64  70   1   0   5 0.00    M    M  7.4 15 260   M    M   8        23 270
+13  71  60  66  -4   0   1    T    M    M  8.4 17 270   M    M   9 18     25 260
+14  70  60  65  -5   0   0 0.00    M    M  7.0 16 250   M    M   8 18     27 240
+15  74  63  69  -1   0   4 0.00    M    M  6.9 16 250   M    M   7        27 210
+16  74  64  69  -1   0   4 0.00    M    M  8.4 16 270   M    M   5        24 260
+17  73  63  68  -2   0   3 0.00    M    M 10.0 20 260   M    M   6        27 260
+18  73  64  69  -1   0   4 0.00    M    M  8.3 20 260   M    M   6        24 260
+19  75  65  70   0   0   5 0.00    M    M  7.5 17 260   M    M   8        25 240
+20  73  65  69  -1   0   4 0.00    M    M  7.5 16 270   M    M   9        23 240
+21  72  65  69  -1   0   4 0.00    M    M  9.0 18 260   M    M   8 18     22 230
+22  73  63  68  -2   0   3 0.00    M    M 10.6 20 260   M    M   8        27 260
+23  73  63  68  -2   0   3 0.00    M    M  9.4 21 260   M    M   5        28 280
+24  72  61  67  -3   0   2 0.00    M    M  9.4 20 250   M    M   3        27 240
+25  72  62  67  -3   0   2 0.00    M    M  8.9 18 250   M    M   4        26 250
+26  73  62  68  -2   0   3 0.00    M    M  9.0 20 260   M    M   7        27 200
+27  72  62  67  -3   0   2 0.00    M    M  9.0 17 260   M    M   4        25 250
+28  73  63  68  -2   0   3 0.00    M    M  8.3 18 240   M    M   5        25 250
+29  74  63  69  -1   0   4 0.00    M    M  7.1 21 250   M    M   5 8      27 270
+30  74  63  69  -1   0   4 0.00    M    M  7.2 18 260   M    M   2 8      24 240
+31  73  63  68  -2   0   3 0.00    M    M  7.5 16 270   M    M   2        22 280
+================================================================================
+SM 2260 1939         0  90     T    M    255.3          M      168              
+================================================================================
+AV 72.9 62.5                               8.2 FASTST   M    M   5    MAX(MPH)  
+                                 MISC ---->  # 21 260               # 28 270   
+================================================================================
+NOTES:
+# LAST OF SEVERAL OCCURRENCES
+
+COLUMN 17 PEAK WIND IN M.P.H.
+
+PRELIMINARY LOCAL CLIMATOLOGICAL DATA (WS FORM: F-6) , PAGE 2
+
+                                          STATION:   LOS ANGELES INTL AIRPORT CA
+                                          MONTH:     JULY
+                                          YEAR:      2025
+                                          LATITUDE:   33 55 N      
+                                          LONGITUDE: 118 24 W                   
+
+[TEMPERATURE DATA]      [PRECIPITATION DATA]       SYMBOLS USED IN COLUMN 16    
+
+AVERAGE MONTHLY: 67.7   TOTAL FOR MONTH:      T    1 = FOG OR MIST              
+DPTR FM NORMAL:  -1.9   DPTR FM NORMAL:   -0.04    2 = FOG REDUCING VISIBILITY  
+HIGHEST:    75 ON 19,12  GRTST 24HR     T ON 13-13      TO 1/4 MILE OR LESS      
+LOWEST:     60 ON 14,13                             3 = THUNDER                  
+                        SNOW, ICE PELLETS, HAIL    4 = ICE PELLETS              
+                        TOTAL MONTH:  M            5 = HAIL                     
+                        GRTST 24HR    M  ON   M    6 = FREEZING RAIN OR DRIZZLE 
+                        GRTST DEPTH:  M  ON   M    7 = DUSTSTORM OR SANDSTORM:  
+                                                       VSBY 1/2 MILE OR LESS    
+                                                   8 = SMOKE OR HAZE            
+[NO. OF DAYS WITH]      [WEATHER - DAYS WITH]      9 = BLOWING SNOW             
+                                                   X = TORNADO                  
+MAX 32 OR BELOW:   0    0.01 INCH OR MORE:   0                      
+MAX 90 OR ABOVE:   0    0.10 INCH OR MORE:   0                      
+MIN 32 OR BELOW:   0    0.50 INCH OR MORE:   0                      
+MIN  0 OR BELOW:   0    1.00 INCH OR MORE:   0                        
+
+[HDD (BASE 65) ]                                                                
+TOTAL THIS MO.     0    CLEAR  (SCALE 0-3)   6                                  
+DPTR FM NORMAL    -2    PTCLDY (SCALE 4-7)  21                                  
+TOTAL FM JUL 1     0    CLOUDY (SCALE 8-10)  4                                  
+DPTR FM NORMAL     0                                                            
+
+[CDD (BASE 65) ]                                                                
+TOTAL THIS MO.    90                                                            
+DPTR FM NORMAL   -52    [PRESSURE DATA]                                         
+TOTAL FM JAN 1   180    HIGHEST SLP 30.10 ON 24        
+DPTR FM NORMAL   -80    LOWEST  SLP 29.82 ON  2        
+
+[REMARKS]
+#FINAL-07-25#
+
+

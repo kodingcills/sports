@@ -1,0 +1,2707 @@
+{
+  "probed_at_utc": "2026-12-19T15:17:16+00:00",
+  "tgroup_summary": [
+    {
+      "window": "recent_2026-12-10..18",
+      "station": "LGA",
+      "kind": "METAR_hourly_or_special",
+      "rows": 264,
+      "rows_with_T_group": 253,
+      "tmpf_missing": 0,
+      "tmpf_non_integer": 11,
+      "rows_body_rounds_to_different_F_than_Tgroup": 107,
+      "tmpf_matches_Tgroup_within_0.11F": 253,
+      "tmpf_matches_wholeC_body_within_0.11F": 36,
+      "tmpf_present_rows_with_T_and_body": 253,
+      "rows_with_6hr_max_group": 35,
+      "rows_max_tmpf_6hr_col_nonnull": 0
+    },
+    {
+      "window": "recent_2026-12-10..18",
+      "station": "LGA",
+      "kind": "HFMETAR_5min",
+      "rows": 2592,
+      "rows_with_T_group": 2591,
+      "tmpf_missing": 2592,
+      "tmpf_non_integer": 0,
+      "rows_body_rounds_to_different_F_than_Tgroup": 0,
+      "tmpf_matches_Tgroup_within_0.11F": 0,
+      "tmpf_matches_wholeC_body_within_0.11F": 0,
+      "tmpf_present_rows_with_T_and_body": 0,
+      "rows_with_6hr_max_group": 0,
+      "rows_max_tmpf_6hr_col_nonnull": 0
+    },
+    {
+      "window": "recent_2026-12-10..18",
+      "station": "MDW",
+      "kind": "METAR_hourly_or_special",
+      "rows": 269,
+      "rows_with_T_group": 262,
+      "tmpf_missing": 0,
+      "tmpf_non_integer": 5,
+      "rows_body_rounds_to_different_F_than_Tgroup": 105,
+      "tmpf_matches_Tgroup_within_0.11F": 262,
+      "tmpf_matches_wholeC_body_within_0.11F": 45,
+      "tmpf_present_rows_with_T_and_body": 262,
+      "rows_with_6hr_max_group": 35,
+      "rows_max_tmpf_6hr_col_nonnull": 0
+    },
+    {
+      "window": "recent_2026-12-10..18",
+      "station": "MDW",
+      "kind": "HFMETAR_5min",
+      "rows": 2592,
+      "rows_with_T_group": 2592,
+      "tmpf_missing": 2592,
+      "tmpf_non_integer": 0,
+      "rows_body_rounds_to_different_F_than_Tgroup": 0,
+      "tmpf_matches_Tgroup_within_0.11F": 0,
+      "tmpf_matches_wholeC_body_within_0.11F": 0,
+      "tmpf_present_rows_with_T_and_body": 0,
+      "rows_with_6hr_max_group": 0,
+      "rows_max_tmpf_6hr_col_nonnull": 0
+    },
+    {
+      "window": "recent_2026-12-10..18",
+      "station": "MIA",
+      "kind": "METAR_hourly_or_special",
+      "rows": 257,
+      "rows_with_T_group": 244,
+      "tmpf_missing": 0,
+      "tmpf_non_integer": 11,
+      "rows_body_rounds_to_different_F_than_Tgroup": 123,
+      "tmpf_matches_Tgroup_within_0.11F": 244,
+      "tmpf_matches_wholeC_body_within_0.11F": 20,
+      "tmpf_present_rows_with_T_and_body": 244,
+      "rows_with_6hr_max_group": 36,
+      "rows_max_tmpf_6hr_col_nonnull": 0
+    },
+    {
+      "window": "recent_2026-12-10..18",
+      "station": "MIA",
+      "kind": "HFMETAR_5min",
+      "rows": 2592,
+      "rows_with_T_group": 2523,
+      "tmpf_missing": 2592,
+      "tmpf_non_integer": 0,
+      "rows_body_rounds_to_different_F_than_Tgroup": 0,
+      "tmpf_matches_Tgroup_within_0.11F": 0,
+      "tmpf_matches_wholeC_body_within_0.11F": 0,
+      "tmpf_present_rows_with_T_and_body": 0,
+      "rows_with_6hr_max_group": 0,
+      "rows_max_tmpf_6hr_col_nonnull": 0
+    },
+    {
+      "window": "recent_2026-12-10..18",
+      "station": "NYC",
+      "kind": "METAR_hourly_or_special",
+      "rows": 273,
+      "rows_with_T_group": 268,
+      "tmpf_missing": 0,
+      "tmpf_non_integer": 4,
+      "rows_body_rounds_to_different_F_than_Tgroup": 99,
+      "tmpf_matches_Tgroup_within_0.11F": 268,
+      "tmpf_matches_wholeC_body_within_0.11F": 30,
+      "tmpf_present_rows_with_T_and_body": 268,
+      "rows_with_6hr_max_group": 36,
+      "rows_max_tmpf_6hr_col_nonnull": 0
+    },
+    {
+      "window": "old_2025-12-10..18",
+      "station": "LGA",
+      "kind": "METAR_hourly_or_special",
+      "rows": 230,
+      "rows_with_T_group": 225,
+      "tmpf_missing": 0,
+      "tmpf_non_integer": 5,
+      "rows_body_rounds_to_different_F_than_Tgroup": 95,
+      "tmpf_matches_Tgroup_within_0.11F": 225,
+      "tmpf_matches_wholeC_body_within_0.11F": 29,
+      "tmpf_present_rows_with_T_and_body": 225,
+      "rows_with_6hr_max_group": 36,
+      "rows_max_tmpf_6hr_col_nonnull": 0
+    },
+    {
+      "window": "old_2025-12-10..18",
+      "station": "LGA",
+      "kind": "HFMETAR_5min",
+      "rows": 2492,
+      "rows_with_T_group": 2456,
+      "tmpf_missing": 2492,
+      "tmpf_non_integer": 0,
+      "rows_body_rounds_to_different_F_than_Tgroup": 0,
+      "tmpf_matches_Tgroup_within_0.11F": 0,
+      "tmpf_matches_wholeC_body_within_0.11F": 0,
+      "tmpf_present_rows_with_T_and_body": 0,
+      "rows_with_6hr_max_group": 0,
+      "rows_max_tmpf_6hr_col_nonnull": 0
+    },
+    {
+      "window": "old_2025-12-10..18",
+      "station": "MDW",
+      "kind": "METAR_hourly_or_special",
+      "rows": 254,
+      "rows_with_T_group": 252,
+      "tmpf_missing": 0,
+      "tmpf_non_integer": 2,
+      "rows_body_rounds_to_different_F_than_Tgroup": 98,
+      "tmpf_matches_Tgroup_within_0.11F": 252,
+      "tmpf_matches_wholeC_body_within_0.11F": 15,
+      "tmpf_present_rows_with_T_and_body": 252,
+      "rows_with_6hr_max_group": 36,
+      "rows_max_tmpf_6hr_col_nonnull": 0
+    },
+    {
+      "window": "old_2025-12-10..18",
+      "station": "MDW",
+      "kind": "HFMETAR_5min",
+      "rows": 2572,
+      "rows_with_T_group": 2538,
+      "tmpf_missing": 2572,
+      "tmpf_non_integer": 0,
+      "rows_body_rounds_to_different_F_than_Tgroup": 0,
+      "tmpf_matches_Tgroup_within_0.11F": 0,
+      "tmpf_matches_wholeC_body_within_0.11F": 0,
+      "tmpf_present_rows_with_T_and_body": 0,
+      "rows_with_6hr_max_group": 0,
+      "rows_max_tmpf_6hr_col_nonnull": 0
+    },
+    {
+      "window": "old_2025-12-10..18",
+      "station": "MIA",
+      "kind": "METAR_hourly_or_special",
+      "rows": 234,
+      "rows_with_T_group": 229,
+      "tmpf_missing": 0,
+      "tmpf_non_integer": 5,
+      "rows_body_rounds_to_different_F_than_Tgroup": 98,
+      "tmpf_matches_Tgroup_within_0.11F": 229,
+      "tmpf_matches_wholeC_body_within_0.11F": 25,
+      "tmpf_present_rows_with_T_and_body": 229,
+      "rows_with_6hr_max_group": 36,
+      "rows_max_tmpf_6hr_col_nonnull": 0
+    },
+    {
+      "window": "old_2025-12-10..18",
+      "station": "MIA",
+      "kind": "HFMETAR_5min",
+      "rows": 2569,
+      "rows_with_T_group": 2562,
+      "tmpf_missing": 2569,
+      "tmpf_non_integer": 0,
+      "rows_body_rounds_to_different_F_than_Tgroup": 0,
+      "tmpf_matches_Tgroup_within_0.11F": 0,
+      "tmpf_matches_wholeC_body_within_0.11F": 0,
+      "tmpf_present_rows_with_T_and_body": 0,
+      "rows_with_6hr_max_group": 0,
+      "rows_max_tmpf_6hr_col_nonnull": 0
+    },
+    {
+      "window": "old_2025-12-10..18",
+      "station": "NYC",
+      "kind": "METAR_hourly_or_special",
+      "rows": 216,
+      "rows_with_T_group": 216,
+      "tmpf_missing": 0,
+      "tmpf_non_integer": 0,
+      "rows_body_rounds_to_different_F_than_Tgroup": 106,
+      "tmpf_matches_Tgroup_within_0.11F": 216,
+      "tmpf_matches_wholeC_body_within_0.11F": 23,
+      "tmpf_present_rows_with_T_and_body": 216,
+      "rows_with_6hr_max_group": 36,
+      "rows_max_tmpf_6hr_col_nonnull": 0
+    }
+  ],
+  "recent_latency": [
+    {
+      "station": "NYC",
+      "kind": "METAR",
+      "latest_valid_utc": "2026-12-19 14:51:00+00:00",
+      "queried_at_utc": "2026-12-19T15:17:21+00:00",
+      "latest_obs_age_min": 26.4
+    },
+    {
+      "station": "LGA",
+      "kind": "HFMETAR_5min",
+      "latest_valid_utc": "2026-12-19 14:45:00+00:00",
+      "queried_at_utc": "2026-12-19T15:17:21+00:00",
+      "latest_obs_age_min": 32.4
+    },
+    {
+      "station": "LGA",
+      "kind": "METAR",
+      "latest_valid_utc": "2026-12-19 14:51:00+00:00",
+      "queried_at_utc": "2026-12-19T15:17:21+00:00",
+      "latest_obs_age_min": 26.4
+    },
+    {
+      "station": "MDW",
+      "kind": "HFMETAR_5min",
+      "latest_valid_utc": "2026-12-19 14:45:00+00:00",
+      "queried_at_utc": "2026-12-19T15:17:21+00:00",
+      "latest_obs_age_min": 32.4
+    },
+    {
+      "station": "MDW",
+      "kind": "METAR",
+      "latest_valid_utc": "2026-12-19 14:53:00+00:00",
+      "queried_at_utc": "2026-12-19T15:17:21+00:00",
+      "latest_obs_age_min": 24.4
+    },
+    {
+      "station": "MIA",
+      "kind": "HFMETAR_5min",
+      "latest_valid_utc": "2026-12-19 14:45:00+00:00",
+      "queried_at_utc": "2026-12-19T15:17:21+00:00",
+      "latest_obs_age_min": 32.4
+    },
+    {
+      "station": "MIA",
+      "kind": "METAR",
+      "latest_valid_utc": "2026-12-19 14:53:00+00:00",
+      "queried_at_utc": "2026-12-19T15:17:21+00:00",
+      "latest_obs_age_min": 24.4
+    }
+  ],
+  "asos1min_endpoints": [
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos5min.py?station=NYC",
+      "http": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 19274,
+      "first_lines": " | <!DOCTYPE html> | <html lang=\"en\">"
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=NYC&vars=tmpf&sts=2026-12-15T00:00Z&ets=2026-12-16T00:00Z&sample=1min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "content_type": "application/octet-stream",
+      "bytes": 37,
+      "first_lines": "station,station_name,valid(UTC),tmpf"
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=NYC&vars=tmpf&sts=2026-12-15T00:00Z&ets=2026-12-16T00:00Z&sample=5min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "content_type": "application/octet-stream",
+      "bytes": 37,
+      "first_lines": "station,station_name,valid(UTC),tmpf"
+    }
+  ],
+  "asos1min_5min_lag": [
+    {
+      "station": "NYC",
+      "sample": "1min",
+      "http": 200,
+      "rows": 100301,
+      "rows_with_tmpf": 98021,
+      "latest_valid_utc": "2026-12-14 01:23",
+      "queried_at_utc": "2026-12-19T15:17:39+00:00",
+      "lag_days": 5.58
+    },
+    {
+      "station": "NYC",
+      "sample": "5min",
+      "http": 200,
+      "rows": 20060,
+      "rows_with_tmpf": 19604,
+      "latest_valid_utc": "2026-12-14 01:20",
+      "queried_at_utc": "2026-12-19T15:17:41+00:00",
+      "lag_days": 5.58
+    },
+    {
+      "station": "LGA",
+      "sample": "1min",
+      "http": 200,
+      "rows": 101432,
+      "rows_with_tmpf": 99109,
+      "latest_valid_utc": "2026-12-14 01:19",
+      "queried_at_utc": "2026-12-19T15:17:41+00:00",
+      "lag_days": 5.58
+    },
+    {
+      "station": "LGA",
+      "sample": "5min",
+      "http": 200,
+      "rows": 20285,
+      "rows_with_tmpf": 19821,
+      "latest_valid_utc": "2026-12-14 01:15",
+      "queried_at_utc": "2026-12-19T15:17:44+00:00",
+      "lag_days": 5.59
+    },
+    {
+      "station": "MDW",
+      "sample": "1min",
+      "http": 200,
+      "rows": 86149,
+      "rows_with_tmpf": 86149,
+      "latest_valid_utc": "2026-12-14 03:11",
+      "queried_at_utc": "2026-12-19T15:17:45+00:00",
+      "lag_days": 5.5
+    },
+    {
+      "station": "MDW",
+      "sample": "5min",
+      "http": 200,
+      "rows": 17229,
+      "rows_with_tmpf": 17229,
+      "latest_valid_utc": "2026-12-14 03:10",
+      "queried_at_utc": "2026-12-19T15:17:46+00:00",
+      "lag_days": 5.51
+    },
+    {
+      "station": "MIA",
+      "sample": "1min",
+      "http": 200,
+      "rows": 100439,
+      "rows_with_tmpf": 97796,
+      "latest_valid_utc": "2026-12-14 01:21",
+      "queried_at_utc": "2026-12-19T15:17:47+00:00",
+      "lag_days": 5.58
+    },
+    {
+      "station": "MIA",
+      "sample": "5min",
+      "http": 200,
+      "rows": 20090,
+      "rows_with_tmpf": 19562,
+      "latest_valid_utc": "2026-12-14 01:20",
+      "queried_at_utc": "2026-12-19T15:17:49+00:00",
+      "lag_days": 5.58
+    }
+  ],
+  "dsm": {
+    "DSMNYC": {
+      "recent_2026-12": {
+        "http": 200,
+        "n_products": 37,
+        "wmo_headers": [
+          "CXUS41 KOKX 100515",
+          "CXUS41 KOKX 100530",
+          "CXUS41 KOKX 102015",
+          "CXUS41 KOKX 102115",
+          "CXUS41 KOKX 110515",
+          "CXUS41 KOKX 112015",
+          "CXUS41 KOKX 112115",
+          "CXUS41 KOKX 120515",
+          "CXUS41 KOKX 120530",
+          "CXUS41 KOKX 122015",
+          "CXUS41 KOKX 122115",
+          "CXUS41 KOKX 130515"
+        ]
+      },
+      "sample_product": "340 \nCXUS41 KOKX 190530\nDSMNYC\nKNYC DS 14/12 652341/ 510151// 62/ 50//9562359/197/00/00/00/00/00/00/\n00/00/00/00/00/06/20/T/02/04/01/18/42/62/32/07/02/01/M/M/M/18/NN/00/\n0\n\n\u0003",
+      "old_2025-12": {
+        "http": 200,
+        "n_products": 37,
+        "wmo_headers": [
+          "CXUS41 KOKX 100515",
+          "CXUS41 KOKX 100530",
+          "CXUS41 KOKX 102015",
+          "CXUS41 KOKX 102115",
+          "CXUS41 KOKX 110515",
+          "CXUS41 KOKX 110530",
+          "CXUS41 KOKX 112015",
+          "CXUS41 KOKX 112115",
+          "CXUS41 KOKX 120515",
+          "CXUS41 KOKX 120530",
+          "CXUS41 KOKX 122015",
+          "CXUS41 KOKX 122115"
+        ]
+      },
+      "historical_product_counts_dec10_13": {
+        "2005": 12,
+        "2010": 18,
+        "2015": 13,
+        "2020": 14,
+        "2024": 14
+      }
+    },
+    "DSMLGA": {
+      "recent_2026-12": {
+        "http": 200,
+        "n_products": 0,
+        "wmo_headers": []
+      },
+      "old_2025-12": {
+        "http": 200,
+        "n_products": 0,
+        "wmo_headers": []
+      },
+      "historical_product_counts_dec10_13": {
+        "2005": 17,
+        "2010": 0,
+        "2015": 0,
+        "2020": 0,
+        "2024": 0
+      }
+    },
+    "DSMMDW": {
+      "recent_2026-12": {
+        "http": 200,
+        "n_products": 0,
+        "wmo_headers": []
+      },
+      "old_2025-12": {
+        "http": 200,
+        "n_products": 0,
+        "wmo_headers": []
+      },
+      "historical_product_counts_dec10_13": {
+        "2005": 1,
+        "2010": 0,
+        "2015": 0,
+        "2020": 0,
+        "2024": 0
+      }
+    },
+    "DSMMIA": {
+      "recent_2026-12": {
+        "http": 200,
+        "n_products": 0,
+        "wmo_headers": []
+      },
+      "old_2025-12": {
+        "http": 200,
+        "n_products": 0,
+        "wmo_headers": []
+      },
+      "historical_product_counts_dec10_13": {
+        "2005": 1,
+        "2010": 0,
+        "2015": 0,
+        "2020": 0,
+        "2024": 0
+      }
+    }
+  },
+  "daily_json": {
+    "NYC": {
+      "http": 200,
+      "n": 20,
+      "keys": [
+        "avg_feel",
+        "avg_sknt",
+        "date",
+        "id",
+        "index",
+        "max_drct",
+        "max_dwpf",
+        "max_feel",
+        "max_gust",
+        "max_gust_localts",
+        "max_rh",
+        "max_rstage",
+        "max_tmpf",
+        "min_dwpf",
+        "min_feel",
+        "min_rh",
+        "min_rstage",
+        "min_tmpf",
+        "name",
+        "precip",
+        "precip_est",
+        "snow",
+        "snowd",
+        "station",
+        "temp_hour",
+        "tmpf_est",
+        "vector_avg_drct"
+      ],
+      "last_row": {
+        "index": 19,
+        "station": "NYC",
+        "date": "2026-12-20",
+        "max_tmpf": null,
+        "min_tmpf": null,
+        "precip": null,
+        "max_gust": null,
+        "snow": null,
+        "snowd": null,
+        "min_rh": null,
+        "max_rh": null,
+        "max_dwpf": null,
+        "min_dwpf": null,
+        "min_feel": null,
+        "avg_feel": null,
+        "max_feel": null,
+        "max_drct": null,
+        "precip_est": false,
+        "tmpf_est": false,
+        "max_gust_localts": null,
+        "temp_hour": null,
+        "avg_sknt": null,
+        "vector_avg_drct": null,
+        "min_rstage": null,
+        "max_rstage": null,
+        "id": "NYC",
+        "name": "NEW YORK CITY"
+      }
+    },
+    "MDW": {
+      "http": 200,
+      "n": 20,
+      "keys": [
+        "avg_feel",
+        "avg_sknt",
+        "date",
+        "id",
+        "index",
+        "max_drct",
+        "max_dwpf",
+        "max_feel",
+        "max_gust",
+        "max_gust_localts",
+        "max_rh",
+        "max_rstage",
+        "max_tmpf",
+        "min_dwpf",
+        "min_feel",
+        "min_rh",
+        "min_rstage",
+        "min_tmpf",
+        "name",
+        "precip",
+        "precip_est",
+        "snow",
+        "snowd",
+        "station",
+        "temp_hour",
+        "tmpf_est",
+        "vector_avg_drct"
+      ],
+      "last_row": {
+        "index": 19,
+        "station": "MDW",
+        "date": "2026-12-20",
+        "max_tmpf": null,
+        "min_tmpf": null,
+        "precip": null,
+        "max_gust": null,
+        "snow": null,
+        "snowd": null,
+        "min_rh": null,
+        "max_rh": null,
+        "max_dwpf": null,
+        "min_dwpf": null,
+        "min_feel": null,
+        "avg_feel": null,
+        "max_feel": null,
+        "max_drct": null,
+        "precip_est": false,
+        "tmpf_est": false,
+        "max_gust_localts": null,
+        "temp_hour": null,
+        "avg_sknt": null,
+        "vector_avg_drct": null,
+        "min_rstage": null,
+        "max_rstage": null,
+        "id": "MDW",
+        "name": "CHICAGO"
+      }
+    },
+    "MIA": {
+      "http": 200,
+      "n": 20,
+      "keys": [
+        "avg_feel",
+        "avg_sknt",
+        "date",
+        "id",
+        "index",
+        "max_drct",
+        "max_dwpf",
+        "max_feel",
+        "max_gust",
+        "max_gust_localts",
+        "max_rh",
+        "max_rstage",
+        "max_tmpf",
+        "min_dwpf",
+        "min_feel",
+        "min_rh",
+        "min_rstage",
+        "min_tmpf",
+        "name",
+        "precip",
+        "precip_est",
+        "snow",
+        "snowd",
+        "station",
+        "temp_hour",
+        "tmpf_est",
+        "vector_avg_drct"
+      ],
+      "last_row": {
+        "index": 19,
+        "station": "MIA",
+        "date": "2026-12-20",
+        "max_tmpf": null,
+        "min_tmpf": null,
+        "precip": null,
+        "max_gust": null,
+        "snow": null,
+        "snowd": null,
+        "min_rh": null,
+        "max_rh": null,
+        "max_dwpf": null,
+        "min_dwpf": null,
+        "min_feel": null,
+        "avg_feel": null,
+        "max_feel": null,
+        "max_drct": null,
+        "precip_est": false,
+        "tmpf_est": false,
+        "max_gust_localts": null,
+        "temp_hour": null,
+        "avg_sknt": null,
+        "vector_avg_drct": null,
+        "min_rstage": null,
+        "max_rstage": null,
+        "id": "MIA",
+        "name": "MIAMI INTL AIRPORT"
+      }
+    }
+  },
+  "cli": {
+    "CLINYC": {
+      "recent_2026-12": {
+        "http": 200,
+        "n_products": 19,
+        "products": [
+          {
+            "file": "CLINYC_202612100616.txt",
+            "wmo_header": "CDUS41 KOKX 100616",
+            "summary_for": "DECEMBER 9 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "51"
+          },
+          {
+            "file": "CLINYC_202612102135.txt",
+            "wmo_header": "CDUS41 KOKX 102135",
+            "summary_for": "DECEMBER 10 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "50"
+          },
+          {
+            "file": "CLINYC_202612110624.txt",
+            "wmo_header": "CDUS41 KOKX 110624",
+            "summary_for": "DECEMBER 10 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "50"
+          },
+          {
+            "file": "CLINYC_202612112144.txt",
+            "wmo_header": "CDUS41 KOKX 112144",
+            "summary_for": "DECEMBER 11 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "50"
+          },
+          {
+            "file": "CLINYC_202612120622.txt",
+            "wmo_header": "CDUS41 KOKX 120622",
+            "summary_for": "DECEMBER 11 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "50"
+          },
+          {
+            "file": "CLINYC_202612122139.txt",
+            "wmo_header": "CDUS41 KOKX 122139",
+            "summary_for": "DECEMBER 12 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "48"
+          },
+          {
+            "file": "CLINYC_202612130616.txt",
+            "wmo_header": "CDUS41 KOKX 130616",
+            "summary_for": "DECEMBER 12 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "48"
+          },
+          {
+            "file": "CLINYC_202612132134.txt",
+            "wmo_header": "CDUS41 KOKX 132134",
+            "summary_for": "DECEMBER 13 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "56"
+          },
+          {
+            "file": "CLINYC_202612140653.txt",
+            "wmo_header": "CDUS41 KOKX 140653",
+            "summary_for": "DECEMBER 13 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "56"
+          },
+          {
+            "file": "CLINYC_202612142144.txt",
+            "wmo_header": "CDUS41 KOKX 142144",
+            "summary_for": "DECEMBER 14 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "62"
+          },
+          {
+            "file": "CLINYC_202612150641.txt",
+            "wmo_header": "CDUS41 KOKX 150641",
+            "summary_for": "DECEMBER 14 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "65"
+          },
+          {
+            "file": "CLINYC_202612152135.txt",
+            "wmo_header": "CDUS41 KOKX 152135",
+            "summary_for": "DECEMBER 15 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "65"
+          },
+          {
+            "file": "CLINYC_202612160711.txt",
+            "wmo_header": "CDUS41 KOKX 160711",
+            "summary_for": "DECEMBER 15 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "65"
+          },
+          {
+            "file": "CLINYC_202612162156.txt",
+            "wmo_header": "CDUS41 KOKX 162156",
+            "summary_for": "DECEMBER 16 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "57"
+          },
+          {
+            "file": "CLINYC_202612170618.txt",
+            "wmo_header": "CDUS41 KOKX 170618",
+            "summary_for": "DECEMBER 16 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "57"
+          },
+          {
+            "file": "CLINYC_202612172135.txt",
+            "wmo_header": "CDUS41 KOKX 172135",
+            "summary_for": "DECEMBER 17 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "44"
+          },
+          {
+            "file": "CLINYC_202612180618.txt",
+            "wmo_header": "CDUS41 KOKX 180618",
+            "summary_for": "DECEMBER 17 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "44"
+          },
+          {
+            "file": "CLINYC_202612182137.txt",
+            "wmo_header": "CDUS41 KOKX 182137",
+            "summary_for": "DECEMBER 18 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "47"
+          },
+          {
+            "file": "CLINYC_202612190621.txt",
+            "wmo_header": "CDUS41 KOKX 190621",
+            "summary_for": "DECEMBER 18 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "47"
+          }
+        ]
+      },
+      "old_2025-12": {
+        "http": 200,
+        "n_products": 19,
+        "products": [
+          {
+            "file": "CLINYC_202512100621.txt",
+            "wmo_header": "CDUS41 KOKX 100621",
+            "summary_for": "DECEMBER 9 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "35"
+          },
+          {
+            "file": "CLINYC_202512102132.txt",
+            "wmo_header": "CDUS41 KOKX 102132",
+            "summary_for": "DECEMBER 10 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "47"
+          },
+          {
+            "file": "CLINYC_202512110618.txt",
+            "wmo_header": "CDUS41 KOKX 110618",
+            "summary_for": "DECEMBER 10 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "47"
+          },
+          {
+            "file": "CLINYC_202512112135.txt",
+            "wmo_header": "CDUS41 KOKX 112135",
+            "summary_for": "DECEMBER 11 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "41"
+          },
+          {
+            "file": "CLINYC_202512120624.txt",
+            "wmo_header": "CDUS41 KOKX 120624",
+            "summary_for": "DECEMBER 11 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "41"
+          },
+          {
+            "file": "CLINYC_202512122137.txt",
+            "wmo_header": "CDUS41 KOKX 122137",
+            "summary_for": "DECEMBER 12 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "35"
+          },
+          {
+            "file": "CLINYC_202512130645.txt",
+            "wmo_header": "CDUS41 KOKX 130645",
+            "summary_for": "DECEMBER 12 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "35"
+          },
+          {
+            "file": "CLINYC_202512132134.txt",
+            "wmo_header": "CDUS41 KOKX 132134",
+            "summary_for": "DECEMBER 13 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "41"
+          },
+          {
+            "file": "CLINYC_202512140626.txt",
+            "wmo_header": "CDUS41 KOKX 140626",
+            "summary_for": "DECEMBER 13 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "41"
+          },
+          {
+            "file": "CLINYC_202512142200.txt",
+            "wmo_header": "CDUS41 KOKX 142200",
+            "summary_for": "DECEMBER 14 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "33"
+          },
+          {
+            "file": "CLINYC_202512150659.txt",
+            "wmo_header": "CDUS41 KOKX 150659",
+            "summary_for": "DECEMBER 14 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "33"
+          },
+          {
+            "file": "CLINYC_202512152134.txt",
+            "wmo_header": "CDUS41 KOKX 152134",
+            "summary_for": "DECEMBER 15 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "29"
+          },
+          {
+            "file": "CLINYC_202512160619.txt",
+            "wmo_header": "CDUS41 KOKX 160619",
+            "summary_for": "DECEMBER 15 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "29"
+          },
+          {
+            "file": "CLINYC_202512162132.txt",
+            "wmo_header": "CDUS41 KOKX 162132",
+            "summary_for": "DECEMBER 16 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "32"
+          },
+          {
+            "file": "CLINYC_202512170617.txt",
+            "wmo_header": "CDUS41 KOKX 170617",
+            "summary_for": "DECEMBER 16 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "32"
+          },
+          {
+            "file": "CLINYC_202512172132.txt",
+            "wmo_header": "CDUS41 KOKX 172132",
+            "summary_for": "DECEMBER 17 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "47"
+          },
+          {
+            "file": "CLINYC_202512180632.txt",
+            "wmo_header": "CDUS41 KOKX 180632",
+            "summary_for": "DECEMBER 17 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "47"
+          },
+          {
+            "file": "CLINYC_202512182134.txt",
+            "wmo_header": "CDUS41 KOKX 182134",
+            "summary_for": "DECEMBER 18 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "49"
+          },
+          {
+            "file": "CLINYC_202512190616.txt",
+            "wmo_header": "CDUS41 KOKX 190616",
+            "summary_for": "DECEMBER 18 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "50"
+          }
+        ]
+      },
+      "api_nwstext_latest": {
+        "url": "https://mesonet.agron.iastate.edu/api/1/nwstext/CLINYC",
+        "http": 422,
+        "head": "{\"detail\":[{\"type\":\"string_too_short\",\"loc\":[\"path\",\"product_id\"],\"msg\":\"String should have at least 28 characters\",\"input\":\"CLINYC\",\"ctx\":{\"min_length\":28}}]}"
+      },
+      "json_afos_list": {
+        "url": "https://mesonet.agron.iastate.edu/json/afos_list.json?pil=CLINYC&limit=5",
+        "http": 200,
+        "head": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n        <meta charset=\"utf-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>IEM :: API Documentation</title>\n    <meta name=\"description\" content=\"Iowa State University, Iowa Environmental Mesonet\">\n    <meta name=\"author\" content=\"daryl herzmann akrherz@iast"
+      }
+    },
+    "CLILGA": {
+      "recent_2026-12": {
+        "http": 200,
+        "n_products": 19,
+        "products": [
+          {
+            "file": "CLILGA_202612100616.txt",
+            "wmo_header": "CDUS41 KOKX 100616",
+            "summary_for": "DECEMBER 9 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "52"
+          },
+          {
+            "file": "CLILGA_202612102135.txt",
+            "wmo_header": "CDUS41 KOKX 102135",
+            "summary_for": "DECEMBER 10 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "50"
+          },
+          {
+            "file": "CLILGA_202612110624.txt",
+            "wmo_header": "CDUS41 KOKX 110624",
+            "summary_for": "DECEMBER 10 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "50"
+          },
+          {
+            "file": "CLILGA_202612112144.txt",
+            "wmo_header": "CDUS41 KOKX 112144",
+            "summary_for": "DECEMBER 11 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "51"
+          },
+          {
+            "file": "CLILGA_202612120622.txt",
+            "wmo_header": "CDUS41 KOKX 120622",
+            "summary_for": "DECEMBER 11 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "51"
+          },
+          {
+            "file": "CLILGA_202612122139.txt",
+            "wmo_header": "CDUS41 KOKX 122139",
+            "summary_for": "DECEMBER 12 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "48"
+          },
+          {
+            "file": "CLILGA_202612130616.txt",
+            "wmo_header": "CDUS41 KOKX 130616",
+            "summary_for": "DECEMBER 12 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "48"
+          },
+          {
+            "file": "CLILGA_202612132134.txt",
+            "wmo_header": "CDUS41 KOKX 132134",
+            "summary_for": "DECEMBER 13 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "56"
+          },
+          {
+            "file": "CLILGA_202612140653.txt",
+            "wmo_header": "CDUS41 KOKX 140653",
+            "summary_for": "DECEMBER 13 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "56"
+          },
+          {
+            "file": "CLILGA_202612142144.txt",
+            "wmo_header": "CDUS41 KOKX 142144",
+            "summary_for": "DECEMBER 14 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "64"
+          },
+          {
+            "file": "CLILGA_202612150641.txt",
+            "wmo_header": "CDUS41 KOKX 150641",
+            "summary_for": "DECEMBER 14 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "64"
+          },
+          {
+            "file": "CLILGA_202612152135.txt",
+            "wmo_header": "CDUS41 KOKX 152135",
+            "summary_for": "DECEMBER 15 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "63"
+          },
+          {
+            "file": "CLILGA_202612160711.txt",
+            "wmo_header": "CDUS41 KOKX 160711",
+            "summary_for": "DECEMBER 15 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "63"
+          },
+          {
+            "file": "CLILGA_202612162156.txt",
+            "wmo_header": "CDUS41 KOKX 162156",
+            "summary_for": "DECEMBER 16 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "54"
+          },
+          {
+            "file": "CLILGA_202612170618.txt",
+            "wmo_header": "CDUS41 KOKX 170618",
+            "summary_for": "DECEMBER 16 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "54"
+          },
+          {
+            "file": "CLILGA_202612172135.txt",
+            "wmo_header": "CDUS41 KOKX 172135",
+            "summary_for": "DECEMBER 17 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "44"
+          },
+          {
+            "file": "CLILGA_202612180618.txt",
+            "wmo_header": "CDUS41 KOKX 180618",
+            "summary_for": "DECEMBER 17 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "44"
+          },
+          {
+            "file": "CLILGA_202612182137.txt",
+            "wmo_header": "CDUS41 KOKX 182137",
+            "summary_for": "DECEMBER 18 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "48"
+          },
+          {
+            "file": "CLILGA_202612190621.txt",
+            "wmo_header": "CDUS41 KOKX 190621",
+            "summary_for": "DECEMBER 18 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "48"
+          }
+        ]
+      },
+      "old_2025-12": {
+        "http": 200,
+        "n_products": 19,
+        "products": [
+          {
+            "file": "CLILGA_202512100621.txt",
+            "wmo_header": "CDUS41 KOKX 100621",
+            "summary_for": "DECEMBER 9 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "35"
+          },
+          {
+            "file": "CLILGA_202512102132.txt",
+            "wmo_header": "CDUS41 KOKX 102132",
+            "summary_for": "DECEMBER 10 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "47"
+          },
+          {
+            "file": "CLILGA_202512110618.txt",
+            "wmo_header": "CDUS41 KOKX 110618",
+            "summary_for": "DECEMBER 10 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "47"
+          },
+          {
+            "file": "CLILGA_202512112135.txt",
+            "wmo_header": "CDUS41 KOKX 112135",
+            "summary_for": "DECEMBER 11 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "41"
+          },
+          {
+            "file": "CLILGA_202512120624.txt",
+            "wmo_header": "CDUS41 KOKX 120624",
+            "summary_for": "DECEMBER 11 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "41"
+          },
+          {
+            "file": "CLILGA_202512122137.txt",
+            "wmo_header": "CDUS41 KOKX 122137",
+            "summary_for": "DECEMBER 12 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "36"
+          },
+          {
+            "file": "CLILGA_202512130645.txt",
+            "wmo_header": "CDUS41 KOKX 130645",
+            "summary_for": "DECEMBER 12 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "36"
+          },
+          {
+            "file": "CLILGA_202512132134.txt",
+            "wmo_header": "CDUS41 KOKX 132134",
+            "summary_for": "DECEMBER 13 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "41"
+          },
+          {
+            "file": "CLILGA_202512140626.txt",
+            "wmo_header": "CDUS41 KOKX 140626",
+            "summary_for": "DECEMBER 13 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "41"
+          },
+          {
+            "file": "CLILGA_202512142200.txt",
+            "wmo_header": "CDUS41 KOKX 142200",
+            "summary_for": "DECEMBER 14 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "34"
+          },
+          {
+            "file": "CLILGA_202512150659.txt",
+            "wmo_header": "CDUS41 KOKX 150659",
+            "summary_for": "DECEMBER 14 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "34"
+          },
+          {
+            "file": "CLILGA_202512152134.txt",
+            "wmo_header": "CDUS41 KOKX 152134",
+            "summary_for": "DECEMBER 15 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "30"
+          },
+          {
+            "file": "CLILGA_202512160619.txt",
+            "wmo_header": "CDUS41 KOKX 160619",
+            "summary_for": "DECEMBER 15 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "30"
+          },
+          {
+            "file": "CLILGA_202512162132.txt",
+            "wmo_header": "CDUS41 KOKX 162132",
+            "summary_for": "DECEMBER 16 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "33"
+          },
+          {
+            "file": "CLILGA_202512170617.txt",
+            "wmo_header": "CDUS41 KOKX 170617",
+            "summary_for": "DECEMBER 16 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "33"
+          },
+          {
+            "file": "CLILGA_202512172132.txt",
+            "wmo_header": "CDUS41 KOKX 172132",
+            "summary_for": "DECEMBER 17 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "47"
+          },
+          {
+            "file": "CLILGA_202512180632.txt",
+            "wmo_header": "CDUS41 KOKX 180632",
+            "summary_for": "DECEMBER 17 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "48"
+          },
+          {
+            "file": "CLILGA_202512182134.txt",
+            "wmo_header": "CDUS41 KOKX 182134",
+            "summary_for": "DECEMBER 18 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "51"
+          },
+          {
+            "file": "CLILGA_202512190616.txt",
+            "wmo_header": "CDUS41 KOKX 190616",
+            "summary_for": "DECEMBER 18 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "51"
+          }
+        ]
+      },
+      "api_nwstext_latest": {
+        "url": "https://mesonet.agron.iastate.edu/api/1/nwstext/CLILGA",
+        "http": 422,
+        "head": "{\"detail\":[{\"type\":\"string_too_short\",\"loc\":[\"path\",\"product_id\"],\"msg\":\"String should have at least 28 characters\",\"input\":\"CLILGA\",\"ctx\":{\"min_length\":28}}]}"
+      },
+      "json_afos_list": {
+        "url": "https://mesonet.agron.iastate.edu/json/afos_list.json?pil=CLILGA&limit=5",
+        "http": 200,
+        "head": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n        <meta charset=\"utf-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>IEM :: API Documentation</title>\n    <meta name=\"description\" content=\"Iowa State University, Iowa Environmental Mesonet\">\n    <meta name=\"author\" content=\"daryl herzmann akrherz@iast"
+      }
+    },
+    "CLIMDW": {
+      "recent_2026-12": {
+        "http": 200,
+        "n_products": 20,
+        "products": [
+          {
+            "file": "CLIMDW_202612100636.txt",
+            "wmo_header": "CDUS43 KLOT 100636",
+            "summary_for": "DECEMBER 9 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "47"
+          },
+          {
+            "file": "CLIMDW_202612102235.txt",
+            "wmo_header": "CDUS43 KLOT 102235",
+            "summary_for": "DECEMBER 10 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "46"
+          },
+          {
+            "file": "CLIMDW_202612110639.txt",
+            "wmo_header": "CDUS43 KLOT 110639",
+            "summary_for": "DECEMBER 10 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "46"
+          },
+          {
+            "file": "CLIMDW_202612112234.txt",
+            "wmo_header": "CDUS43 KLOT 112234",
+            "summary_for": "DECEMBER 11 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "43"
+          },
+          {
+            "file": "CLIMDW_202612120636.txt",
+            "wmo_header": "CDUS43 KLOT 120636",
+            "summary_for": "DECEMBER 11 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "43"
+          },
+          {
+            "file": "CLIMDW_202612122237.txt",
+            "wmo_header": "CDUS43 KLOT 122237",
+            "summary_for": "DECEMBER 12 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "57"
+          },
+          {
+            "file": "CLIMDW_202612130633.txt",
+            "wmo_header": "CDUS43 KLOT 130633",
+            "summary_for": "DECEMBER 12 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "57"
+          },
+          {
+            "file": "CLIMDW_202612132244.txt",
+            "wmo_header": "CDUS43 KLOT 132244",
+            "summary_for": "DECEMBER 13 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "42"
+          },
+          {
+            "file": "CLIMDW_202612140648.txt",
+            "wmo_header": "CDUS43 KLOT 140648",
+            "summary_for": "DECEMBER 13 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "42"
+          },
+          {
+            "file": "CLIMDW_202612142302.txt",
+            "wmo_header": "CDUS43 KLOT 142302",
+            "summary_for": "DECEMBER 14 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "38"
+          },
+          {
+            "file": "CLIMDW_202612150635.txt",
+            "wmo_header": "CDUS43 KLOT 150635",
+            "summary_for": "DECEMBER 14 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "38"
+          },
+          {
+            "file": "CLIMDW_202612152244.txt",
+            "wmo_header": "CDUS43 KLOT 152244",
+            "summary_for": "DECEMBER 15 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "33"
+          },
+          {
+            "file": "CLIMDW_202612160635.txt",
+            "wmo_header": "CDUS43 KLOT 160635",
+            "summary_for": "DECEMBER 15 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "33"
+          },
+          {
+            "file": "CLIMDW_202612162234.txt",
+            "wmo_header": "CDUS43 KLOT 162234",
+            "summary_for": "DECEMBER 16 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "32"
+          },
+          {
+            "file": "CLIMDW_202612170639.txt",
+            "wmo_header": "CDUS43 KLOT 170639",
+            "summary_for": "DECEMBER 16 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "32"
+          },
+          {
+            "file": "CLIMDW_202612172246.txt",
+            "wmo_header": "CDUS43 KLOT 172246",
+            "summary_for": "DECEMBER 17 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "34"
+          },
+          {
+            "file": "CLIMDW_202612180645.txt",
+            "wmo_header": "CDUS43 KLOT 180645",
+            "summary_for": "DECEMBER 17 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "34"
+          },
+          {
+            "file": "CLIMDW_202612182236.txt",
+            "wmo_header": "CDUS43 KLOT 182236",
+            "summary_for": "DECEMBER 18 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "35"
+          },
+          {
+            "file": "CLIMDW_202612182249.txt",
+            "wmo_header": "CDUS43 KLOT 182249",
+            "summary_for": "DECEMBER 18 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "35"
+          },
+          {
+            "file": "CLIMDW_202612190639.txt",
+            "wmo_header": "CDUS43 KLOT 190639",
+            "summary_for": "DECEMBER 18 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "35"
+          }
+        ]
+      },
+      "old_2025-12": {
+        "http": 200,
+        "n_products": 19,
+        "products": [
+          {
+            "file": "CLIMDW_202512100714.txt",
+            "wmo_header": "CDUS43 KLOT 100714",
+            "summary_for": "DECEMBER 9 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "37"
+          },
+          {
+            "file": "CLIMDW_202512102234.txt",
+            "wmo_header": "CDUS43 KLOT 102234",
+            "summary_for": "DECEMBER 10 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "40"
+          },
+          {
+            "file": "CLIMDW_202512110702.txt",
+            "wmo_header": "CDUS43 KLOT 110702",
+            "summary_for": "DECEMBER 10 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "40"
+          },
+          {
+            "file": "CLIMDW_202512112233.txt",
+            "wmo_header": "CDUS43 KLOT 112233",
+            "summary_for": "DECEMBER 11 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "28"
+          },
+          {
+            "file": "CLIMDW_202512120635.txt",
+            "wmo_header": "CDUS43 KLOT 120635",
+            "summary_for": "DECEMBER 11 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "28"
+          },
+          {
+            "file": "CLIMDW_202512122234.txt",
+            "wmo_header": "CDUS43 KLOT 122234",
+            "summary_for": "DECEMBER 12 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "32"
+          },
+          {
+            "file": "CLIMDW_202512130632.txt",
+            "wmo_header": "CDUS43 KLOT 130632",
+            "summary_for": "DECEMBER 12 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "32"
+          },
+          {
+            "file": "CLIMDW_202512132242.txt",
+            "wmo_header": "CDUS43 KLOT 132242",
+            "summary_for": "DECEMBER 13 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "27"
+          },
+          {
+            "file": "CLIMDW_202512140635.txt",
+            "wmo_header": "CDUS43 KLOT 140635",
+            "summary_for": "DECEMBER 13 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "27"
+          },
+          {
+            "file": "CLIMDW_202512142235.txt",
+            "wmo_header": "CDUS43 KLOT 142235",
+            "summary_for": "DECEMBER 14 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "11"
+          },
+          {
+            "file": "CLIMDW_202512150636.txt",
+            "wmo_header": "CDUS43 KLOT 150636",
+            "summary_for": "DECEMBER 14 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "11"
+          },
+          {
+            "file": "CLIMDW_202512152239.txt",
+            "wmo_header": "CDUS43 KLOT 152239",
+            "summary_for": "DECEMBER 15 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "22"
+          },
+          {
+            "file": "CLIMDW_202512160634.txt",
+            "wmo_header": "CDUS43 KLOT 160634",
+            "summary_for": "DECEMBER 15 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "22"
+          },
+          {
+            "file": "CLIMDW_202512162240.txt",
+            "wmo_header": "CDUS43 KLOT 162240",
+            "summary_for": "DECEMBER 16 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "39"
+          },
+          {
+            "file": "CLIMDW_202512170635.txt",
+            "wmo_header": "CDUS43 KLOT 170635",
+            "summary_for": "DECEMBER 16 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "40"
+          },
+          {
+            "file": "CLIMDW_202512172232.txt",
+            "wmo_header": "CDUS43 KLOT 172232",
+            "summary_for": "DECEMBER 17 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "43"
+          },
+          {
+            "file": "CLIMDW_202512180635.txt",
+            "wmo_header": "CDUS43 KLOT 180635",
+            "summary_for": "DECEMBER 17 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "43"
+          },
+          {
+            "file": "CLIMDW_202512182235.txt",
+            "wmo_header": "CDUS43 KLOT 182235",
+            "summary_for": "DECEMBER 18 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "53"
+          },
+          {
+            "file": "CLIMDW_202512190636.txt",
+            "wmo_header": "CDUS43 KLOT 190636",
+            "summary_for": "DECEMBER 18 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "53"
+          }
+        ]
+      },
+      "api_nwstext_latest": {
+        "url": "https://mesonet.agron.iastate.edu/api/1/nwstext/CLIMDW",
+        "http": 422,
+        "head": "{\"detail\":[{\"type\":\"string_too_short\",\"loc\":[\"path\",\"product_id\"],\"msg\":\"String should have at least 28 characters\",\"input\":\"CLIMDW\",\"ctx\":{\"min_length\":28}}]}"
+      },
+      "json_afos_list": {
+        "url": "https://mesonet.agron.iastate.edu/json/afos_list.json?pil=CLIMDW&limit=5",
+        "http": 200,
+        "head": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n        <meta charset=\"utf-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>IEM :: API Documentation</title>\n    <meta name=\"description\" content=\"Iowa State University, Iowa Environmental Mesonet\">\n    <meta name=\"author\" content=\"daryl herzmann akrherz@iast"
+      }
+    },
+    "CLIMIA": {
+      "recent_2026-12": {
+        "http": 200,
+        "n_products": 21,
+        "products": [
+          {
+            "file": "CLIMIA_202612100924.txt",
+            "wmo_header": "CDUS42 KMFL 100924",
+            "summary_for": "DECEMBER 9 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "85"
+          },
+          {
+            "file": "CLIMIA_202612102130.txt",
+            "wmo_header": "CDUS42 KMFL 102130",
+            "summary_for": "DECEMBER 10 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "87"
+          },
+          {
+            "file": "CLIMIA_202612110923.txt",
+            "wmo_header": "CDUS42 KMFL 110923",
+            "summary_for": "DECEMBER 10 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "87"
+          },
+          {
+            "file": "CLIMIA_202612112132.txt",
+            "wmo_header": "CDUS42 KMFL 112132",
+            "summary_for": "DECEMBER 11 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "71"
+          },
+          {
+            "file": "CLIMIA_202612120922.txt",
+            "wmo_header": "CDUS42 KMFL 120922",
+            "summary_for": "DECEMBER 11 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "71"
+          },
+          {
+            "file": "CLIMIA_202612122132.txt",
+            "wmo_header": "CDUS42 KMFL 122132",
+            "summary_for": "DECEMBER 12 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "79"
+          },
+          {
+            "file": "CLIMIA_202612130925.txt",
+            "wmo_header": "CDUS42 KMFL 130925",
+            "summary_for": "DECEMBER 12 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "79"
+          },
+          {
+            "file": "CLIMIA_202612132125.txt",
+            "wmo_header": "CDUS42 KMFL 132125",
+            "summary_for": "DECEMBER 13 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "82"
+          },
+          {
+            "file": "CLIMIA_202612140923.txt",
+            "wmo_header": "CDUS42 KMFL 140923",
+            "summary_for": "DECEMBER 13 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "82"
+          },
+          {
+            "file": "CLIMIA_202612142129.txt",
+            "wmo_header": "CDUS42 KMFL 142129",
+            "summary_for": "DECEMBER 14 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "86"
+          },
+          {
+            "file": "CLIMIA_202612150932.txt",
+            "wmo_header": "CDUS42 KMFL 150932",
+            "summary_for": "DECEMBER 14 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "86"
+          },
+          {
+            "file": "CLIMIA_202612152124.txt",
+            "wmo_header": "CDUS42 KMFL 152124",
+            "summary_for": "DECEMBER 15 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "83"
+          },
+          {
+            "file": "CLIMIA_202612152157.txt",
+            "wmo_header": "CDUS42 KMFL 152157",
+            "summary_for": "DECEMBER 15 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "79"
+          },
+          {
+            "file": "CLIMIA_202612160923.txt",
+            "wmo_header": "CDUS42 KMFL 160923",
+            "summary_for": "DECEMBER 15 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "83"
+          },
+          {
+            "file": "CLIMIA_202612160940.txt",
+            "wmo_header": "CDUS42 KMFL 160940",
+            "summary_for": "DECEMBER 15 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "79"
+          },
+          {
+            "file": "CLIMIA_202612162129.txt",
+            "wmo_header": "CDUS42 KMFL 162129",
+            "summary_for": "DECEMBER 16 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "68"
+          },
+          {
+            "file": "CLIMIA_202612170924.txt",
+            "wmo_header": "CDUS42 KMFL 170924",
+            "summary_for": "DECEMBER 16 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "73"
+          },
+          {
+            "file": "CLIMIA_202612172127.txt",
+            "wmo_header": "CDUS42 KMFL 172127",
+            "summary_for": "DECEMBER 17 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "74"
+          },
+          {
+            "file": "CLIMIA_202612180924.txt",
+            "wmo_header": "CDUS42 KMFL 180924",
+            "summary_for": "DECEMBER 17 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "74"
+          },
+          {
+            "file": "CLIMIA_202612182133.txt",
+            "wmo_header": "CDUS42 KMFL 182133",
+            "summary_for": "DECEMBER 18 2026",
+            "preliminary": true,
+            "corrected": false,
+            "max": "74"
+          },
+          {
+            "file": "CLIMIA_202612190923.txt",
+            "wmo_header": "CDUS42 KMFL 190923",
+            "summary_for": "DECEMBER 18 2026",
+            "preliminary": false,
+            "corrected": false,
+            "max": "74"
+          }
+        ]
+      },
+      "old_2025-12": {
+        "http": 200,
+        "n_products": 19,
+        "products": [
+          {
+            "file": "CLIMIA_202512100931.txt",
+            "wmo_header": "CDUS42 KMFL 100931",
+            "summary_for": "DECEMBER 9 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "74"
+          },
+          {
+            "file": "CLIMIA_202512102128.txt",
+            "wmo_header": "CDUS42 KMFL 102128",
+            "summary_for": "DECEMBER 10 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "83"
+          },
+          {
+            "file": "CLIMIA_202512110924.txt",
+            "wmo_header": "CDUS42 KMFL 110924",
+            "summary_for": "DECEMBER 10 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "83"
+          },
+          {
+            "file": "CLIMIA_202512112121.txt",
+            "wmo_header": "CDUS42 KMFL 112121",
+            "summary_for": "DECEMBER 11 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "75"
+          },
+          {
+            "file": "CLIMIA_202512120931.txt",
+            "wmo_header": "CDUS42 KMFL 120931",
+            "summary_for": "DECEMBER 11 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "75"
+          },
+          {
+            "file": "CLIMIA_202512122121.txt",
+            "wmo_header": "CDUS42 KMFL 122121",
+            "summary_for": "DECEMBER 12 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "78"
+          },
+          {
+            "file": "CLIMIA_202512130923.txt",
+            "wmo_header": "CDUS42 KMFL 130923",
+            "summary_for": "DECEMBER 12 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "78"
+          },
+          {
+            "file": "CLIMIA_202512132122.txt",
+            "wmo_header": "CDUS42 KMFL 132122",
+            "summary_for": "DECEMBER 13 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "80"
+          },
+          {
+            "file": "CLIMIA_202512140937.txt",
+            "wmo_header": "CDUS42 KMFL 140937",
+            "summary_for": "DECEMBER 13 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "80"
+          },
+          {
+            "file": "CLIMIA_202512142126.txt",
+            "wmo_header": "CDUS42 KMFL 142126",
+            "summary_for": "DECEMBER 14 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "82"
+          },
+          {
+            "file": "CLIMIA_202512150932.txt",
+            "wmo_header": "CDUS42 KMFL 150932",
+            "summary_for": "DECEMBER 14 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "82"
+          },
+          {
+            "file": "CLIMIA_202512152121.txt",
+            "wmo_header": "CDUS42 KMFL 152121",
+            "summary_for": "DECEMBER 15 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "74"
+          },
+          {
+            "file": "CLIMIA_202512160923.txt",
+            "wmo_header": "CDUS42 KMFL 160923",
+            "summary_for": "DECEMBER 15 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "74"
+          },
+          {
+            "file": "CLIMIA_202512162121.txt",
+            "wmo_header": "CDUS42 KMFL 162121",
+            "summary_for": "DECEMBER 16 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "77"
+          },
+          {
+            "file": "CLIMIA_202512170923.txt",
+            "wmo_header": "CDUS42 KMFL 170923",
+            "summary_for": "DECEMBER 16 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "77"
+          },
+          {
+            "file": "CLIMIA_202512172123.txt",
+            "wmo_header": "CDUS42 KMFL 172123",
+            "summary_for": "DECEMBER 17 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "80"
+          },
+          {
+            "file": "CLIMIA_202512180923.txt",
+            "wmo_header": "CDUS42 KMFL 180923",
+            "summary_for": "DECEMBER 17 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "80"
+          },
+          {
+            "file": "CLIMIA_202512182133.txt",
+            "wmo_header": "CDUS42 KMFL 182133",
+            "summary_for": "DECEMBER 18 2025",
+            "preliminary": true,
+            "corrected": false,
+            "max": "82"
+          },
+          {
+            "file": "CLIMIA_202512190926.txt",
+            "wmo_header": "CDUS42 KMFL 190926",
+            "summary_for": "DECEMBER 18 2025",
+            "preliminary": false,
+            "corrected": false,
+            "max": "82"
+          }
+        ]
+      },
+      "api_nwstext_latest": {
+        "url": "https://mesonet.agron.iastate.edu/api/1/nwstext/CLIMIA",
+        "http": 422,
+        "head": "{\"detail\":[{\"type\":\"string_too_short\",\"loc\":[\"path\",\"product_id\"],\"msg\":\"String should have at least 28 characters\",\"input\":\"CLIMIA\",\"ctx\":{\"min_length\":28}}]}"
+      },
+      "json_afos_list": {
+        "url": "https://mesonet.agron.iastate.edu/json/afos_list.json?pil=CLIMIA&limit=5",
+        "http": 200,
+        "head": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n        <meta charset=\"utf-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>IEM :: API Documentation</title>\n    <meta name=\"description\" content=\"Iowa State University, Iowa Environmental Mesonet\">\n    <meta name=\"author\" content=\"daryl herzmann akrherz@iast"
+      }
+    }
+  },
+  "requests": [
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=NYC&station=LGA&station=MDW&station=MIA&data=tmpf&data=max_tmpf_6hr&data=metar&year1=2026&month1=12&day1=10&year2=2026&month2=12&day2=19&tz=UTC&format=onlycomma&missing=M&report_type=1&report_type=3&report_type=4",
+      "http": 200,
+      "bytes": 900962,
+      "s": 1.53
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=NYC&station=LGA&station=MDW&station=MIA&data=tmpf&data=max_tmpf_6hr&data=metar&year1=2025&month1=12&day1=10&year2=2025&month2=12&day2=19&tz=UTC&format=onlycomma&missing=M&report_type=1&report_type=3&report_type=4",
+      "http": 200,
+      "bytes": 855087,
+      "s": 0.56
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=NYC&station=LGA&station=MDW&station=MIA&data=tmpf&data=metar&hours=6&tz=UTC&format=onlycomma&missing=M&report_type=1&report_type=3&report_type=4",
+      "http": 200,
+      "bytes": 21292,
+      "s": 0.37
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos5min.py?station=NYC",
+      "http": 404,
+      "bytes": 19274,
+      "s": 0.21
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=NYC&vars=tmpf&sts=2026-12-15T00:00Z&ets=2026-12-16T00:00Z&sample=1min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 37,
+      "s": 0.24
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=NYC&vars=tmpf&sts=2026-12-15T00:00Z&ets=2026-12-16T00:00Z&sample=5min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 37,
+      "s": 0.25
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=NYC&vars=tmpf&sts=2005-12-15T00:00Z&ets=2005-12-16T00:00Z&sample=1min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 54757,
+      "s": 0.32
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=NYC&vars=tmpf&sts=2005-12-15T00:00Z&ets=2005-12-16T00:00Z&sample=5min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 10981,
+      "s": 0.23
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=LGA&vars=tmpf&sts=2005-12-15T00:00Z&ets=2005-12-16T00:00Z&sample=1min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 61957,
+      "s": 0.33
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=LGA&vars=tmpf&sts=2005-12-15T00:00Z&ets=2005-12-16T00:00Z&sample=5min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 12421,
+      "s": 0.24
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=MDW&vars=tmpf&sts=2005-12-15T00:00Z&ets=2005-12-16T00:00Z&sample=1min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 46115,
+      "s": 0.37
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=MDW&vars=tmpf&sts=2005-12-15T00:00Z&ets=2005-12-16T00:00Z&sample=5min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 9252,
+      "s": 0.33
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=MIA&vars=tmpf&sts=2005-12-15T00:00Z&ets=2005-12-16T00:00Z&sample=1min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 61653,
+      "s": 0.35
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=MIA&vars=tmpf&sts=2005-12-15T00:00Z&ets=2005-12-16T00:00Z&sample=5min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 12377,
+      "s": 0.27
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=NYC&vars=tmpf&sts=2010-12-15T00:00Z&ets=2010-12-16T00:00Z&sample=1min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 54757,
+      "s": 0.32
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=NYC&vars=tmpf&sts=2010-12-15T00:00Z&ets=2010-12-16T00:00Z&sample=5min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 10981,
+      "s": 0.23
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=LGA&vars=tmpf&sts=2010-12-15T00:00Z&ets=2010-12-16T00:00Z&sample=1min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 61957,
+      "s": 0.34
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=LGA&vars=tmpf&sts=2010-12-15T00:00Z&ets=2010-12-16T00:00Z&sample=5min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 12421,
+      "s": 0.25
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=MDW&vars=tmpf&sts=2010-12-15T00:00Z&ets=2010-12-16T00:00Z&sample=1min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 45249,
+      "s": 0.38
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=MDW&vars=tmpf&sts=2010-12-15T00:00Z&ets=2010-12-16T00:00Z&sample=5min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 9081,
+      "s": 0.55
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=MIA&vars=tmpf&sts=2010-12-15T00:00Z&ets=2010-12-16T00:00Z&sample=1min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 61957,
+      "s": 0.32
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=MIA&vars=tmpf&sts=2010-12-15T00:00Z&ets=2010-12-16T00:00Z&sample=5min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 12421,
+      "s": 0.35
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=NYC&vars=tmpf&sts=2015-12-15T00:00Z&ets=2015-12-16T00:00Z&sample=1min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 54757,
+      "s": 0.32
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=NYC&vars=tmpf&sts=2015-12-15T00:00Z&ets=2015-12-16T00:00Z&sample=5min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 10981,
+      "s": 0.26
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=LGA&vars=tmpf&sts=2015-12-15T00:00Z&ets=2015-12-16T00:00Z&sample=1min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 61957,
+      "s": 0.34
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=LGA&vars=tmpf&sts=2015-12-15T00:00Z&ets=2015-12-16T00:00Z&sample=5min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 12421,
+      "s": 0.34
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=MDW&vars=tmpf&sts=2015-12-15T00:00Z&ets=2015-12-16T00:00Z&sample=1min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 46117,
+      "s": 0.36
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=MDW&vars=tmpf&sts=2015-12-15T00:00Z&ets=2015-12-16T00:00Z&sample=5min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 9253,
+      "s": 0.26
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=MIA&vars=tmpf&sts=2015-12-15T00:00Z&ets=2015-12-16T00:00Z&sample=1min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 61957,
+      "s": 0.34
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=MIA&vars=tmpf&sts=2015-12-15T00:00Z&ets=2015-12-16T00:00Z&sample=5min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 12421,
+      "s": 0.25
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=NYC&vars=tmpf&sts=2020-12-15T00:00Z&ets=2020-12-16T00:00Z&sample=1min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 31957,
+      "s": 0.3
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=NYC&vars=tmpf&sts=2020-12-15T00:00Z&ets=2020-12-16T00:00Z&sample=5min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 6421,
+      "s": 0.26
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=LGA&vars=tmpf&sts=2020-12-15T00:00Z&ets=2020-12-16T00:00Z&sample=1min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 61957,
+      "s": 0.31
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=LGA&vars=tmpf&sts=2020-12-15T00:00Z&ets=2020-12-16T00:00Z&sample=5min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 12421,
+      "s": 0.39
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=MDW&vars=tmpf&sts=2020-12-15T00:00Z&ets=2020-12-16T00:00Z&sample=1min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 46117,
+      "s": 0.32
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=MDW&vars=tmpf&sts=2020-12-15T00:00Z&ets=2020-12-16T00:00Z&sample=5min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 9253,
+      "s": 0.3
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=MIA&vars=tmpf&sts=2020-12-15T00:00Z&ets=2020-12-16T00:00Z&sample=1min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 61938,
+      "s": 0.34
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=MIA&vars=tmpf&sts=2020-12-15T00:00Z&ets=2020-12-16T00:00Z&sample=5min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 12416,
+      "s": 0.26
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=NYC&vars=tmpf&sts=2023-12-15T00:00Z&ets=2023-12-16T00:00Z&sample=1min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 37,
+      "s": 0.24
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=NYC&vars=tmpf&sts=2023-12-15T00:00Z&ets=2023-12-16T00:00Z&sample=5min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 37,
+      "s": 0.24
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=LGA&vars=tmpf&sts=2023-12-15T00:00Z&ets=2023-12-16T00:00Z&sample=1min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 61957,
+      "s": 0.42
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=LGA&vars=tmpf&sts=2023-12-15T00:00Z&ets=2023-12-16T00:00Z&sample=5min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 12421,
+      "s": 0.32
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=MDW&vars=tmpf&sts=2023-12-15T00:00Z&ets=2023-12-16T00:00Z&sample=1min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 46117,
+      "s": 0.31
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=MDW&vars=tmpf&sts=2023-12-15T00:00Z&ets=2023-12-16T00:00Z&sample=5min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 9253,
+      "s": 0.29
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=MIA&vars=tmpf&sts=2023-12-15T00:00Z&ets=2023-12-16T00:00Z&sample=1min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 61957,
+      "s": 0.33
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=MIA&vars=tmpf&sts=2023-12-15T00:00Z&ets=2023-12-16T00:00Z&sample=5min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 12421,
+      "s": 0.26
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=NYC&vars=tmpf&sts=2025-12-15T00:00Z&ets=2025-12-16T00:00Z&sample=1min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 45903,
+      "s": 0.31
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=NYC&vars=tmpf&sts=2025-12-15T00:00Z&ets=2025-12-16T00:00Z&sample=5min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 9233,
+      "s": 0.24
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=LGA&vars=tmpf&sts=2025-12-15T00:00Z&ets=2025-12-16T00:00Z&sample=1min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 10657,
+      "s": 0.26
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=LGA&vars=tmpf&sts=2025-12-15T00:00Z&ets=2025-12-16T00:00Z&sample=5min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 2144,
+      "s": 0.27
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=MDW&vars=tmpf&sts=2025-12-15T00:00Z&ets=2025-12-16T00:00Z&sample=1min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 45224,
+      "s": 0.37
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=MDW&vars=tmpf&sts=2025-12-15T00:00Z&ets=2025-12-16T00:00Z&sample=5min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 9074,
+      "s": 0.29
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=MIA&vars=tmpf&sts=2025-12-15T00:00Z&ets=2025-12-16T00:00Z&sample=1min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 47164,
+      "s": 0.3
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=MIA&vars=tmpf&sts=2025-12-15T00:00Z&ets=2025-12-16T00:00Z&sample=5min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 9454,
+      "s": 0.35
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=NYC&vars=tmpf&sts=2026-12-15T00:00Z&ets=2026-12-16T00:00Z&sample=1min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 37,
+      "s": 0.24
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=NYC&vars=tmpf&sts=2026-12-15T00:00Z&ets=2026-12-16T00:00Z&sample=5min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 37,
+      "s": 0.38
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=LGA&vars=tmpf&sts=2026-12-15T00:00Z&ets=2026-12-16T00:00Z&sample=1min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 37,
+      "s": 0.36
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=LGA&vars=tmpf&sts=2026-12-15T00:00Z&ets=2026-12-16T00:00Z&sample=5min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 37,
+      "s": 0.23
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=MDW&vars=tmpf&sts=2026-12-15T00:00Z&ets=2026-12-16T00:00Z&sample=1min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 37,
+      "s": 0.25
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=MDW&vars=tmpf&sts=2026-12-15T00:00Z&ets=2026-12-16T00:00Z&sample=5min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 37,
+      "s": 0.32
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=MIA&vars=tmpf&sts=2026-12-15T00:00Z&ets=2026-12-16T00:00Z&sample=1min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 37,
+      "s": 0.22
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=MIA&vars=tmpf&sts=2026-12-15T00:00Z&ets=2026-12-16T00:00Z&sample=5min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 37,
+      "s": 0.23
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=NYC&vars=tmpf&sts=2026-10-01T00:00Z&ets=2026-12-19T23:59Z&sample=1min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 3809195,
+      "s": 2.04
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=NYC&vars=tmpf&sts=2026-10-01T00:00Z&ets=2026-12-19T23:59Z&sample=5min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 761861,
+      "s": 0.67
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=LGA&vars=tmpf&sts=2026-10-01T00:00Z&ets=2026-12-19T23:59Z&sample=1min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 4359290,
+      "s": 2.22
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=LGA&vars=tmpf&sts=2026-10-01T00:00Z&ets=2026-12-19T23:59Z&sample=5min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 871828,
+      "s": 0.81
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=MDW&vars=tmpf&sts=2026-10-01T00:00Z&ets=2026-12-19T23:59Z&sample=1min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 2756805,
+      "s": 1.67
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=MDW&vars=tmpf&sts=2026-10-01T00:00Z&ets=2026-12-19T23:59Z&sample=5min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 551365,
+      "s": 0.69
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=MIA&vars=tmpf&sts=2026-10-01T00:00Z&ets=2026-12-19T23:59Z&sample=1min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 4316271,
+      "s": 2.09
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=MIA&vars=tmpf&sts=2026-10-01T00:00Z&ets=2026-12-19T23:59Z&sample=5min&what=download&tz=UTC&delim=comma",
+      "http": 200,
+      "bytes": 863379,
+      "s": 0.7
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=DSMNYC&fmt=text&sdate=2026-12-10T00:00Z&edate=2026-12-19T12:00Z&order=asc&limit=999",
+      "http": 200,
+      "bytes": 6678,
+      "s": 0.23
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=DSMNYC&fmt=text&sdate=2025-12-10T00:00Z&edate=2025-12-19T12:00Z&order=asc&limit=999",
+      "http": 200,
+      "bytes": 6948,
+      "s": 0.21
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=DSMNYC&fmt=text&sdate=2005-12-10T00:00Z&edate=2005-12-13T12:00Z&order=asc&limit=999",
+      "http": 200,
+      "bytes": 2183,
+      "s": 0.25
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=DSMNYC&fmt=text&sdate=2010-12-10T00:00Z&edate=2010-12-13T12:00Z&order=asc&limit=999",
+      "http": 200,
+      "bytes": 3334,
+      "s": 0.21
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=DSMNYC&fmt=text&sdate=2015-12-10T00:00Z&edate=2015-12-13T12:00Z&order=asc&limit=999",
+      "http": 200,
+      "bytes": 2415,
+      "s": 0.22
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=DSMNYC&fmt=text&sdate=2020-12-10T00:00Z&edate=2020-12-13T12:00Z&order=asc&limit=999",
+      "http": 200,
+      "bytes": 2631,
+      "s": 0.22
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=DSMNYC&fmt=text&sdate=2024-12-10T00:00Z&edate=2024-12-13T12:00Z&order=asc&limit=999",
+      "http": 200,
+      "bytes": 2635,
+      "s": 0.22
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=DSMLGA&fmt=text&sdate=2026-12-10T00:00Z&edate=2026-12-19T12:00Z&order=asc&limit=999",
+      "http": 200,
+      "bytes": 5454,
+      "s": 0.22
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=DSMLGA&fmt=text&sdate=2025-12-10T00:00Z&edate=2025-12-19T12:00Z&order=asc&limit=999",
+      "http": 200,
+      "bytes": 5333,
+      "s": 0.33
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=DSMLGA&fmt=text&sdate=2005-12-10T00:00Z&edate=2005-12-13T12:00Z&order=asc&limit=999",
+      "http": 200,
+      "bytes": 3056,
+      "s": 0.21
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=DSMLGA&fmt=text&sdate=2010-12-10T00:00Z&edate=2010-12-13T12:00Z&order=asc&limit=999",
+      "http": 200,
+      "bytes": 1793,
+      "s": 0.22
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=DSMLGA&fmt=text&sdate=2015-12-10T00:00Z&edate=2015-12-13T12:00Z&order=asc&limit=999",
+      "http": 200,
+      "bytes": 1896,
+      "s": 0.2
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=DSMLGA&fmt=text&sdate=2020-12-10T00:00Z&edate=2020-12-13T12:00Z&order=asc&limit=999",
+      "http": 200,
+      "bytes": 1912,
+      "s": 0.22
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=DSMLGA&fmt=text&sdate=2024-12-10T00:00Z&edate=2024-12-13T12:00Z&order=asc&limit=999",
+      "http": 200,
+      "bytes": 1971,
+      "s": 0.34
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=DSMMDW&fmt=text&sdate=2026-12-10T00:00Z&edate=2026-12-19T12:00Z&order=asc&limit=999",
+      "http": 200,
+      "bytes": 3811,
+      "s": 0.21
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=DSMMDW&fmt=text&sdate=2025-12-10T00:00Z&edate=2025-12-19T12:00Z&order=asc&limit=999",
+      "http": 200,
+      "bytes": 3945,
+      "s": 0.23
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=DSMMDW&fmt=text&sdate=2005-12-10T00:00Z&edate=2005-12-13T12:00Z&order=asc&limit=999",
+      "http": 200,
+      "bytes": 29,
+      "s": 0.23
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=DSMMDW&fmt=text&sdate=2010-12-10T00:00Z&edate=2010-12-13T12:00Z&order=asc&limit=999",
+      "http": 200,
+      "bytes": 1477,
+      "s": 0.21
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=DSMMDW&fmt=text&sdate=2015-12-10T00:00Z&edate=2015-12-13T12:00Z&order=asc&limit=999",
+      "http": 200,
+      "bytes": 1645,
+      "s": 0.23
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=DSMMDW&fmt=text&sdate=2020-12-10T00:00Z&edate=2020-12-13T12:00Z&order=asc&limit=999",
+      "http": 200,
+      "bytes": 1489,
+      "s": 0.3
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=DSMMDW&fmt=text&sdate=2024-12-10T00:00Z&edate=2024-12-13T12:00Z&order=asc&limit=999",
+      "http": 200,
+      "bytes": 1467,
+      "s": 0.22
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=DSMMIA&fmt=text&sdate=2026-12-10T00:00Z&edate=2026-12-19T12:00Z&order=asc&limit=999",
+      "http": 200,
+      "bytes": 5693,
+      "s": 0.31
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=DSMMIA&fmt=text&sdate=2025-12-10T00:00Z&edate=2025-12-19T12:00Z&order=asc&limit=999",
+      "http": 200,
+      "bytes": 5548,
+      "s": 0.26
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=DSMMIA&fmt=text&sdate=2005-12-10T00:00Z&edate=2005-12-13T12:00Z&order=asc&limit=999",
+      "http": 200,
+      "bytes": 29,
+      "s": 0.25
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=DSMMIA&fmt=text&sdate=2010-12-10T00:00Z&edate=2010-12-13T12:00Z&order=asc&limit=999",
+      "http": 200,
+      "bytes": 1835,
+      "s": 0.24
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=DSMMIA&fmt=text&sdate=2015-12-10T00:00Z&edate=2015-12-13T12:00Z&order=asc&limit=999",
+      "http": 200,
+      "bytes": 2041,
+      "s": 0.23
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=DSMMIA&fmt=text&sdate=2020-12-10T00:00Z&edate=2020-12-13T12:00Z&order=asc&limit=999",
+      "http": 200,
+      "bytes": 2049,
+      "s": 0.29
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=DSMMIA&fmt=text&sdate=2024-12-10T00:00Z&edate=2024-12-13T12:00Z&order=asc&limit=999",
+      "http": 200,
+      "bytes": 2056,
+      "s": 0.23
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/api/1/daily.json?station=NYC&network=NY_ASOS&year=2026&month=12",
+      "http": 200,
+      "bytes": 10759,
+      "s": 0.16
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/api/1/daily.json?station=MDW&network=IL_ASOS&year=2026&month=12",
+      "http": 200,
+      "bytes": 10901,
+      "s": 0.24
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/api/1/daily.json?station=MIA&network=FL_ASOS&year=2026&month=12",
+      "http": 200,
+      "bytes": 11032,
+      "s": 0.17
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=CLINYC&fmt=zip&sdate=2026-12-10T00:00Z&edate=2026-12-19T12:00Z&order=asc&limit=9999",
+      "http": 200,
+      "bytes": 82944,
+      "s": 0.32
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=CLINYC&fmt=zip&sdate=2025-12-10T00:00Z&edate=2025-12-19T12:00Z&order=asc&limit=9999",
+      "http": 200,
+      "bytes": 82029,
+      "s": 0.32
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/api/1/nwstext/CLINYC",
+      "http": 422,
+      "bytes": 159,
+      "s": 0.17
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/json/afos_list.json?pil=CLINYC&limit=5",
+      "http": 200,
+      "bytes": 45549,
+      "s": 0.52
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=CLILGA&fmt=zip&sdate=2026-12-10T00:00Z&edate=2026-12-19T12:00Z&order=asc&limit=9999",
+      "http": 200,
+      "bytes": 82621,
+      "s": 0.27
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=CLILGA&fmt=zip&sdate=2025-12-10T00:00Z&edate=2025-12-19T12:00Z&order=asc&limit=9999",
+      "http": 200,
+      "bytes": 82124,
+      "s": 0.29
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/api/1/nwstext/CLILGA",
+      "http": 422,
+      "bytes": 159,
+      "s": 0.16
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/json/afos_list.json?pil=CLILGA&limit=5",
+      "http": 200,
+      "bytes": 45549,
+      "s": 0.36
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=CLIMDW&fmt=zip&sdate=2026-12-10T00:00Z&edate=2026-12-19T12:00Z&order=asc&limit=9999",
+      "http": 200,
+      "bytes": 78516,
+      "s": 0.29
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=CLIMDW&fmt=zip&sdate=2025-12-10T00:00Z&edate=2025-12-19T12:00Z&order=asc&limit=9999",
+      "http": 200,
+      "bytes": 74871,
+      "s": 0.31
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/api/1/nwstext/CLIMDW",
+      "http": 422,
+      "bytes": 159,
+      "s": 0.22
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/json/afos_list.json?pil=CLIMDW&limit=5",
+      "http": 200,
+      "bytes": 45549,
+      "s": 0.45
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=CLIMIA&fmt=zip&sdate=2026-12-10T00:00Z&edate=2026-12-19T12:00Z&order=asc&limit=9999",
+      "http": 200,
+      "bytes": 92940,
+      "s": 0.34
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=CLIMIA&fmt=zip&sdate=2025-12-10T00:00Z&edate=2025-12-19T12:00Z&order=asc&limit=9999",
+      "http": 200,
+      "bytes": 82701,
+      "s": 0.32
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/api/1/nwstext/CLIMIA",
+      "http": 422,
+      "bytes": 159,
+      "s": 0.16
+    },
+    {
+      "url": "https://mesonet.agron.iastate.edu/json/afos_list.json?pil=CLIMIA&limit=5",
+      "http": 200,
+      "bytes": 45549,
+      "s": 0.36
+    }
+  ],
+  "runtime_s": 46.0
+}

@@ -1,0 +1,4 @@
+url,http,content_type,bytes,first_lines
+https://mesonet.agron.iastate.edu/cgi-bin/request/asos5min.py?station=NYC,404,text/html; charset=UTF-8,19274," | <!DOCTYPE html> | <html lang=""en"">"
+https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=NYC&vars=tmpf&sts=2026-12-15T00:00Z&ets=2026-12-16T00:00Z&sample=1min&what=download&tz=UTC&delim=comma,200,application/octet-stream,37,"station,station_name,valid(UTC),tmpf"
+https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=NYC&vars=tmpf&sts=2026-12-15T00:00Z&ets=2026-12-16T00:00Z&sample=5min&what=download&tz=UTC&delim=comma,200,application/octet-stream,37,"station,station_name,valid(UTC),tmpf"
