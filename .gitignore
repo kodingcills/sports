@@ -45,3 +45,6 @@ cache/
 dist/
 build/
 *.log
+
+# Test tooling
+.hypothesis/
