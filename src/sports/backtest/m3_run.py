@@ -333,9 +333,14 @@ def run_holdout(db: str, *, frozen_path: str, report: str | None, json_out: str,
     n_trials = n_total_trials(frozen, len(rows) + n_sens)
     dsr_rows = []
     for key, m, strat, s in rows:
-        d = dsr.deflated_sharpe(np.array(s["daily_net"]), n_trials, float(frozen["dev_sharpe_var"]))
+        daily = np.array(s["daily_net"])
+        d = dsr.deflated_sharpe(daily, n_trials, float(frozen["dev_sharpe_var"]))
+        # second reading (fixed before the holdout run): Var[SR] = the null sampling variance 1 / (T - 1) of a
+        # daily Sharpe estimate over the holdout's T days, instead of the cross-trial variance (which mixes in
+        # real differences between strategies)
+        d0 = dsr.deflated_sharpe(daily, n_trials, 1.0 / max(len(daily) - 1, 1))
         dsr_rows.append({"variant": key, "model": m, "strategy": strat, "net_pnl": s["net_pnl"],
-                         "n_trades": s["n_trades"], **d})
+                         "n_trades": s["n_trades"], **d, "sr0_null_var": d0["sr0_expected_max"], "dsr_null_var": d0["dsr"]})
     prov = leakage.compute_run_provenance(REPO, dataset_sha256=ds, fold_spec=cfg.folds.to_dict(),
                                           config={"arena": cfg.to_dict(), "frozen": frozen}) if not dirty else None
     out = {"git_sha": git_sha, "dataset_sha256": ds, "run_id": prov.run_id if prov else None, "gates": gates,

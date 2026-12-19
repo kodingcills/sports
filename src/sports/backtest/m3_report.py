@@ -125,10 +125,14 @@ def _summary(out) -> list[str]:
     if r:
         L.append(f"- Pre-registered primary ({LAB[p['model']]}, {VAR_LABEL[pk]}, flat at θ = {th:.2f}): net "
                  f"{_money(r['net_pnl'])} over {r['n_trades']:,} trades; daily Sharpe {r['sharpe_daily']:+.3f}, "
-                 f"PSR(0) {_f(r['psr_vs_0'], 3)}, deflated Sharpe ratio {_f(r['dsr'], 3)} "
-                 f"(N = {out['dsr']['n_trials']:,} trials).")
+                 f"PSR(0) {_f(r['psr_vs_0'], 3)}, deflated Sharpe ratio {_f(r['dsr'], 3)} (cross-trial variance) / "
+                 f"{_f(r.get('dsr_null_var'), 3)} (null sampling variance), N = {out['dsr']['n_trials']:,} trials.")
     n_dsr = sum(1 for x in out["dsr"]["rows"] if x["dsr"] is not None and x["dsr"] >= 0.95)
-    L.append(f"- Deflated Sharpe ratio >= 0.95 for {n_dsr} of {len(out['dsr']['rows'])} holdout strategy rows.")
+    n_dsr0 = sum(1 for x in out["dsr"]["rows"] if x.get("dsr_null_var") is not None and x["dsr_null_var"] >= 0.95)
+    n_psr = sum(1 for x in out["dsr"]["rows"] if x["psr_vs_0"] is not None and x["psr_vs_0"] >= 0.95)
+    L.append(f"- Of {len(out['dsr']['rows'])} holdout strategy rows: PSR(0) >= 0.95 for {n_psr}; deflated Sharpe ratio "
+             f">= 0.95 for {n_dsr} (cross-trial variance) and {n_dsr0} (null sampling variance), "
+             f"N = {out['dsr']['n_trials']:,} trials.")
     return L
 
 
@@ -223,16 +227,19 @@ def render(out: dict) -> str:
           "available at the touch. DSR = deflated Sharpe ratio of the daily net P&L "
           f"(N = {out['dsr']['n_trials']:,} trials, Var[SR] = {out['dsr']['var_sr']:.4g}).", ""]
     for key in ("fixed_25m", "event_25m", "fixed_15m", "event_15m"):
-        L += [f"### {VAR_LABEL[key]}", "", PNL_HDR[0][:-1] + " Daily Sharpe | DSR |", PNL_HDR[1] + "---|---|"]
+        L += [f"### {VAR_LABEL[key]}", "", PNL_HDR[0] + " Daily Sharpe | DSR | DSR (null var) |",
+              PNL_HDR[1] + "---|---|---|"]
         for m in TRADE_MODELS:
             r = res[key]["bar2"]["models"][m]
             th = fr["flat_theta"][key][m]
             s = r["flat"][f"{th:.2f}"]
             d = dl[(key, m, f"flat@{th:.2f}")]
-            L.append(_pnl_row(f"{LAB[m]} flat θ={th:.2f}", s)[:-2] + f" | {d['sharpe_daily']:+.3f} | {_f(d['dsr'], 3)} |")
+            L.append(_pnl_row(f"{LAB[m]} flat θ={th:.2f}", s) + f" {d['sharpe_daily']:+.3f} | {_f(d['dsr'], 3)} | "
+                     f"{_f(d.get('dsr_null_var'), 3)} |")
             if "kelly" in r:
                 d = dl[(key, m, "kelly")]
-                L.append(_pnl_row(f"{LAB[m]} Kelly", r["kelly"])[:-2] + f" | {d['sharpe_daily']:+.3f} | {_f(d['dsr'], 3)} |")
+                L.append(_pnl_row(f"{LAB[m]} Kelly", r["kelly"]) + f" {d['sharpe_daily']:+.3f} | {_f(d['dsr'], 3)} | "
+                         f"{_f(d.get('dsr_null_var'), 3)} |")
         L.append("")
     # lag sensitivity
     L += ["## HFMETAR lag sensitivity (25 min primary vs 15 min)", "",
@@ -280,13 +287,18 @@ def render(out: dict) -> str:
           f"{out['dsr']['prior_trials']['milestone_2']:,} strategy configurations, {out['dsr']['dev_trials']} Milestone-3 "
           f"development configurations, {out['dsr']['holdout_rows']} holdout strategy rows and "
           f"{out['dsr']['holdout_sensitivity_rows']} holdout threshold-sensitivity rows. Var[SR] = variance of the "
-          f"daily Sharpe ratios of the development trials ({out['dsr']['var_sr']:.4g}).", "",
-          "| Variant | Model | Strategy | Trades | Net | Daily SR | Skew | Kurtosis | SR0 (expected max) | PSR(0) | DSR |",
-          "|---|---|---|---|---|---|---|---|---|---|---|"]
-    for r in sorted(out["dsr"]["rows"], key=lambda x: -(x["dsr"] if x["dsr"] is not None else -1)):
+          f"daily Sharpe ratios of the development trials ({out['dsr']['var_sr']:.4g}); it mixes sampling noise with "
+          "real differences between strategies (EMOS+ vs the residual models), so the expected maximum SR0 is high. The "
+          "second reading uses the null sampling variance of a daily Sharpe estimate over the holdout, 1 / (T − 1) "
+          "(both readings fixed before the holdout run). N counts correlated configurations as independent, which is "
+          "conservative.", "",
+          "| Variant | Model | Strategy | Trades | Net | Daily SR | Skew | Kurtosis | PSR(0) | SR0 | DSR | SR0 (null var) | "
+          "DSR (null var) |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for r in sorted(out["dsr"]["rows"], key=lambda x: -(x["sharpe_daily"] if x["sharpe_daily"] is not None else -9)):
         L.append(f"| {r['variant']} | {LAB[r['model']]} | {r['strategy']} | {r['n_trades']:,} | {_money(r['net_pnl'])} | "
-                 f"{r['sharpe_daily']:+.3f} | {_f(r['skew'], 2)} | {_f(r['kurtosis'], 2)} | {r['sr0_expected_max']:.3f} | "
-                 f"{_f(r['psr_vs_0'], 3)} | {_f(r['dsr'], 3)} |")
+                 f"{r['sharpe_daily']:+.3f} | {_f(r['skew'], 2)} | {_f(r['kurtosis'], 2)} | {_f(r['psr_vs_0'], 3)} | "
+                 f"{r['sr0_expected_max']:.3f} | {_f(r['dsr'], 3)} | {_f(r.get('sr0_null_var'), 3)} | "
+                 f"{_f(r.get('dsr_null_var'), 3)} |")
     # development summary
     dev = out.get("dev")
     if dev:

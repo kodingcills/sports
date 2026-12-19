@@ -1,0 +1,158 @@
+{
+ "arena_config": {
+  "aci": {
+   "alpha": 0.2,
+   "gamma": 0.05,
+   "log_tau_bounds": [
+    -1.0,
+    1.0
+   ]
+  },
+  "emos_plus": {
+   "max_iter": 300,
+   "min_train_rows": 200,
+   "ridge_city": 2.0,
+   "ridge_coef": 0.001
+  },
+  "freeze_from": null,
+  "gbm": {
+   "catboost": {
+    "border_count": 128,
+    "depth": 6,
+    "l2_leaf_reg": 10.0,
+    "learning_rate": 0.05
+   },
+   "early_stop": 100,
+   "feature_set": "m3",
+   "lgbm_direct": {
+    "bagging_fraction": 0.8,
+    "bagging_freq": 1,
+    "feature_fraction": 0.8,
+    "lambda_l2": 1.0,
+    "learning_rate": 0.03,
+    "min_data_in_leaf": 200,
+    "num_leaves": 31
+   },
+   "lgbm_residual": {
+    "bagging_fraction": 0.8,
+    "bagging_freq": 1,
+    "feature_fraction": 0.7,
+    "lambda_l2": 10.0,
+    "learning_rate": 0.02,
+    "min_data_in_leaf": 400,
+    "num_leaves": 15
+   },
+   "max_rounds": 2000,
+   "seed": 20261219,
+   "threads": 4,
+   "val_frac": 0.15
+  },
+  "hurdle_bqn": {
+   "batch_events": 256,
+   "bracket_hidden": 32,
+   "degree": 8,
+   "dist_weight": 0.3,
+   "dropout": 0.2,
+   "eps_below": 0.002,
+   "fallback_epochs": 2,
+   "feature_set": "m3",
+   "hidden": 64,
+   "lr": 0.001,
+   "max_epochs": 30,
+   "n_tau": 33,
+   "rps_weight": 1.0,
+   "seed": 20261219,
+   "smooth_f": 0.25,
+   "val_frac": 0.15,
+   "weight_decay": 0.01
+  },
+  "market": {
+   "max_quote_age_min": 180.0,
+   "one_sided": "midpoint_to_empty_bound"
+  },
+  "mlx": {
+   "batch_events": 256,
+   "bracket_hidden": 32,
+   "dist_weight": 0.3,
+   "dropout": 0.2,
+   "fallback_epochs": 2,
+   "feature_set": "m3",
+   "hidden": 64,
+   "lr": 0.001,
+   "max_epochs": 30,
+   "rps_weight": 1.0,
+   "seed": 20261219,
+   "val_frac": 0.15,
+   "weight_decay": 0.01
+  },
+  "stack": {
+   "min_events": 200,
+   "per_hour": true,
+   "ridge": 0.001
+  }
+ },
+ "dev_end": "2026-08-20",
+ "dev_git_sha": "925986102a55a2c7e25b50953cdb81e839d8626d",
+ "dev_results_sha256": "27dbad32c6bd8f514ac2969dbf1647d9502e6c52a572c68b6798c9ca8bc13e77",
+ "dev_sharpe_var": 0.038034850117616634,
+ "dev_trials": 120,
+ "flat_theta": {
+  "event_15m": {
+   "catboost_residual": 0.02,
+   "emos_plus": 0.1,
+   "hurdle_bqn": 0.02,
+   "hybrid_stack": 0.02,
+   "lgbm_residual": 0.02,
+   "mlx_dist_net": 0.02
+  },
+  "event_25m": {
+   "catboost_residual": 0.02,
+   "emos_plus": 0.1,
+   "hurdle_bqn": 0.02,
+   "hybrid_stack": 0.02,
+   "lgbm_residual": 0.02,
+   "mlx_dist_net": 0.02
+  },
+  "fixed_15m": {
+   "catboost_residual": 0.02,
+   "emos_plus": 0.1,
+   "hurdle_bqn": 0.02,
+   "hybrid_stack": 0.02,
+   "lgbm_residual": 0.02,
+   "mlx_dist_net": 0.02
+  },
+  "fixed_25m": {
+   "catboost_residual": 0.02,
+   "emos_plus": 0.1,
+   "hurdle_bqn": 0.02,
+   "hybrid_stack": 0.02,
+   "lgbm_residual": 0.02,
+   "mlx_dist_net": 0.02
+  }
+ },
+ "folds": {
+  "data_start": "2024-12-19",
+  "meta_warmup_days": 56,
+  "warmup_days": 92
+ },
+ "holdout": [
+  "2026-08-21",
+  "2026-12-18"
+ ],
+ "kelly": {
+  "bankroll": 50.0,
+  "depth_cap": 10,
+  "min_size": 1,
+  "shrink": "baker_mchale",
+  "synoptic_cap": 60.0
+ },
+ "milestone": 3,
+ "model_config_sha256": "a229d6abf9ff0004755756c8ac2e86182118e1ef001fdf292ebc45e85d11f805",
+ "primary": {
+  "lag": "25m",
+  "model": "hybrid_stack",
+  "sizing": "flat 1 contract",
+  "spine": "fixed"
+ },
+ "stack": "weights frozen at the first holdout block (fit on development dates only)"
+}
