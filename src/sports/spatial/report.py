@@ -253,8 +253,10 @@ def render(r: dict) -> str:
     dd = r["dsr_diagnostic"]
     w("")
     w(f"Trials: {r['trials']['before']:,} before + {r['trials']['oos_rows']} OOS row = {r['trials']['after']:,}. "
-      f"DSR diagnostic for `s4_A` at N = {r['trials']['after']:,}: {dd['s4_A']['cross_trial']:.3f} (M3 cross-trial "
-      f"variance) / {dd['s4_A']['null']:.3f} (null variance).")
+      f"DSR diagnostic for `s4_A` at N = {r['trials']['after']:,}: {dd['s4_A']['cross_trial']['dsr']:.3f} (M3 "
+      f"cross-trial variance, SR0 {dd['s4_A']['cross_trial']['sr0_expected_max']:.3f}) / "
+      f"{dd['s4_A']['null']['dsr']:.3f} (null variance, SR0 {dd['s4_A']['null']['sr0_expected_max']:.3f}); "
+      f"daily Sharpe {dd['s4_A']['null']['sharpe_daily']:.3f} over T = {dd['s4_A']['null']['T_days']} days.")
     return "\n".join(L) + "\n"
 
 
