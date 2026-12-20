@@ -10,10 +10,10 @@ and NO bids at price ``q``. A NO bid at ``q`` is a YES offer at ``1 - q`` and vi
 (``fees.taker_fee``, each level is a separate trade); it never fills more than the displayed depth.
 
 ``MakerSimulator`` rests one passive quote per (market, side) and fills it only when a later book shows
-the opposite side crossing the resting price (a conservative proxy: queue position is ignored only in
-the sense that a cross is required, never a touch). Mandatory adverse-selection switch: every resting
-quote is cancelled, and no new quote is placed, while ``in_adverse_window`` is true: minutes :51-:56 of
-every hour (routine ASOS/METAR prints) and within ``nwp_guard`` of a scheduled NWP/guidance drop.
+the opposite side strictly through the resting price (a touch, i.e. equality, never fills).
+Mandatory adverse-selection switch: every resting quote is cancelled, and no new quote is placed, while
+``in_adverse_window`` is true: minutes :51-:56 of every hour (routine ASOS/METAR prints) and within
+``nwp_guard`` of a scheduled NWP/guidance drop.
 """
 
 from __future__ import annotations
@@ -144,7 +144,7 @@ class MakerSimulator:
         for key in [k for k in self.quotes if k[0] == book.ticker]:
             q = self.quotes[key]
             ask = book.best_yes_ask() if q.side == "yes" else (ONE - book.best_yes_bid() if book.best_yes_bid() else None)
-            if ask is not None and ask <= q.price:
+            if ask is not None and ask < q.price:  # strictly through; a touch (ask == price) never fills
                 out.append({"ts": ts, "ticker": q.ticker, "action": "fill", "side": q.side, "price": q.price,
                             "qty": q.qty, "reason": "opposite side crossed the resting price"})
                 del self.quotes[key]

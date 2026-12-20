@@ -69,8 +69,11 @@ def test_maker_quotes_cancel_in_the_window_and_fill_only_on_a_cross():
     assert mk.step(_book(T0.replace(minute=55)), 0.47) == []  # nothing placed inside the window
     mk.step(_book(T0.replace(minute=58)), 0.47)
     yes_q = mk.quotes[("KXHIGHNY-26DEC19-B40.5", "yes")]
-    crossed = Book.from_api("KXHIGHNY-26DEC19-B40.5", T0.replace(minute=59),
-                            {"yes_dollars": [["0.4000", "5"]], "no_dollars": [[str(1 - yes_q.price), "3"]]})
+    touch = Book.from_api("KXHIGHNY-26DEC19-B40.5", T0.replace(minute=59),
+                          {"yes_dollars": [["0.4000", "5"]], "no_dollars": [[str(1 - yes_q.price), "3"]]})
+    assert not any(e["action"] == "fill" for e in mk.step(touch, None))  # ask == our bid: a touch, no fill
+    crossed = Book.from_api("KXHIGHNY-26DEC19-B40.5", T0.replace(minute=59, second=30),
+                            {"yes_dollars": [["0.4000", "5"]], "no_dollars": [[str(1 - yes_q.price + D("0.01")), "3"]]})
     ev = mk.step(crossed, None)
     assert any(e["action"] == "fill" and e["side"] == "yes" for e in ev)
 

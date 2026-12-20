@@ -1,0 +1,108 @@
+{
+ "milestone": 4,
+ "name": "m4_maker_shadow",
+ "frozen_on": "2026-12-19",
+ "description": "Single pre-registered strategy: frozen M3 hybrid stack, passive maker join-the-touch, strict trade-through fills on live L2 data, held to settlement. Paper only; read-only against Kalshi.",
+ "model": {
+  "name": "hybrid_stack",
+  "frozen_config": "configs/m3_frozen.json",
+  "frozen_config_sha256": "fabd14a45037846fce3d63b58be8a6ca486e5526aab44aa09191063f65fca115",
+  "model_config_sha256": "a229d6abf9ff0004755756c8ac2e86182118e1ef001fdf292ebc45e85d11f805",
+  "dev_git_sha": "925986102a55a2c7e25b50953cdb81e839d8626d",
+  "dev_end": "2026-08-20",
+  "spine": "fixed",
+  "lag": "25m",
+  "training": "base models and stack weights fit on development climate dates <= 2026-08-20 only; never refit on 2026-08-21..2026-12-18 (burned holdout)"
+ },
+ "universe": {
+  "series": ["KXHIGHNY", "KXHIGHCHI", "KXHIGHMIA", "KXHIGHAUS", "KXHIGHDEN"],
+  "excluded_series": ["KXHIGHPHIL", "KXHIGHLAX"],
+  "forward_start": "2026-12-19",
+  "burned_holdout": ["2026-08-21", "2026-12-18"]
+ },
+ "strategy": {
+  "type": "maker_join_touch",
+  "theta": 0.02,
+  "contracts": 1,
+  "sizing": "flat",
+  "entry_local_hours": [6, 10, 14],
+  "excluded_entry_local_hours": [17],
+  "rest_minutes": 60,
+  "require_two_sided_quote": true,
+  "hold_to_settlement": true,
+  "rule": "At each entry anchor of a market's own climate date, with a two-sided book (best YES bid b, best YES ask a, raw mid m): if p > m and p - b >= theta rest one YES bid at b; else if p < m and a - p >= theta rest one NO bid at 1 - a (an offer to sell YES at a). p = frozen hybrid stack probability, used directly."
+ },
+ "execution": {
+  "fill_rule": "strict_trade_through",
+  "touch_fills": false,
+  "fill_triggers": ["trade_print", "book_cross"],
+  "fill_definition": "YES bid at b fills only on a trade print with yes_price < b or a book whose best YES ask < b; NO bid (YES offer at a) fills only on a print with yes_price > a or a book whose best YES bid > a. Equality (touch) never fills. Prints and books inside the cancel window are ignored.",
+  "cancel_window_minutes": [51, 52, 53, 54, 55, 56],
+  "cancel_window_rule": "resting quotes are pulled from hh:51:00 through hh:56:59 (ASOS / METAR observation drop) and re-posted at the same price at hh:57:00 if the rest window is still open",
+  "maker_fee_rate": 0.0,
+  "taker_orders": false
+ },
+ "kelly": {
+  "role": "diagnostic_size_only",
+  "shrink": "none",
+  "edge_source": "calibrated hybrid stack probability used directly; the Baker-McHale shrink toward the market is removed because the stack already pools toward the market (double shrink)",
+  "bankroll": 50.0,
+  "depth_cap": 10,
+  "fee_rate": 0.0
+ },
+ "telemetry": {
+  "markout_horizons_seconds": [60, 300, 900],
+  "markout_sign": "side * (mid_yes(t_fill + h) - post_yes_price), in dollars per contract; side = +1 for a YES bid, -1 for a NO bid; positive = the market moved in our favour, negative = adverse selection",
+  "mid_move_sign": "side * (mid_yes(t_fill + h) - mid_yes at posting)",
+  "heartbeat_every_cycle": true,
+  "daily_reconciliation": true
+ },
+ "polling": {
+  "cycle_seconds": 20,
+  "max_requests_per_second": 6.0,
+  "market_refresh_seconds": 300,
+  "trade_sweep_seconds": 120,
+  "settlement_check_seconds": 1800,
+  "request_timeout_seconds": 20
+ },
+ "recording": {
+  "levels_per_side": 10,
+  "levels_min_interval_seconds": 60,
+  "top_of_book_every_poll": true,
+  "min_free_gb_levels": 3.0,
+  "min_free_gb_any": 1.0
+ },
+ "storage": {
+  "db": "data/shadow_l2/shadow_l2.duckdb",
+  "log": "data/shadow_l2.log",
+  "heartbeat": "data/shadow_l2/heartbeat.json",
+  "lock": "data/shadow_l2/daemon.lock",
+  "model_dir": "data/shadow_l2/model"
+ },
+ "pass_fail": {
+  "evaluation_window": {
+   "start": "2026-12-19",
+   "max_days": 180,
+   "max_fills": 6000,
+   "stop_rule": "first of max_days settled forward climate dates or max_fills fills; fixed now, never extended"
+  },
+  "bar1": {
+   "metric": "delta multi-bracket log-loss, hybrid stack minus market microprice, at the entry anchors",
+   "rule": "date-clustered 95% CI upper bound < 0"
+  },
+  "bar2": {
+   "metric": "maker net P&L, 1 contract per order, held to settlement, maker fee 0",
+   "net_pnl_ci95_lower_gt": 0.0,
+   "psr0_min": 0.95,
+   "net_per_fill_min_dollars": 0.01
+  },
+  "realism": {
+   "fill_rate_reference": 0.53,
+   "fill_rate_tolerance_pp": 10.0,
+   "edge_per_fill_tolerance_dollars": 0.02,
+   "edge_reference": "1-minute candle strict trade-through simulator (sports.analysis.dev_stats.maker_fills) replayed on the shadow's own orders and days",
+   "on_fail": "Bar 2 is void"
+  },
+  "reporting": "DSR at the cumulative trial count (1,289 + M4 rows) under both variance readings, alongside the single-trial PSR; the taker flat rule reported as a secondary reference only"
+ }
+}

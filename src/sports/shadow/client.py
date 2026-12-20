@@ -1,7 +1,9 @@
 """Hard read-only market-data clients for the shadow daemon (paper mode only).
 
-* ``ReadOnlySession``: a ``requests.Session`` that refuses every method except GET/HEAD and every path
-  under ``/portfolio`` (orders, fills, positions). There is no order-placement code in this package.
+* ``ReadOnlySession``: a ``requests.Session`` that refuses every method except GET/HEAD, every account /
+  order path (``FORBIDDEN_PATH_FRAGMENTS``: /portfolio, /orders, batched, RFQ / quotes, API keys) and every
+  signed request (``KALSHI-ACCESS-*`` / ``Authorization`` headers), both in ``request`` and in ``send``.
+  There is no order-placement code in this package.
 * ``KalshiPublic``: public REST (no key): open markets of a series and the L2 order book
   ``/markets/{ticker}/orderbook``.
 * Optional authenticated WebSocket (``KALSHI_API_KEY_ID`` + ``KALSHI_PRIVATE_KEY_PATH``): used only when
@@ -30,7 +32,31 @@ PAPER_ONLY = True  # there is no live-order code path; tests assert this module 
 
 
 class LiveOrderRefused(RuntimeError):
-    """A non-read request (or a /portfolio path) was attempted in paper mode."""
+    """A non-read request, an account / order path, or a signed request was attempted in paper mode."""
+
+
+# Any URL path containing one of these fragments is refused whatever the method: account state
+# (/portfolio: balance, positions, fills, settlements), order entry / amend / cancel (/orders, /order,
+# batched, RFQ / quotes) and the authenticated API-key endpoints.
+FORBIDDEN_PATH_FRAGMENTS = ("/portfolio", "/orders", "/order/", "/batched", "/communications", "/rfqs",
+                            "/quotes", "/api_keys", "/fcm", "/structured_targets/positions")
+# Signed-request headers: their presence means a trading key is in use. Paper mode never signs.
+FORBIDDEN_HEADERS = ("KALSHI-ACCESS-KEY", "KALSHI-ACCESS-SIGNATURE", "KALSHI-ACCESS-TIMESTAMP", "Authorization")
+
+
+def refusal_reason(method: str, url: str, headers=None) -> str | None:
+    """Why a request must be refused in paper mode (None = allowed). Pure; used by every session."""
+    m = str(method).upper()
+    if m not in ReadOnlySession.ALLOWED:
+        return f"method {m} is not read-only"
+    u = str(url).split("?", 1)[0].lower()
+    for frag in FORBIDDEN_PATH_FRAGMENTS:
+        if frag in u or u.endswith(frag.rstrip("/")):
+            return f"path fragment {frag!r} is an account / order endpoint"
+    for h in headers or {}:
+        if str(h).lower() in {x.lower() for x in FORBIDDEN_HEADERS}:
+            return f"signed / authorised header {h!r} (no trading keys in paper mode)"
+    return None
 
 
 class ReadOnlySession(requests.Session):
@@ -39,14 +65,23 @@ class ReadOnlySession(requests.Session):
     def __init__(self):
         super().__init__()
         self.headers["User-Agent"] = USER_AGENT
+        self.trust_env = False  # no ~/.netrc credentials or env-injected auth ever reach a request
         self.log: list[tuple[str, str]] = []
 
     def request(self, method, url, *args, **kwargs):  # noqa: D401 - requests API
-        m = str(method).upper()
-        if m not in self.ALLOWED or "/portfolio" in str(url):
-            raise LiveOrderRefused(f"paper mode: refused {m} {url}")
-        self.log.append((m, str(url)))
+        hdrs = dict(self.headers)
+        hdrs.update(kwargs.get("headers") or {})
+        why = refusal_reason(method, url, hdrs)
+        if why:
+            raise LiveOrderRefused(f"paper mode: refused {str(method).upper()} {url}: {why}")
+        self.log.append((str(method).upper(), str(url)))
         return super().request(method, url, *args, **kwargs)
+
+    def send(self, request, **kwargs):  # second line of defence: prepared requests bypassing request()
+        why = refusal_reason(request.method, request.url, request.headers)
+        if why:
+            raise LiveOrderRefused(f"paper mode: refused {request.method} {request.url}: {why}")
+        return super().send(request, **kwargs)
 
 
 class KalshiPublic:

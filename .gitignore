@@ -58,3 +58,8 @@ data/
 
 # Library training artefacts
 catboost_info/
+
+# Milestone-4 live L2 maker shadow (store, log, heartbeat, lock, model artefacts; never committed)
+data/shadow_l2/
+data/shadow_l2.log
+data/shadow_l2.duckdb

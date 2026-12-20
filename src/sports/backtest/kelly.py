@@ -52,11 +52,14 @@ def shrink_baker_mchale(p: np.ndarray, mid: np.ndarray, var: np.ndarray) -> tupl
 
 
 def solve_event(p: np.ndarray, ask: np.ndarray, bid: np.ndarray, yes_ok: np.ndarray, no_ok: np.ndarray,
-                bankroll: float, cap: int) -> tuple[np.ndarray, np.ndarray, float]:
-    """Continuous joint log-optimal (YES, NO) sizes per bracket; returns (y, n, expected log growth)."""
+                bankroll: float, cap: int, fee_rate: float = FEE_RATE) -> tuple[np.ndarray, np.ndarray, float]:
+    """Continuous joint log-optimal (YES, NO) sizes per bracket; returns (y, n, expected log growth).
+
+    ``fee_rate`` defaults to the taker rate; a maker (fee 0) passes 0 with its resting prices as
+    ``ask`` (YES bid price paid) and ``bid`` (the YES price a NO bid sells at)."""
     K = len(p)
-    cy = ask + FEE_RATE * ask * (1 - ask)
-    cn = (1 - bid) + FEE_RATE * bid * (1 - bid)
+    cy = ask + fee_rate * ask * (1 - ask)
+    cn = (1 - bid) + fee_rate * bid * (1 - bid)
     ub_y = np.where(yes_ok, float(cap), 0.0)
     ub_n = np.where(no_ok, float(cap), 0.0)
     if not (ub_y.any() or ub_n.any()):
