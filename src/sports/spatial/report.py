@@ -55,7 +55,8 @@ def bars_table(v: dict) -> list[str]:
         elif c["id"] == "B5_worst_event":
             s = ci_usd(val, sign=False)
         else:
-            s = f"passed={val['passed']}, planted leaks caught={val['controls']}"
+            s = (f"main proofs passed = {val['main_proofs_passed']}; planted leaks caught on KPHL / KLAX rows = "
+                 + ", ".join(f"{k}: {v}" for k, v in val["controls"].items()))
         L.append(f"| {c['id']} | {c['rule']} | {s} | {'PASS' if c['pass'] else '**FAIL**'} |")
     L.append(f"| **all** | every bar must hold | | {'**PASS**' if v['all_pass'] else '**FAIL**'} |")
     return L
@@ -238,10 +239,11 @@ def render(r: dict) -> str:
           f"{', '.join(v['stack_train_stations'])} | identical = {v['aci_cross_check']['identical']} | "
           f"{v['oos_rows_predicted']:,} | {cov['common_evaluation_set']:,} of {cov['event_snapshots_in_window']:,} "
           f"event snapshots ({cov['climate_dates']} dates) |")
-    g = r.get("g1") or {}
-    if g:
+    for gname, g in (r.get("g1") or {}).get("runs", {}).items():
+        if not g:
+            continue
         w("")
-        w(f"G1 (B6): cutoff {g['cutoff']}, {g['trials']} perturbation trials, digest `{g['digest'][:16]}…` over "
+        w(f"G1 (B6, `{gname}`): cutoff {g['cutoff']}, {g['trials']} perturbation trials, digest `{g['digest'][:16]}…` over "
           f"{g['rows']:,} rows × {g['n_columns']} columns ({g['oos_rows']:,} KPHL / KLAX rows, "
           f"{len(g['oos_predictions_compared'])} prediction columns), future rows perturbed "
           + ", ".join(f"{k} {v:,}" for k, v in g["future_rows"].items()) + f"; passed = {g['passed']}. Planted leaks "

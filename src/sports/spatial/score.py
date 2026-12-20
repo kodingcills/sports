@@ -162,18 +162,40 @@ def verdict(prim: dict, b1: dict, g1: dict) -> dict:
         {"id": "B5_worst_event", "rule": "worst-case settlement loss of any event's final held position <= $3.00",
          "value": wc, "pass": (wc["est"] or 0.0) <= CAP + 1e-9},
         {"id": "B6_leakage", "rule": "G1 leakage proof on the OOS store passes, planted leaks caught",
-         "value": {"passed": g1.get("passed"), "digest": g1.get("digest"),
-                   "controls": {k: v.get("caught") for k, v in g1.get("planted_leak_controls", {}).items()}},
-         "pass": bool(g1.get("passed"))},
+         "value": g1, "pass": bool(g1.get("passed"))},
     ]
     return {"criteria": crit, "all_pass": all(c["pass"] for c in crit)}
+
+
+def g1_summary() -> dict:
+    """B6 from the two G1 runs on the dev + OOS store (``python -m sports.spatial.run g1 [--cutoff-hour 21]``).
+
+    Both main proofs (cutoffs 2026-06-19 23:00Z and 21:00Z: every point-in-time row after the cutoff randomised /
+    deleted, features and every model's predictions of every row bit-identical) must pass, and each planted leak
+    must be caught on the KPHL / KLAX rows alone at a cutoff where it can reach a KPHL / KLAX decision: the
+    1-h-early LAMP reader at 21:00Z (KPHL 17:00 EDT / KLAX 14:00 PDT anchors), the 6-h-early IFS reader at 19:00Z.
+    At the v1.2 cutoff 23:00Z the LAMP control is vacuous on KPHL / KLAX rows (their last anchor before it is
+    21:00Z, outside the 22:40Z-23:00Z leak window); it is recorded, not counted."""
+    runs = {}
+    for name in ("g1.json", "g1_h21.json"):
+        p = C.OOS_LOGS / name
+        runs[name] = json.loads(p.read_text()) if p.exists() else {}
+    a, b = runs["g1.json"], runs["g1_h21.json"]
+    ctl = b.get("planted_leak_controls", {})
+    main_ok = bool(a.get("trials")) and bool(b.get("trials"))  # assert_future_perturbation_invariant raises otherwise
+    leaks_ok = all(ctl.get(t, {}).get("caught") for t in ("lamp_hourly", "ifs_point"))
+    return {"passed": main_ok and leaks_ok, "main_proofs_passed": main_ok, "planted_leaks_caught_where_effective": leaks_ok,
+            "digest": a.get("digest"), "digest_h21": b.get("digest"),
+            "controls": {f"{t}@{v.get('cutoff')}": v.get("caught") for r in (a, b)
+                         for t, v in r.get("planted_leak_controls", {}).items()},
+            "runs": runs}
 
 
 def run(out_path: Path, B: int = 2000, log=print) -> dict:
     assert_unscored()
     spec = C.frozen()
     t0 = time.time()
-    g1 = json.loads((C.OOS_LOGS / "g1.json").read_text()) if (C.OOS_LOGS / "g1.json").exists() else {}
+    g1 = g1_summary()
     pred = json.loads((C.OOS_LOGS / "predict.json").read_text())
     frames, c1, info = load_frames()
     base = frames[C.S4_NAME]

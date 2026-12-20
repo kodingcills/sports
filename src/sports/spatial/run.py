@@ -393,6 +393,9 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="python -m sports.spatial.run")
     p.add_argument("cmd", choices=["frame", "predict", "g1"])
     p.add_argument("--trials", type=int, default=3)
+    p.add_argument("--cutoff-hour", type=int, default=G1_CUTOFF.hour,
+                   help="UTC hour of the G1 cutoff on 2026-06-19 (default 23, the v1.2 proof's; 21 is a KPHL 17:00 "
+                        "EDT / KLAX 14:00 PDT anchor, where a 1-h-early LAMP read can reach KPHL / KLAX decisions)")
     a = p.parse_args(argv)
     log = lambda *x: print(*x, flush=True)  # noqa: E731
     C.OOS_LOGS.mkdir(parents=True, exist_ok=True)
@@ -406,9 +409,11 @@ def main(argv: list[str] | None = None) -> int:
         else:
             st = combined_store(log)
             fs, agn, hfs = v12run.parse_spec(C.S4_SPEC)
-            res = spatial_leakage_proof(st, [(fs, agn, hfs)], trials=a.trials, log=log)
+            cut = G1_CUTOFF.replace(hour=a.cutoff_hour)
+            res = spatial_leakage_proof(st, [(fs, agn, hfs)], cutoff=cut, trials=a.trials, log=log)
             st.close()
-            (C.OOS_LOGS / "g1.json").write_text(json.dumps(res, indent=1, default=str) + "\n")
+            name = "g1.json" if a.cutoff_hour == G1_CUTOFF.hour else f"g1_h{a.cutoff_hour:02d}.json"
+            (C.OOS_LOGS / name).write_text(json.dumps(res, indent=1, default=str) + "\n")
     return 0
 
 
