@@ -252,6 +252,24 @@ def live_batches(markets: list[dict], max_candles: int = LIVE_BATCH_MAX_CANDLES)
     return out
 
 
+CROSSED_CLOSE = "invariant violated: yes_bid_close > yes_ask_close"
+
+
+def normalize_or_drop(c: dict, ticker: str, interval: int, dropped: dict) -> fees.NormalizedCandle | None:
+    """``fees.normalize_candle``, except that a candle whose archived close quotes are crossed (bid > ask) is
+    dropped and counted in ``dropped[ticker]`` instead of aborting the whole ingest. This is an exchange archive
+    defect (first seen 2026-12-20 in KXHIGHPHIL-26MAY13-B78.5, whose archived ``yes_ask`` is stuck at $0.10 for
+    the whole day while bids and trades reach $0.99); no development market has one, so development ingests are
+    unchanged. Every other invariant still raises."""
+    try:
+        return fees.normalize_candle(c, ticker, interval)
+    except ValueError as e:
+        if str(e) != CROSSED_CLOSE:
+            raise
+        dropped[ticker] = dropped.get(ticker, 0) + 1
+        return None
+
+
 def collect_candles(
     client: CachedClient, markets: list[dict], tiers: dict[str, set[str]], workers: int = 4
 ) -> tuple[list[KalshiCandle], dict[str, int]]:
@@ -259,15 +277,18 @@ def collect_candles(
     hist = [m for m in markets if "historical" in tiers[m["ticker"]]]
     live = [m for m in markets if "live" in tiers[m["ticker"]]]
     raw: list[fees.NormalizedCandle] = []
+    dropped: dict[str, int] = {}
     stats = {"historical_markets": len(hist), "live_markets": len(live),
              "both_tier_markets": sum(1 for m in markets if len(tiers[m["ticker"]]) == 2)}
     with cf.ThreadPoolExecutor(workers) as ex:
         for m, cs in zip(hist, ex.map(lambda m: _hist_candles(client, m), hist)):
-            raw += [fees.normalize_candle(c, m["ticker"], CANDLE_INTERVAL_MIN) for c in cs]
+            raw += [x for x in (normalize_or_drop(c, m["ticker"], CANDLE_INTERVAL_MIN, dropped) for c in cs) if x]
         batches = live_batches(live)
         for res in ex.map(lambda b: _live_batch(client, b), batches):
             for t, cs in res.items():
-                raw += [fees.normalize_candle(c, t, CANDLE_INTERVAL_MIN) for c in cs]
+                raw += [x for x in (normalize_or_drop(c, t, CANDLE_INTERVAL_MIN, dropped) for c in cs) if x]
+    stats["crossed_candles_dropped"] = sum(dropped.values())
+    stats["crossed_candle_markets"] = dict(sorted(dropped.items()))
     stats["raw_candles"] = len(raw)
     merged = fees.dedupe_candles(raw)  # raises CandleTierConflict on differing duplicates
     stats["merged_candles"] = len(merged)

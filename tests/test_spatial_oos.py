@@ -247,3 +247,22 @@ def test_lamp_parser_reads_spatial_stations_only_inside_the_scope():
     with unlock.scope():
         rows = I.parse_lamp(text, ("KLAX", "KPHL"))
     assert rows and {r["station_id"] for r in rows} == {"KPHL"} and rows[0]["tmp_f"] == 80.0
+
+
+def test_crossed_archived_candles_are_dropped_and_counted_not_fatal():
+    from sports.contracts import fees
+    from sports.ingest.kalshi import normalize_or_drop
+
+    ok = {"end_period_ts": 1778677200, "open_interest": "1", "volume": "1",
+          "price": {"close": "0.10", "high": "0.10", "low": "0.10", "mean": "0.10", "open": "0.10", "previous": None},
+          "yes_bid": {"close": "0.09", "high": "0.09", "low": "0.09", "open": "0.09"},
+          "yes_ask": {"close": "0.10", "high": "0.10", "low": "0.10", "open": "0.10"}}
+    crossed = {**ok, "yes_bid": {"close": "0.11", "high": "0.11", "low": "0.11", "open": "0.11"}}
+    dropped: dict = {}
+    assert normalize_or_drop(ok, "KXHIGHNY-26MAY13-B78.5", 60, dropped) is not None and dropped == {}
+    assert normalize_or_drop(crossed, "KXHIGHNY-26MAY13-B78.5", 60, dropped) is None
+    assert dropped == {"KXHIGHNY-26MAY13-B78.5": 1}
+    with pytest.raises(ValueError):  # the contract check itself is unchanged
+        fees.normalize_candle(crossed, "KXHIGHNY-26MAY13-B78.5", 60)
+    with pytest.raises(ValueError):  # any other defect still aborts
+        normalize_or_drop({**ok, "volume_fp": "1"}, "KXHIGHNY-26MAY13-B78.5", 60, dropped)
