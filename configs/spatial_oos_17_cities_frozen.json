@@ -1,0 +1,106 @@
+{
+ "name": "One-shot spatial (and temporal) out-of-sample test of the city-agnostic M3 + Component A challenger on 17 unseen Kalshi high-temperature cities",
+ "status": "FROZEN, NOT RUN. No Kalshi price, candle or settlement result and no weather / CLI byte of the 17 cities has been downloaded, ingested, featurised, predicted or scored by any branch.",
+ "frozen": "2026-12-20, on branch spatial-oos-17-cities (base fe189ad = origin/prod-m3-comp-a-shadow, plus the merge of origin/spatial-oos-phl-lax 72f0abe)",
+ "human_spec": "research/specs/oos_17_cities_spec.md",
+ "read_before_freeze": [
+  "Kalshi GET /series (category Climate and Weather): tickers, titles, settlement sources, fee_type / fee_multiplier",
+  "Kalshi GET /markets and /historical/markets listings of the candidate KXHIGHT* series: only event dates, market counts and traded volume were computed (no price, candle or result field was examined)",
+  "Kalshi GET /historical/markets/KXHIGHNY-26OCT22-B67.5/candlesticks and /markets/KXHIGHNY-26DEC21-T40/orderbook (development city): rate-limit headers only",
+  "NWS api.weather.gov/stations/{ICAO} and IEM {state}_ASOS network metadata: coordinates, elevations, time zones"
+ ],
+ "targets": {
+  "series_station": {
+   "KXHIGHTLV": "KLAS", "KXHIGHTSAN": "KSAN", "KXHIGHTATL": "KATL", "KXHIGHTHOU": "KHOU", "KXHIGHTPHX": "KPHX",
+   "KXHIGHTNOLA": "KMSY", "KXHIGHTSDF": "KSDF", "KXHIGHTSEA": "KSEA", "KXHIGHTBOS": "KBOS", "KXHIGHTOKC": "KOKC",
+   "KXHIGHTDAL": "KDFW", "KXHIGHTDC": "KDCA", "KXHIGHTSATX": "KSAT", "KXHIGHTTTN": "KTTN", "KXHIGHTMIN": "KMSP",
+   "KXHIGHTSFO": "KSFO", "KXHIGHTEWR": "KEWR"
+  },
+  "excluded_series": {
+   "development": ["KXHIGHNY", "KXHIGHCHI", "KXHIGHMIA", "KXHIGHAUS", "KXHIGHDEN"],
+   "consumed_spatial_oos": ["KXHIGHPHIL", "KXHIGHLAX"],
+   "illiquid_or_inactive": {"KXHIGHTORL": "listed 2026-12-16; 3 events in the window (median event volume $450)", "KXHIGHTMEM": "no market listed", "KXHIGHTKSAN": "no market listed", "KXHIGHHOU": "legacy, last event 2025-01-28", "KXHIGHOU": "no market listed", "KXHIGHTEMPDEN": "no market listed"}
+  },
+  "scored_climate_dates": ["2026-08-21", "2026-12-18"],
+  "weather_ingest_climate_dates": ["2026-07-15", "2026-12-18"],
+  "kalshi_ingest_climate_dates": ["2026-08-21", "2026-12-18"],
+  "date_rationale": "the only window in which all 17 series trade (KXHIGHTSAN / KXHIGHTSDF / KXHIGHTTTN / KXHIGHTEWR were listed 2026-08-19 .. 2026-08-28) and the window the frozen production artifact was built for: every model input was fitted on development climate dates <= 2026-08-19, so no refit and no contemporaneous development label exists. The same dates are the consumed temporal holdout of the five development cities, whose rows are never read here."
+ },
+ "candidate": {
+  "probabilities": {
+   "model": "m3_agn_hybrid_stack (v1.2 step d1_m3_agn), column p_hybrid_stack",
+   "model_config_sha256": "c2ff85cef0b9198cd3a3fbfec3c4f021d99b8656a7a574c3b3440a7a3b2c1ecc",
+   "artifact": "the live challenger's frozen artifact data/shadow_l2_m3_compA/model/ (copied read-only, never written)",
+   "artifact_sha256": {
+    "train.parquet": "eafc5d247daf5c46bbc6f942d5c452e4865b90120fa28b6867a2577b01e9f4b8",
+    "stack.pkl": "b36bbe977f18da675c5c4f999d570b2c165db78a4c4f1e5afd111d5ff04e712d"
+   },
+   "artifact_facts": {"frozen_block_start": "2026-08-21", "train_end": "2026-08-19", "train_rows": 72816, "train_events": 12136, "stack_train_events": 9904, "aci_tau": 1.040765369168565, "frame_sha256": "cf92590c7de208245e5a25b443abf623141873dca751781f6ba9b77ca7b3216c"},
+   "inference": "sports.shadow.agn_runtime.LiveAgnStack: base models (EMOS+, LightGBM, CatBoost, MLX net, Hurdle-BQN) refitted once from train.parquet with their frozen seeds, Hurdle-BQN tempered with the frozen ACI tau, frozen stack weights; no refit, no ACI update, no recalibration on any out-of-sample row",
+   "features": "sports.shadow.agn_runtime.agn_features: arena3.load_features3 (M3) + v11.features.build_v11_raw / derive, fixed 06 / 10 / 14 / 17 local anchors, 25-min observation lag spine; city-agnostic: no city id, no station categorical, no EMOS+ city intercepts; static station descriptors from the rule in station_descriptors",
+   "not_inputs": "hourly LAMP archive and ECMWF IFS (v1.2 groups), AFD and NBM qmd (v1.1 afd / ens groups) are not read by m3+agn and are not ingested"
+  },
+  "execution": {
+   "mode": "component_A",
+   "amm": {"gamma": 0.02, "half_spread_base": 0.01, "half_spread_var": 0.04, "min_edge": 0.02, "improve_ticks": 1, "max_depth_ticks": 3, "prob_floor": 1e-06, "logit_clip": 30.0, "order_size": 1, "max_bracket_contracts": 3, "max_event_loss_cents": 300, "portfolio_cap_cents": 1200, "two_sided": true, "use_jacobian": true, "use_simplex_skew": false, "use_router": false},
+   "books": "one Component A book per city (series); the $12.00 date cap applies within a book and never binds (one event per city-date). Secondary diagnostic only: all 17 cities in one book with the literal $12.00 date cap",
+   "anchors_local": [6, 10, 14],
+   "fill_model": "sports.v2.backtest.simulate + fill_extremes(tox=None): 60-minute rest, strict trade-through on 1-minute prints (touch never fills), prints in candles ending :52-:56 ignored, maker fee 0, held to settlement",
+   "taker": "flat 1 contract per market snapshot: buy YES at the ask if p - ask >= 0.02, else buy NO at (1 - bid) if bid - p >= 0.02; fresh quote required; whole-cent Kalshi taker fee ceil(0.07 P (1 - P)); anchors 06 / 10 / 14; held to settlement (v11.score.taker)",
+   "dummy": "zero-weather maker: p_j = (yes_bid_j + yes_ask_j) / 2 where bracket j has a two-sided fresh quote, else p_market_j; normalised; executed by the identical Component A book per city with the same caps, anchors and fill model"
+  }
+ },
+ "station_descriptors": {
+  "rule": "lat / lon: NWS api.weather.gov observing-site point; elev_m: IEM {state}_ASOS network metadata; water body: the nearest large saline body (ocean, saline bay or estuary) or Great Lake / large lake that drives a sea / bay / lake breeze, open water preferred over rivers and inner harbours (the KNYC / KLAX / KPHL convention); distance = great-circle distance from the site to the named shore point (rounded to 1 km below 100 km, 10 km above); bearing = initial great-circle bearing to that point (rounded to 5 deg), NaN when the distance exceeds 250 km (farthest development station with a bearing: KAUS 240 km)",
+  "stations": {
+   "KLAS": {"lat": 36.0719, "lon": -115.1634, "elev_m": 663.0, "water_bearing_deg": null, "water_dist_km": 380.0, "water": "Pacific, Santa Monica Bay shore (34.000, -118.500)"},
+   "KSAN": {"lat": 32.7336, "lon": -117.1831, "elev_m": 9.0, "water_bearing_deg": 285.0, "water_dist_km": 7.0, "water": "Pacific, Ocean Beach shore (32.749, -117.253)"},
+   "KATL": {"lat": 33.6403, "lon": -84.4269, "elev_m": 315.0, "water_bearing_deg": null, "water_dist_km": 380.0, "water": "Atlantic, Tybee Island (32.000, -80.850)"},
+   "KHOU": {"lat": 29.6375, "lon": -95.2825, "elev_m": 14.0, "water_bearing_deg": 85.0, "water_dist_km": 27.0, "water": "Galveston Bay, La Porte shore (29.660, -95.010)"},
+   "KPHX": {"lat": 33.4278, "lon": -112.0035, "elev_m": 337.0, "water_bearing_deg": null, "water_dist_km": 280.0, "water": "Gulf of California, Puerto Penasco (31.317, -113.537)"},
+   "KMSY": {"lat": 29.9928, "lon": -90.2508, "elev_m": 0.0, "water_bearing_deg": 355.0, "water_dist_km": 5.0, "water": "Lake Pontchartrain, Kenner south shore (30.035, -90.255)"},
+   "KSDF": {"lat": 38.1741, "lon": -85.7365, "elev_m": 146.0, "water_bearing_deg": null, "water_dist_km": 410.0, "water": "Lake Michigan, Michigan City (41.720, -86.900)"},
+   "KSEA": {"lat": 47.4447, "lon": -122.3136, "elev_m": 137.0, "water_bearing_deg": 270.0, "water_dist_km": 3.0, "water": "Puget Sound, Normandy Park shore (47.444, -122.352)"},
+   "KBOS": {"lat": 42.3606, "lon": -71.0106, "elev_m": 9.0, "water_bearing_deg": 70.0, "water_dist_km": 4.0, "water": "Massachusetts Bay, Winthrop Beach (42.373, -70.966)"},
+   "KOKC": {"lat": 35.3886, "lon": -97.6003, "elev_m": 397.0, "water_bearing_deg": null, "water_dist_km": 700.0, "water": "Gulf of Mexico, Galveston Bay (29.550, -94.950)"},
+   "KDFW": {"lat": 32.8974, "lon": -97.022, "elev_m": 182.0, "water_bearing_deg": null, "water_dist_km": 420.0, "water": "Gulf of Mexico, Galveston Bay (29.550, -94.950)"},
+   "KDCA": {"lat": 38.8483, "lon": -77.0342, "elev_m": 20.0, "water_bearing_deg": 110.0, "water_dist_km": 47.0, "water": "Chesapeake Bay, Chesapeake Beach (38.690, -76.533)"},
+   "KSAT": {"lat": 29.5328, "lon": -98.4636, "elev_m": 236.0, "water_bearing_deg": 140.0, "water_dist_km": 210.0, "water": "Copano Bay (28.120, -97.030)"},
+   "KTTN": {"lat": 40.2764, "lon": -74.8164, "elev_m": 65.0, "water_bearing_deg": 65.0, "water_dist_km": 51.0, "water": "Raritan Bay, South Amboy (40.485, -74.280)"},
+   "KMSP": {"lat": 44.8831, "lon": -93.2289, "elev_m": 265.0, "water_bearing_deg": 20.0, "water_dist_km": 230.0, "water": "Lake Superior, Duluth (46.780, -92.100)"},
+   "KSFO": {"lat": 37.6196, "lon": -122.3656, "elev_m": 5.0, "water_bearing_deg": 280.0, "water_dist_km": 12.0, "water": "Pacific, Sharp Park / Pacifica (37.635, -122.495)"},
+   "KEWR": {"lat": 40.6825, "lon": -74.1694, "elev_m": 2.0, "water_bearing_deg": 170.0, "water_dist_km": 16.0, "water": "Lower New York Bay, Great Kills (40.540, -74.130)"}
+  }
+ },
+ "regimes": {
+  "rule": "Coastal: descriptor water body <= 30 km; Mountain / desert West: west of 105 W and not coastal; Inland: every other station",
+  "Coastal": ["KSAN", "KHOU", "KMSY", "KSEA", "KBOS", "KSFO", "KEWR"],
+  "Mountain": ["KLAS", "KPHX"],
+  "Inland": ["KATL", "KSDF", "KOKC", "KDFW", "KDCA", "KSAT", "KTTN", "KMSP"],
+  "Pacific_coastal_subgroup": ["KSAN", "KSFO", "KSEA"],
+  "Atlantic_Gulf_coastal_subgroup": ["KHOU", "KMSY", "KBOS", "KEWR"]
+ },
+ "evaluation_set": "event snapshots of the scored window whose event passes the frozen oracle rule (Kalshi result agrees with the first final NWS CLI: AUTO_PASS statuses), with a label, market coverage, a d1 prediction for every bracket and exactly one winning bracket (arena_score.eval_frame)",
+ "bootstrap": "circular moving-block over the ordered scored climate dates (all cities pooled per date), block 7 days, B = 2,000, seed 20261220; one index matrix for every row, slice and paired statistic",
+ "pass_bar": {
+  "verdict_rule": "PASS iff B1, B2, B3 and the leakage gate L all pass. B4, B5 and B6 are pre-registered decompositions: each reports its hypothesis as CONFIRMED / NOT CONFIRMED and none of them changes the verdict.",
+  "criteria": [
+   {"id": "B1_log_loss", "rule": "pooled event delta log-loss (d1 hybrid stack minus Kalshi market microprice p_market), all four anchors 06 / 10 / 14 / 17, 95% CI upper bound < 0"},
+   {"id": "B2_taker", "rule": "flat 1-contract taker (d1 probabilities, theta 2c, ask / bid crossing = half-spread paid, whole-cent taker fee, anchors 06 / 10 / 14): net P&L 95% CI lower bound > 0 and ROI = net / (cost + fees) > 0"},
+   {"id": "B3_maker", "rule": "d1 + Component A passive maker (per-city books, anchors 06 / 10 / 14): net P&L 95% CI lower bound > 0 and worst-case settlement loss of every event's final held position <= $3.00"},
+   {"id": "L_leakage", "rule": "artifact sha256 equal to the frozen values; artifact training stations = the five development stations and train_end <= 2026-08-19; the out-of-sample store holds only the 17 stations / series; no fit, calibration or update reads an out-of-sample row; future-perturbation proof (G1) on the out-of-sample store passes at two cutoffs (2026-11-10 20:00Z and 2026-11-10 22:00Z) with features and predictions of every snapshot at or before the cutoff bit-identical, and both planted leaks (ASOS observations read 1 h early, NWP read 6 h early) are caught; two independent base-model fits give bit-identical out-of-sample predictions"},
+   {"id": "B4_regimes", "rule": "per-regime (Coastal / Inland / Mountain, plus the Pacific and Atlantic-Gulf coastal subgroups) and per-city tables: N dates, N event snapshots, event delta LL [95% CI], taker P&L [CI] and ROI, maker P&L [CI] and ROI, adverse selection per fill, fills, worst event loss, dummy P&L. H4 (coastal weakness is systematic): the Coastal minus Inland difference of event delta LL has 95% CI lower bound > 0; H4b (Pacific marine-layer weakness): the Pacific coastal subgroup's event delta LL 95% CI upper bound >= 0"},
+   {"id": "B5_dummy_ablation", "rule": "zero-weather mid + Component A maker on the same tape, same books, caps, anchors and fill model. H5 (forecasting alpha beyond spread capture): paired (d1 + A) minus (mid + A) net P&L 95% CI lower bound > 0"},
+   {"id": "B6_time_of_day", "rule": "per anchor 06:00 / 10:00 / 14:00 local: d1 + A P&L [CI], fills, net c / fill, adverse selection per fill [CI], fill rate; taker P&L; dummy P&L. H6 (14:00 toxicity cliff): d1 + A adverse selection per fill at 14:00 minus 06:00 and 14:00 minus 10:00 both have 95% CI lower bound > 0"}
+  ]
+ },
+ "secondary_rows": ["d1 simple maker (M3 join-the-touch rule, v2 simulate components none)", "d1 + A in one shared 17-city book with the literal $12.00 date cap (order-dependent; diagnostic only)", "taker at all four anchors", "middle-zone 20-80c per-market delta LL", "calibration slopes", "price zones", "capital: total stake, peak stake per climate date, ROI"],
+ "infrastructure_allowed": [
+  "station / series registry entries and descriptors for the 17 cities, resolvable only inside sports.spatial.unlock.scope17()",
+  "guard unlock scope admitting exactly the 17 stations / series inside scope17() (re-hashes this file)",
+  "Kalshi candle request rate configurable (run at <= 2.0 calls/s, 100 tokens/s, so the two live shadow daemons keep their share of the 200 token/s bucket) and a Kalshi climate-date floor for the ingest; no change to any parsed value",
+  "isolated storage under data/spatial_oos17/; read-only copy of the frozen artifact; ledger"
+ ],
+ "one_shot": "Scored exactly once; the result is appended to data/spatial_oos17/spatial_oos17_ledger.json and to the root checkout's data/spatial_oos17_ledger.json, and scoring refuses to run again while either entry exists. Any bar failure is final for this candidate on these cities: no re-tuning and no re-run.",
+ "trials": {"before": 1370, "this_test": 1, "after": 1371}
+}
