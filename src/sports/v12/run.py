@@ -76,7 +76,7 @@ def filtered_dev_store(base: duckdb.DuckDBPyConnection) -> duckdb.DuckDBPyConnec
         if t in ("model_predictions", "scorecard_runs"):
             where.append("FALSE")
         q = f"SELECT * FROM {t}" + (" WHERE " + " AND ".join(where) if where else "")
-        arrow = base.execute(q, args).fetch_arrow_table()
+        arrow = base.execute(q, args).to_arrow_table()
         dst.register("_src", arrow)
         dst.execute(f"CREATE TABLE {t} AS SELECT * FROM _src")
         dst.unregister("_src")

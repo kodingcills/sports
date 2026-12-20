@@ -110,6 +110,12 @@ def test_parse_lamp_keeps_only_dev_stations_and_dev_dates():
     assert d["valid_ts"].min() == pd.Timestamp("2026-08-21 00:00")  # forecast hours after a 08-20 cycle are fine
 
 
+def test_parse_lamp_missing_sentinel_is_nan():
+    b = _bulletin("KMIA", dt.date(2026, 8, 1)).replace(" TMP  70", " TMP 999", 1)
+    rows = I.parse_lamp(b.encode())
+    assert np.isnan(rows[0]["tmp_f"]) and rows[1]["tmp_f"] == 71
+
+
 def test_parse_lamp_rejects_misaligned_hours():
     bad = _bulletin("KNYC", dt.date(2026, 8, 1)).replace(" UTC  13 14", " UTC  14 15")
     with pytest.raises(ValueError):

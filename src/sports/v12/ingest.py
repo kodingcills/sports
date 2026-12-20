@@ -12,7 +12,9 @@ hours 10..23 and 00 (06/10/14/17 local civil time at the five stations), so cycl
 08..23 (``LAMP_CYCLES``). Each bulletin header (``KNYC   GFS LAMP GUIDANCE   7/01/2025  1230 UTC``) is
 matched only for the five station ids; every other station is skipped unparsed. A bulletin dated before
 ``DATA_FIRST`` or after ``DEV_END`` (the August 2026 file also holds 21-31 August) is dropped at the header.
-Kept per station, cycle and valid hour: TMP, DPT (F), CLD (CL/FW/SC/BK/OV), CIG category (1..8).
+Kept per station, cycle and valid hour: TMP, DPT (F), CLD (CL/FW/SC/BK/OV), CIG category (1..8); the
+bulletin's missing-value sentinel 999 becomes NULL (``clean_lamp_store`` applies the same rule to a store
+written before the rule existed).
 ``available_at_ts = cycle + 10 min`` (``guard.LAMP_LAG_S``; the bulletin is on the server at HH:36Z).
 
 IFS (verified 2026-12-20): objects ``<YYYYMMDD>/<CC>z/ifs/0p25/oper/<YYYYMMDD><CC>0000-<S>h-oper-fc.{index,grib2}``.
@@ -151,6 +153,17 @@ def months(start: dt.date, end: dt.date) -> list[str]:
     return out
 
 
+LAMP_MISSING = 999.0  # bulletin sentinel for a missing value (seen in TMP)
+
+
+def _num(x: str) -> float:
+    try:
+        v = float(x)
+    except ValueError:
+        return np.nan
+    return np.nan if abs(v) >= LAMP_MISSING else v
+
+
 def _cells(line: str, n: int) -> list[str]:
     return [line[5 + 3 * i: 8 + 3 * i].strip() for i in range(n)]
 
@@ -180,17 +193,23 @@ def parse_lamp(text: bytes) -> list[dict]:
             if int(hours[i]) != v.hour:
                 raise ValueError(f"{st} {cyc}: UTC column {i} = {hours[i]} != {v.hour}")
 
-            def num(x):
-                try:
-                    return float(x)
-                except ValueError:
-                    return np.nan
 
-            rows.append({"station_id": st, "cycle_ts": cyc, "valid_ts": v, "tmp_f": num(vals["TMP"][i]),
-                         "dpt_f": num(vals["DPT"][i]), "cld_frac": CLD_FRAC.get(vals["CLD"][i], np.nan),
-                         "cig_cat": num(vals["CIG"][i]),
+            rows.append({"station_id": st, "cycle_ts": cyc, "valid_ts": v, "tmp_f": _num(vals["TMP"][i]),
+                         "dpt_f": _num(vals["DPT"][i]), "cld_frac": CLD_FRAC.get(vals["CLD"][i], np.nan),
+                         "cig_cat": _num(vals["CIG"][i]),
                          "available_at_ts": cyc + dt.timedelta(seconds=guard.LAMP_LAG_S)})
     return rows
+
+
+def clean_lamp_store(store: Path = LAMP_STORE) -> dict:
+    """Apply the 999 missing-value rule of ``_num`` to an existing store (idempotent)."""
+    con = duckdb.connect(str(guard.assert_path(store)))
+    n = {}
+    for c in ("tmp_f", "dpt_f", "cig_cat"):
+        n[c] = int(con.execute(f"SELECT count(*) FROM lamp_hourly WHERE abs({c}) >= ?", [LAMP_MISSING]).fetchone()[0])
+        con.execute(f"UPDATE lamp_hourly SET {c} = NULL WHERE abs({c}) >= ?", [LAMP_MISSING])
+    con.close()
+    return n
 
 
 def ingest_lamp(store: Path = LAMP_STORE, start: dt.date = guard.DATA_FIRST, end: dt.date = guard.DEV_END,
@@ -453,7 +472,7 @@ def main(argv: list[str] | None = None) -> int:
     import argparse
 
     p = argparse.ArgumentParser(prog="python -m sports.v12.ingest")
-    p.add_argument("what", choices=["lamp", "ifs", "verify"])
+    p.add_argument("what", choices=["lamp", "ifs", "verify", "clean-lamp"])
     p.add_argument("--workers", type=int, default=None)
     a = p.parse_args(argv)
     log = lambda *x: print(*x, flush=True)  # noqa: E731
@@ -463,6 +482,8 @@ def main(argv: list[str] | None = None) -> int:
         res = ingest_lamp(workers=a.workers or 2, log=log)
     elif a.what == "ifs":
         res = ingest_ifs(workers=a.workers or 10, log=log)
+    elif a.what == "clean-lamp":
+        res = clean_lamp_store()
     else:
         res = verify_mirror()
     log(json.dumps(res, indent=1, default=str)[:4000])
