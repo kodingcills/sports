@@ -656,12 +656,15 @@ class DefensivePullFeed:
         self.errors = collections.Counter()
         self.cycles = 0
         self._primed: set = set()
+        self._delivered: dict = {}   # (source, station, obs_ts) already delivered (insertion-ordered, bounded)
+        self._newest: dict = {}      # (source, station) -> newest obs_ts delivered
 
     # -- processing (used by the pollers and by offline replay)
     def ingest(self, results: Iterable[FetchResult]) -> list[PullSignal]:
-        """Feed fetch results through the detector. Reports in a source's first successful response for a key are
-        backlog (already published before polling began): they update state, are logged with ``backlog``, and
-        their age is not a delivery latency."""
+        """Feed fetch results through the detector. A report a source already delivered is dropped (AWC returns its
+        whole window on every changed response). Reports in a source's first successful response for a key, and
+        reports older than the newest one that source already delivered for the station, are backlog: they update
+        state and are logged with ``backlog``, and their age is not a delivery latency."""
         out = []
         for r in results:
             self.logger.fetch(self.clock(), r)
@@ -671,9 +674,19 @@ class DefensivePullFeed:
             if r.ok and r.changed:
                 self._primed.add((r.source, r.key))
             for o in sorted(r.obs, key=lambda x: x.obs_ts):
+                sk = (o.source, o.station, o.obs_ts)
+                if sk in self._delivered:
+                    continue
+                self._delivered[sk] = None
+                if len(self._delivered) > 50_000:
+                    for kk in list(self._delivered)[:25_000]:
+                        self._delivered.pop(kk, None)
+                newest = self._newest.get((o.source, o.station))
+                late = newest is not None and o.obs_ts < newest
+                self._newest[(o.source, o.station)] = o.obs_ts if newest is None else max(newest, o.obs_ts)
                 first = (o.station, o.obs_ts) not in self.detector.seen
                 sigs = self.detector.observe(o)
-                self.logger.obs(o, first, backlog)
+                self.logger.obs(o, first, backlog or late)
                 for s in sigs:
                     self.policy.on_signal(s)
                     self.logger.signal(s)

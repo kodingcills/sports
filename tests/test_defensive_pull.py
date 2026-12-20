@@ -291,6 +291,22 @@ def test_feed_marks_first_response_as_backlog_and_logs_to_duckdb():
     assert feed.policy.is_pulled("KXHIGHCHI-26JUL15", second[0].received_ts)
 
 
+def test_repeated_window_responses_are_not_fresh_deliveries():
+    """AWC returns its whole window on every changed response: only the genuinely new report is a delivery."""
+    det = detector()
+    feed = dp.DefensivePullFeed(["KMDW"], [], det, clock=lambda: T0)
+    a, b = obs(ts=T0, lag_s=60.0), obs(ts=T0 + dt.timedelta(hours=1), lag_s=170.0)
+    feed.ingest([dp.FetchResult("awc", "k", 200, True, True, 0.0, None, [a])])
+    feed.ingest([dp.FetchResult("awc", "k", 200, True, True, 0.0, None, [a, b])])
+    old = obs(ts=T0 - dt.timedelta(hours=1), lag_s=3700.0)
+    feed.ingest([dp.FetchResult("awc", "k", 200, True, True, 0.0, None, [old, a, b])])
+    con = duckdb.connect(":memory:")
+    feed.logger.flush(con)
+    rows = con.execute("SELECT obs_ts, backlog FROM dp_obs ORDER BY obs_ts").fetchall()
+    assert [r[1] for r in rows] == [True, True, False]  # old (late), a (priming), b (fresh)
+    assert len(rows) == 3
+
+
 def test_feed_survives_a_crashing_source_and_stops_cleanly():
     class Boom:
         name = "boom"
