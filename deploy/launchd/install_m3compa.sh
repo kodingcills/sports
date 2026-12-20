@@ -3,7 +3,7 @@
 #   deploy/launchd/install_m3compa.sh <worktree> <main checkout data dir>
 set -eu
 WORKTREE=$(cd "${1:?worktree path}" && pwd)
-DATA_ROOT=$(cd "${2:?data root (the main checkout's data/)}" && pwd)
+DATA_ROOT=$(cd "${2:?data root: the main checkout data dir}" && pwd)
 LABEL=com.sports.shadow.m3compa
 PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
 DOMAIN="gui/$(id -u)"
