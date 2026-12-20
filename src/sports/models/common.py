@@ -23,11 +23,16 @@ def event_codes(df: pd.DataFrame) -> np.ndarray:
 
 
 def simplex_normalize(p: np.ndarray, codes: np.ndarray) -> np.ndarray:
-    """p_i / sum_{j in event} p_j (rows of an event sum to 1); NaN stays NaN for the whole event."""
+    """p_i / sum_{j in event} p_j (rows of an event sum to 1); NaN stays NaN for the whole event.
+
+    A non-finite input (NaN or +inf; -inf is floored like any negative) or a total that overflows makes the
+    whole event NaN: it has no normalisation, and +inf used to leak out as an ``inf`` "probability"."""
     p = np.maximum(np.asarray(p, dtype="float64"), P_FLOOR)
-    tot = np.bincount(codes, weights=np.nan_to_num(p, nan=0.0), minlength=codes.max() + 1 if len(codes) else 0)
-    bad = np.bincount(codes, weights=np.isnan(p).astype(float), minlength=len(tot)) > 0
-    out = p / tot[codes]
+    nonfinite = ~np.isfinite(p)
+    tot = np.bincount(codes, weights=np.where(nonfinite, 0.0, p), minlength=codes.max() + 1 if len(codes) else 0)
+    bad = (np.bincount(codes, weights=nonfinite.astype(float), minlength=len(tot)) > 0) | ~np.isfinite(tot)
+    with np.errstate(invalid="ignore"):  # inf / inf in a bad event; overwritten with NaN below
+        out = p / tot[codes]
     out[bad[codes]] = np.nan
     return out
 

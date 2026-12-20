@@ -140,7 +140,16 @@ class MakerSimulator:
     def step(self, book: Book, p_yes: float | None, nwp_drops: list[dt.datetime] = ()) -> list[dict]:
         ts, out = book.ts, []
         adverse = in_adverse_window(ts, list(nwp_drops))
-        # 1. fills: a resting bid fills only if the opposite side now crosses it
+        # 1. mandatory adverse-selection switch first: inside the window a quote is cancelled, never filled
+        #    (a book observed at :51-:56 cannot fill a quote that is pulled from :51:00)
+        if adverse:
+            for key in [k for k in self.quotes if k[0] == book.ticker]:
+                q = self.quotes.pop(key)
+                out.append({"ts": ts, "ticker": q.ticker, "action": "cancel", "side": q.side, "price": q.price,
+                            "qty": q.qty, "reason": "adverse-selection window (ASOS :51-:56 or NWP drop)"})
+            self.events += out
+            return out
+        # 2. fills: a resting bid fills only if the opposite side now crosses it
         for key in [k for k in self.quotes if k[0] == book.ticker]:
             q = self.quotes[key]
             ask = book.best_yes_ask() if q.side == "yes" else (ONE - book.best_yes_bid() if book.best_yes_bid() else None)
@@ -148,13 +157,8 @@ class MakerSimulator:
                 out.append({"ts": ts, "ticker": q.ticker, "action": "fill", "side": q.side, "price": q.price,
                             "qty": q.qty, "reason": "opposite side crossed the resting price"})
                 del self.quotes[key]
-        # 2. mandatory adverse-selection switch
-        if adverse:
-            for key in [k for k in self.quotes if k[0] == book.ticker]:
-                q = self.quotes.pop(key)
-                out.append({"ts": ts, "ticker": q.ticker, "action": "cancel", "side": q.side, "price": q.price,
-                            "qty": q.qty, "reason": "adverse-selection window (ASOS :51-:56 or NWP drop)"})
-        elif p_yes is not None:
+        # 3. passive quoting
+        if p_yes is not None:
             fair = Decimal(str(round(p_yes, 4)))
             for side, target in (("yes", fair - self.edge), ("no", (ONE - fair) - self.edge)):
                 px = (target / CENT).to_integral_value(ROUND_FLOOR) * CENT

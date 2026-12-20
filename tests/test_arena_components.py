@@ -92,6 +92,18 @@ def test_simplex_normalize_and_bracket_outcome():
     assert y.iloc[0] == 0 and y.iloc[1] == 1 and np.isnan(y.iloc[2])
 
 
+def test_simplex_normalize_non_finite_inputs_give_a_nan_event():
+    """Regression: +inf used to come out as an `inf` probability next to denormals, and finite inputs whose
+    total overflows as silent zeros. Both events now have no normalisation (NaN); finite events are unchanged."""
+    c = np.array([0, 0, 0, 1, 1, 2, 2, 2])
+    p = simplex_normalize(np.array([0.2, np.inf, 0.3, 0.5, 0.5, 1e308, 1e308, 0.5]), c)
+    assert np.isnan(p[:3]).all() and np.isnan(p[5:]).all()
+    assert np.array_equal(p[3:5], [0.5, 0.5])
+    q = np.array([0.1, 0.7, 0.0, -1.0, 2e-7])
+    assert np.array_equal(simplex_normalize(q, np.zeros(5, dtype=int)),
+                          np.maximum(q, 1e-6) / np.maximum(q, 1e-6).sum())  # -inf..0 floored as before
+
+
 def test_arena_fold_grid_is_contiguous_and_stack_is_aligned():
     f = ArenaFolds(dt.date(2025, 12, 19), dt.date(2026, 12, 18), warmup_days=60, meta_warmup_days=42)
     b = f.blocks()
