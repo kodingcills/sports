@@ -8,7 +8,7 @@ A forward-only paper A/B against the running M4 maker shadow (baseline). Frozen 
 | Probabilities | frozen M3 hybrid stack | Challenger v1.2 step `d1_m3_agn` (`m3+agn`: no city id, no station categorical, no EMOS+ city intercepts, station descriptors added). Hourly LAMP and ECMWF IFS are **not** inputs |
 | Execution | join-the-touch maker, theta 0.02 | Component A logit AMM, B and C off, as pre-registered for release candidate v1.2-a |
 | Risk | none | $3.00 worst-case loss per event, 3 contracts per bracket side, $12.00 per climate date (Z3-proven `amm.fits_caps`), checked again after every paper fill |
-| Universe, anchors, pull window, fill rule, rest, polling | frozen M4 values | identical (checked against the baseline config's file hash and contents at load) |
+| Universe, anchors, pull window, fill rule, rest, polling | frozen M4 values | identical (checked against the baseline config's file hash and contents at load), except the request pace: 4 req/s vs 6, so the two daemons together stay near 10 req/s on their shared IP |
 | Store | `data/shadow_l2/` | `data/shadow_l2_m3_compA/` only; the baseline's directory is refused by path |
 
 ## Model artifact (development data only)
@@ -35,7 +35,7 @@ under `shadow_l2_m3_compA/history/`). Skew check (`agn_train skew`) on five deve
 
 ## Verification
 
-- `pytest`: 643 passed, 30 skipped (real-data tests that need the research stores inside the checkout), 2 xfailed
+- `pytest`: 644 passed, 30 skipped (real-data tests that need the research stores inside the checkout), 2 xfailed
   (strict, pre-existing spec notes). 609 passed before this change.
 - Formal gate (`tests/formal`): 171 passed, 2 xfailed. Z3 obligations: 212 (v2) + 288 (candidate) + 14 (challenger).
   New: F1 no order / account endpoint reachable from `compa_daemon` (call-graph Datalog, with four negative
@@ -47,7 +47,9 @@ under `shadow_l2_m3_compA/history/`). Skew check (`agn_train skew`) on five deve
 ## Hardening
 
 GET retries with jittered exponential backoff on connection errors, timeouts, 5xx and malformed JSON; connection
-pool reset after a network error; at most half pace for 120 s after an HTTP 429 (Retry-After honoured); a circuit
+pool reset after a network error; at most half pace for 120 s after an HTTP 429 (Retry-After honoured); a request
+pace of 4 req/s (baseline 6) and 1 req/s for anchor-time candle pulls (baseline 1.5), because both daemons share one
+IP and the first launch minutes showed extra 429s on the baseline when both paced at 6 req/s; a circuit
 breaker after repeated failures (no request sent while open, one error row per cycle); hourly `CHECKPOINT` and a
 `FORCE CHECKPOINT` at shutdown; the baseline's disk guard (depth stops below 3 GB free, market data pauses below
 1 GB); per-anchor caches pruned after 2 days, history after 45; a rotating 20 MB x 5 log; weather requests start

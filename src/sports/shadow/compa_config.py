@@ -12,7 +12,9 @@ schema (unknown keys are rejected), it enforces what the side-by-side comparison
   $3.00 worst-case event loss, 3 contracts per bracket side, $12.00 portfolio);
 * universe, anchors (06 / 10 / 14 local, 17:00 excluded), the :51-:56 pull window, strict trade-through fills,
   the 60-minute rest window, markout horizons and polling cadence are identical to the baseline daemon's frozen
-  values (checked against the baseline config file at load), so both daemons see the same books and feeds;
+  values (checked against the baseline config file at load), so both daemons see the same books and feeds; the
+  only polling value allowed to differ is the request pace, which may be slower (never faster) than the
+  baseline's because both daemons share one IP address and the baseline's rate budget comes first;
 * every storage path resolves inside ``<data root>/shadow_l2_m3_compA/``; the baseline's ``<data root>/shadow_l2/``
   (its store, lock, heartbeat, model and caches) and the research stores are refused by path and by name.
 
@@ -253,7 +255,12 @@ def load_challenger(path: str | Path = CONFIG_PATH, *, repo: Path = REPO) -> tup
     same = {"universe": base["universe"], "execution": base["execution"], "telemetry": base["telemetry"],
             "polling": base["polling"], "recording": base["recording"]}
     for k, v in same.items():
-        if json.loads(getattr(cfg, k).model_dump_json()) != v:
+        mine = json.loads(getattr(cfg, k).model_dump_json())
+        if k == "polling":  # both daemons share one IP: the challenger may pace slower, never faster
+            if not 0 < mine["max_requests_per_second"] <= v["max_requests_per_second"]:
+                raise ValueError("the challenger may not poll faster than the baseline")
+            mine = {**mine, "max_requests_per_second": v["max_requests_per_second"]}
+        if mine != v:
             raise ValueError(f"{k} differs from the baseline M4 shadow's frozen {k}")
     bs = base["strategy"]
     if (tuple(cfg.strategy.entry_local_hours), tuple(cfg.strategy.excluded_entry_local_hours), cfg.strategy.rest_minutes) != \

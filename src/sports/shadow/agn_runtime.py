@@ -144,7 +144,8 @@ def build_agn_live_store(series: str, event_ticker: str, climate_date: dt.date, 
     for g in Path(grid_cache or data_root() / "cache" / "nwp").glob("grid_*.json"):
         if not (cache / "nwp" / g.name).exists():
             shutil.copyfile(g, cache / "nwp" / g.name)
-    kc, ic, nc = _client(cache, 1.5), _client(cache, iem_rps, pool=2), _client(cache, 60.0, pool=24)
+    # Kalshi 1.0 req/s (the baseline builder uses 1.5): the two daemons share one IP and the baseline comes first
+    kc, ic, nc = _client(cache, 1.0), _client(cache, iem_rps, pool=2), _client(cache, 60.0, pool=24)
     D = climate_date
     meta: dict = {"series": series, "event": event_ticker, "as_of": as_of.isoformat(), "tier": tier}
 

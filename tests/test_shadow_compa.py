@@ -169,7 +169,9 @@ def test_challenger_config_loads_and_matches_the_baseline_feed():
     base = json.loads(cc.BASELINE_CONFIG_PATH.read_text())
     assert cfg.paper_only is True and cfg.model.step == "d1_m3_agn" and cfg.model.feature_set == "m3+agn"
     assert {"lamp_hourly", "ifs_point"} <= set(cfg.model.excluded_signals)
-    assert json.loads(cfg.polling.model_dump_json()) == base["polling"]
+    pol = json.loads(cfg.polling.model_dump_json())
+    assert pol["max_requests_per_second"] < base["polling"]["max_requests_per_second"]  # shared IP: slower, never faster
+    assert {**pol, "max_requests_per_second": base["polling"]["max_requests_per_second"]} == base["polling"]
     assert json.loads(cfg.universe.model_dump_json()) == base["universe"]
     assert cfg.strategy.amm.max_event_loss_cents == 300 and cfg.strategy.amm.portfolio_cap_cents == 1200
     assert len(sha) == 64
@@ -179,6 +181,7 @@ def test_challenger_config_loads_and_matches_the_baseline_feed():
     (("strategy", "amm", "max_event_loss_cents"), 500),
     (("strategy", "amm", "use_router"), True),
     (("polling", "cycle_seconds"), 10),
+    (("polling", "max_requests_per_second"), 8.0),
     (("strategy", "entry_local_hours"), [6, 10, 14, 17]),
     (("universe", "series"), ["KXHIGHNY", "KXHIGHPHIL"]),
     (("storage", "db"), "shadow_l2/shadow_l2.duckdb"),

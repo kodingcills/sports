@@ -79,7 +79,7 @@
  },
  "polling": {
   "cycle_seconds": 20,
-  "max_requests_per_second": 6.0,
+  "max_requests_per_second": 4.0,
   "market_refresh_seconds": 300,
   "trade_sweep_seconds": 120,
   "settlement_check_seconds": 1800,
