@@ -8,8 +8,8 @@ HTTP cache ``cache/``). Weather sources cover climate dates 2026-07-15 .. 2026-1
 need the month before the first scored date); Kalshi markets and candles cover 2026-08-21 .. 2026-12-18 only.
 
 Shared-IP safety (the two live shadow daemons poll Kalshi from this machine): the Kalshi candle reader is paced by
-``SPORTS_KALSHI_CANDLE_RATE`` (this run: 2.0 calls/s = 100 of the bucket's ~200 units/s) and stops for the refill
-time whenever Kalshi reports fewer than ``SPORTS_KALSHI_BUCKET_FLOOR`` remaining units (this run: 300 of 600). A
+``SPORTS_KALSHI_CANDLE_RATE`` (this run: 1.3 calls/s = 65 of the bucket's ~200 units/s) and stops for the refill
+time whenever Kalshi reports fewer than ``SPORTS_KALSHI_BUCKET_FLOOR`` remaining units (this run: 350 of 600). A
 monitor thread logs the daemons' heartbeat ``rate_limited`` counters (read-only file reads) every 5 minutes. Raw
 GRIB / gzip bytes never touch the disk; a watchdog stops the process below 5 GiB free.
 """
@@ -28,7 +28,7 @@ from sports.spatial import unlock
 
 from . import config as C
 
-RUN_ENV = {"SPORTS_KALSHI_CANDLE_RATE": "2.0", "SPORTS_KALSHI_BUCKET_FLOOR": "300"}
+RUN_ENV = {"SPORTS_KALSHI_CANDLE_RATE": "1.3", "SPORTS_KALSHI_BUCKET_FLOOR": "350"}
 
 
 def _watchdog(period_s: float = 20.0) -> None:
