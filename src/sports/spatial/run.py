@@ -202,7 +202,8 @@ def load_dev_frame() -> pd.DataFrame:
 
 def load_oos_frame(dev: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     """The OOS frame with the development frame's column set, order and dtypes (an all-NaN column written with
-    another dtype, e.g. the never-ingested AFD flags, is cast; any other dtype difference is refused)."""
+    another dtype, e.g. the never-ingested NBM-qmd availability, and an integer column without NaN that the
+    development frame stores as float because it has NaN there, are cast; any other difference is refused)."""
     f = pd.read_parquet(g12.assert_path(C.OOS_FRAME))
     f["climate_date"] = pd.to_datetime(f["climate_date"]).dt.date
     g12.assert_frame(f, name="OOS frame")
@@ -213,12 +214,14 @@ def load_oos_frame(dev: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     cast = {}
     for c in dev.columns:
         if f[c].dtype != dev[c].dtype:
-            if not f[c].isna().all():
+            lossless_int = (pd.api.types.is_integer_dtype(f[c]) and pd.api.types.is_float_dtype(dev[c])
+                            and bool((f[c].astype(dev[c].dtype).astype(f[c].dtype) == f[c]).all()))
+            if not (f[c].isna().all() or lossless_int):  # e.g. obs_n: int64 without NaN here, float64 with NaN in dev
                 raise ValueError(f"OOS frame column {c}: dtype {f[c].dtype} != development {dev[c].dtype}")
             cast[c] = dev[c].dtype
     if cast:
         f = f.astype(cast)
-    return f, {"cast_all_nan_columns": sorted(cast)}
+    return f, {"cast_columns": {c: str(t) for c, t in sorted(cast.items())}}
 
 
 # --------------------------------------------------------------------------
