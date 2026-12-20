@@ -61,7 +61,19 @@ class FrozenStackPredictor:
         return "ready"
 
     def status(self) -> str:
-        return self._status
+        impl = self._impl
+        if impl is None or self._status != "ready":
+            return self._status
+        if not impl.ready.is_set():
+            return "loading: fitting the frozen base models"
+        if impl.models is None:
+            return f"model_unavailable: base-model fit failed ({impl.fit_error})"
+        return "ready"
+
+    def warm(self) -> None:
+        """Fit the frozen base models now (called on the daemon's predictor thread at start-up)."""
+        if self._impl is not None:
+            self._impl.warm()
 
     def predict(self, series: str, event_ticker: str, climate_date: dt.date, as_of: dt.datetime,
                 markets: list[dict]) -> Prediction:

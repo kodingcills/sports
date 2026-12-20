@@ -349,6 +349,7 @@ def test_full_day_post_strict_fill_markouts_settlement_and_reconciliation(tmp_pa
     t_post = dt.datetime(2026, 12, 20, 11, 0, 5, tzinfo=UTC)
     hb = cycle(t_post)
     assert hb["decisions"] == 3 and stack.calls and stack.calls[0][1] == EV
+    assert stack.calls[0][3] == dt.datetime(2026, 12, 20, 11, 0, tzinfo=UTC)  # predicted as of the anchor itself
     con = duckdb.connect(str(db))
     orders = con.execute("SELECT ticker, side, post_yes_px, cost, status, queue_ahead_qty FROM l2_orders ORDER BY ticker").fetchall()
     con.close()
@@ -429,7 +430,10 @@ def test_17_local_anchor_is_skipped_and_missed_anchors_are_recorded(tmp_path):
     con = duckdb.connect(str(tmp_path / "s.duckdb"))
     rows = con.execute("SELECT local_hour, model_status, action FROM l2_decisions").fetchall()
     n_orders = con.execute("SELECT count(*) FROM l2_orders").fetchone()[0]
+    preds = con.execute("SELECT local_hour, status, probs FROM l2_predictions ORDER BY 1").fetchall()
     con.close()
+    assert [(h, st.split(":")[0], pr) for h, st, pr in preds] == [(6, "missed_anchor", None), (10, "missed_anchor", None),
+                                                                 (14, "missed_anchor", None)]
     assert {h for h, *_ in rows} == {6, 10, 14} and not stack.calls and n_orders == 0
     assert all(s.startswith("missed_anchor") and a == "none" for _, s, a in rows)
 
@@ -467,3 +471,37 @@ def test_depth_recording_is_capped_throttled_and_disk_guarded(tmp_path, monkeypa
         else:
             assert hb["status"] == "paused_low_disk"
     d.close()
+
+
+def test_trade_sweep_is_spread_round_robin(tmp_path):
+    cfg, sha = load_frozen()
+    s = sc.ReadOnlySession()
+    s.mount("https://", FakeKalshi())
+    d = l2.L2ShadowDaemon(cfg, sha, session=s, clock=lambda: dt.datetime(2026, 12, 20, 8, tzinfo=UTC),
+                          sleep=lambda x: None, predictor=StubStack({}), db_path=str(tmp_path / "s.duckdb"),
+                          write_heartbeat_file=False)
+    d.markets = {f"M{i:02d}": {} for i in range(60)}
+    per_cycle = [d.sweep_slice() for _ in range(6)]  # 60 markets, 20 s cycles, 120 s sweep -> 10 per cycle
+    assert all(len(x) == 10 for x in per_cycle) and sorted(sum(per_cycle, [])) == sorted(d.markets)
+    d.close()
+
+
+def test_tampered_artifact_is_refused_and_caches_are_pruned(tmp_path, monkeypatch):
+    cfg, _ = load_frozen()
+    md = tmp_path / "model"
+    md.mkdir()
+    (md / "train.parquet").write_bytes(b"not the frozen frame")
+    (md / "stack.pkl").write_bytes(b"x")
+    (md / "manifest.json").write_text(json.dumps({"model_config_sha256": cfg.model.model_config_sha256,
+                                                  "train_end": "2026-08-19", "train_sha256": "0" * 64,
+                                                  "stack_sha256": "0" * 64, "aci_tau": 1.0}))
+    pr = FrozenStackPredictor(md, cfg.model.model_config_sha256, cfg.model.dev_end)
+    assert pr.status().startswith("model_unavailable: artifact failed to load") and "hashes" in pr.status()
+    from sports.shadow import live_features as lf
+
+    monkeypatch.setattr(lf, "REPO", tmp_path)
+    root = tmp_path / "data" / "shadow_l2" / "cache"
+    for name in ("20261215T1100Z", "20261219T1100Z", "skew"):
+        (root / name).mkdir(parents=True)
+    assert lf.prune_cache(keep_days=2, now=dt.datetime(2026, 12, 20, 12, tzinfo=UTC)) == 1
+    assert sorted(p.name for p in root.iterdir()) == ["20261219T1100Z", "skew"]

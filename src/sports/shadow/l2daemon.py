@@ -9,8 +9,8 @@ cycle (``cycle_seconds``):
    is on or after the forward start (2026-12-19).
 2. Poll the full L2 book of every watched market (public REST). Every poll writes a top-of-book row
    (``l2_tops``); every *changed* book writes all its levels (``l2_book_levels``).
-3. Pull new public trade prints (``l2_trades``): every cycle for markets with a live paper order, every
-   ``trade_sweep_seconds`` for the rest.
+3. Pull new public trade prints (``l2_trades``): every cycle for markets with a live paper order, round-robin
+   (about every ``trade_sweep_seconds``) for the rest.
 4. Entry anchors (06/10/14 local on the event's climate date; 17:00 excluded): ask the frozen hybrid
    stack (``stack_live``) for the event in a worker thread, then apply ``maker_l2.decide`` to the current
    book. Every market gets a decision row (Bar 1 inputs: model p and the book top with sizes); a qualifying
@@ -101,6 +101,8 @@ DDL = {
                     "orders_pulled INTEGER, fills_total INTEGER, requests INTEGER, rate_limited INTEGER, errors INTEGER, "
                     "seconds DOUBLE, model_status VARCHAR, status VARCHAR",
     "l2_errors": "ts TIMESTAMP, run_id VARCHAR, where_ VARCHAR, message VARCHAR",
+    "l2_predictions": "ts TIMESTAMP, run_id VARCHAR, series VARCHAR, event_ticker VARCHAR, local_hour INTEGER, "
+                      "anchor_ts TIMESTAMP, model VARCHAR, status VARCHAR, latency_s DOUBLE, probs VARCHAR, meta VARCHAR",
 }
 
 
@@ -313,9 +315,12 @@ class L2ShadowDaemon:
         self.decided: set[tuple[str, int]] = set()
         self.jobs: dict[tuple[str, int], tuple[cf.Future, dt.datetime, dt.datetime]] = {}
         self.pool = cf.ThreadPoolExecutor(max_workers=1, thread_name_prefix="stack")
+        if hasattr(self.predictor, "warm"):  # base-model fit on the same (single) thread as every prediction
+            self.pool.submit(self.predictor.warm)
         self.n_cycles = 0
         self.errors = 0
-        self.t_markets = self.t_sweep = self.t_settle = None
+        self.t_markets = self.t_settle = None
+        self.sweep_pos = 0
         with self.db():
             create_tables(self.con)
             self._restore()
@@ -450,9 +455,22 @@ class L2ShadowDaemon:
         return polled, changed, levels
 
     # ---------------------------------------------------------------- trades
-    def poll_trades(self, now: dt.datetime, sweep: bool) -> int:
+    def sweep_slice(self) -> list[str]:
+        """Round-robin share of the watched markets for this cycle, so every market's prints are pulled about
+        every ``trade_sweep_seconds`` without a burst of requests in one cycle."""
+        pol = self.cfg.polling
+        allm = sorted(self.markets)
+        if not allm:
+            return []
+        k = max(1, -(-len(allm) * pol.cycle_seconds // pol.trade_sweep_seconds))
+        k = int(min(k, len(allm)))
+        start = self.sweep_pos % len(allm)
+        self.sweep_pos = start + k
+        return [allm[(start + i) % len(allm)] for i in range(k)]
+
+    def poll_trades(self, now: dt.datetime) -> int:
         live = {o.ticker for o in self.orders.values() if o.status in ("resting", "pulled")}
-        tickers = sorted(set(self.markets) | live) if sweep else sorted(live)
+        tickers = sorted(set(self.sweep_slice()) | live)
         n_new = 0
         for t in tickers:
             try:
@@ -597,6 +615,9 @@ class L2ShadowDaemon:
         ms = sorted([m for m in self.markets.values() if m["event_ticker"] == ev], key=lambda m: m["ticker"])
         latency = (now - anchor).total_seconds()
         late = pred.probs is not None and now - anchor > MAX_ENTRY_DELAY
+        self.con.execute("INSERT INTO l2_predictions VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                         [naive(now), self.run_id, ser, ev, h, naive(anchor), self.cfg.model.name, pred.status, latency,
+                          json.dumps(pred.probs) if pred.probs else None, json.dumps(pred.meta, default=str)[:20000]])
         status = pred.status if not late else f"late: prediction {latency:.0f}s after the anchor"
         probs = pred.probs if not late else None
         decs = []
@@ -800,15 +821,18 @@ class L2ShadowDaemon:
             self.refresh_markets(now)
             self.t_markets = now
         polled, changed, levels = self.poll_books(now)
-        sweep = self._due(self.t_sweep, now, pol.trade_sweep_seconds)
-        trades_new = self.poll_trades(now, sweep)
-        if sweep:
-            self.t_sweep = now
+        trades_new = self.poll_trades(now)
         decisions = self.anchors(self.now())
         self.order_lifecycle(self.now())
         if self._due(self.t_settle, now, pol.settlement_check_seconds):
             self.settlements(now)
             self.reconcile(now)
+            try:
+                from .live_features import prune_cache
+
+                prune_cache(now=now)
+            except Exception as e:  # noqa: BLE001
+                self._err("prune_cache", e)
             self.t_settle = now
         self.n_cycles += 1
         resting = sum(1 for o in self.orders.values() if o.status == "resting")
@@ -888,6 +912,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--max-cycles", type=int, default=None)
     a = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    import warnings
+
+    import pandas as pd
+
+    warnings.filterwarnings("ignore", category=pd.errors.PerformanceWarning)  # feature-frame fragmentation noise
     os.chdir(REPO)
     cfg, sha = load_frozen(a.config)
     try:
