@@ -81,7 +81,7 @@ class CachedClient:
         adapter = HTTPAdapter(pool_connections=pool, pool_maxsize=pool)
         self.session.mount("https://", adapter)
         self.session.mount("http://", adapter)
-        self.stats = {"network": 0, "cache_hits": 0, "retries": 0, "bytes": 0}
+        self.stats = {"network": 0, "cache_hits": 0, "retries": 0, "bytes": 0, "bucket_brakes": 0}
         self._stats_lock = threading.Lock()
 
     def _bump(self, key: str, n: int = 1) -> None:
@@ -112,6 +112,7 @@ class CachedClient:
             self._bump("network")
             if r.status_code in ok or r.status_code in allow_status:
                 self._bump("bytes", len(r.content))
+                self._bucket_brake(r)
                 return r
             last = r
             if r.status_code == 429 or r.status_code >= 500:
@@ -127,6 +128,21 @@ class CachedClient:
         if last is not None:
             raise HttpError(last.url, last.status_code, last.content)
         raise HttpError(url, -1, b"network error after retries")
+
+    def _bucket_brake(self, r: requests.Response) -> None:
+        """Opt-in (``SPORTS_KALSHI_BUCKET_FLOOR``, default off): when Kalshi reports fewer remaining rate-limit units
+        than the floor, push every later request back by the refill time, so a research ingest never drains the
+        bucket it shares with other processes on the same IP (the live shadow daemons). Only ever slows down."""
+        floor = float(os.environ.get("SPORTS_KALSHI_BUCKET_FLOOR", "0") or 0)
+        rem = r.headers.get("x-ratelimit-remaining")
+        if floor <= 0 or rem is None:
+            return
+        try:
+            if float(rem) < floor:
+                self._bump("bucket_brakes")
+                self.limiter.penalize(max(0.5, float(r.headers.get("x-ratelimit-reset") or 1.0)))
+        except ValueError:
+            return
 
     def get(
         self,

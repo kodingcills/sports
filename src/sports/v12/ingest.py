@@ -92,7 +92,7 @@ def cities_for(stations: tuple[str, ...] = guard.DEV_STATIONS):
     """The cities of ``stations`` (default: the five development stations), each passed through the guard."""
     if tuple(stations) == guard.DEV_STATIONS:
         return dev_cities()
-    pool = list(CITIES.values()) + (list(SPATIAL_OOS_CITIES.values()) if guard.unlock.active() else [])
+    pool = list(CITIES.values()) + (list(SPATIAL_OOS_CITIES.values()) if guard.unlock.active("phl_lax") else [])
     out = [c for c in pool if c.station_id in stations]
     assert sorted(c.station_id for c in out) == sorted(stations)
     for c in out:

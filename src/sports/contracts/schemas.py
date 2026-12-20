@@ -174,6 +174,8 @@ STATIONS: dict[str, Station] = {
         _st("KXHIGHTSAN", "CLISAN", "KSAN", "America/Los_Angeles", -8),
         _st("KXHIGHTEWR", "CLIEWR", "KEWR", "America/New_York", -5),
         _st("KXHIGHTTTN", "CLITTN", "KTTN", "America/New_York", -5),
+        # listed 2026-08-28; added for the 17-city spatial OOS test (NWS station metadata, rules text CLISDF)
+        _st("KXHIGHTSDF", "CLISDF", "KSDF", "America/Kentucky/Louisville", -5),
     )
 }
 _PIL_OFFSET = {s.cli_pil: s.lst_utc_offset_h for s in STATIONS.values()}

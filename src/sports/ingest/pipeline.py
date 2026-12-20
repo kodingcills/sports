@@ -15,6 +15,7 @@ import concurrent.futures as cf
 import datetime as dt
 import json
 import logging
+import os
 import time
 from pathlib import Path
 
@@ -32,7 +33,11 @@ log = logging.getLogger("sports.ingest")
 # Measured 2026-12-19: every /historical/markets/{t}/candlesticks call costs 50
 # tokens (x-ratelimit-cost) from a 600-token bucket that refills at ~200
 # tokens/s, so the sustained ceiling is ~4 calls/s regardless of the window.
-KALSHI_CANDLE_RATE = 3.8
+KALSHI_CANDLE_RATE_MAX = 3.8
+# ``SPORTS_KALSHI_CANDLE_RATE`` can only slow the candle reader down (e.g. 2.0 calls/s = 100 units/s, so other
+# processes on the same IP keep half of the bucket's refill); it is capped at the measured ceiling above.
+KALSHI_CANDLE_RATE = min(KALSHI_CANDLE_RATE_MAX,
+                         float(os.environ.get("SPORTS_KALSHI_CANDLE_RATE", KALSHI_CANDLE_RATE_MAX)))
 
 
 def _days(a: dt.date, b: dt.date) -> list[dt.date]:
@@ -40,12 +45,16 @@ def _days(a: dt.date, b: dt.date) -> list[dt.date]:
 
 
 def run_ingest(cities: list[City], start: dt.date, end: dt.date, db: str | Path, *,
-               cache_dir: str | Path | None = None, refresh: bool = False, skip_nwp: bool = False) -> dict:
+               cache_dir: str | Path | None = None, refresh: bool = False, skip_nwp: bool = False,
+               kalshi_start: dt.date | None = None) -> dict:
+    """``kalshi_start`` (default ``start``): first climate date of the Kalshi markets / candles. The weather sources
+    always cover ``start .. end`` (the station-history features need the month before the first traded date)."""
     db = Path(db)
     db.parent.mkdir(parents=True, exist_ok=True)
     cache = Path(cache_dir) if cache_dir else db.parent / "cache"
     t0 = time.time()
-    summary: dict = {"cities": [c.key for c in cities], "start": start.isoformat(), "end": end.isoformat()}
+    summary: dict = {"cities": [c.key for c in cities], "start": start.isoformat(), "end": end.isoformat(),
+                     "kalshi_start": (kalshi_start or start).isoformat(), "kalshi_candle_rate": KALSHI_CANDLE_RATE}
     kc = CachedClient(cache, per_second=KALSHI_CANDLE_RATE, refresh=refresh)
     ic = CachedClient(cache, per_second=0.4, refresh=refresh)  # IEM AFOS throttles hard
     nc = CachedClient(cache, per_second=100.0, refresh=refresh, pool=48)
@@ -61,7 +70,7 @@ def run_ingest(cities: list[City], start: dt.date, end: dt.date, db: str | Path,
         t = time.time()
         cutoff = kalshi.fetch_cutoff(kc)
         log.info("historical cutoff %s", cutoff)
-        raw_markets, tiers, mcounts = kalshi.collect_markets(kc, series, start, end)
+        raw_markets, tiers, mcounts = kalshi.collect_markets(kc, series, kalshi_start or start, end)
         settled = kalshi.settled_scope(raw_markets)
         markets = [market_row(m, m["_tier"]) for m in settled]
         log.info("markets: %d listed in scope, %d in fully settled events (%s)", len(raw_markets), len(markets), mcounts)

@@ -103,12 +103,12 @@ def assert_frame_ts(df: pd.DataFrame, col: str, name: str = "frame") -> tuple:
 
 
 def stations_in_scope() -> tuple[str, ...]:
-    """The development stations, plus KPHL / KLAX inside ``sports.spatial.unlock.scope()`` only."""
-    return DEV_STATIONS + (unlock.STATIONS if unlock.active() else ())
+    """The development stations, plus the stations of an open ``sports.spatial.unlock`` scope only."""
+    return DEV_STATIONS + unlock.active_stations()
 
 
 def series_in_scope() -> tuple[str, ...]:
-    return DEV_SERIES + (unlock.SERIES if unlock.active() else ())
+    return DEV_SERIES + unlock.active_series()
 
 
 def assert_station(station: str) -> str:

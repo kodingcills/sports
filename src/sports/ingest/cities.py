@@ -67,11 +67,37 @@ SPATIAL_OOS_CITIES: dict[str, City] = {
     )
 }
 
+# The 17 unseen cities of configs/spatial_oos_17_cities_frozen.json (research/specs/oos_17_cities_spec.md): NWS
+# api.weather.gov observing-site points, read 2026-12-20. Resolvable only inside ``sports.spatial.unlock.scope17()``.
+SPATIAL_OOS17_CITIES: dict[str, City] = {
+    c.key: c
+    for c in (
+        _c("LV", "KXHIGHTLV", 36.0719, -115.1634),  # KLAS Las Vegas Harry Reid
+        _c("SAN", "KXHIGHTSAN", 32.7336, -117.1831),  # KSAN San Diego Lindbergh
+        _c("ATL", "KXHIGHTATL", 33.6403, -84.4269),  # KATL Atlanta Hartsfield-Jackson
+        _c("HOU", "KXHIGHTHOU", 29.6375, -95.2825),  # KHOU Houston Hobby
+        _c("PHX", "KXHIGHTPHX", 33.4278, -112.0035),  # KPHX Phoenix Sky Harbor
+        _c("NOLA", "KXHIGHTNOLA", 29.9928, -90.2508),  # KMSY New Orleans Armstrong
+        _c("SDF", "KXHIGHTSDF", 38.1741, -85.7365),  # KSDF Louisville Muhammad Ali
+        _c("SEA", "KXHIGHTSEA", 47.4447, -122.3136),  # KSEA Seattle-Tacoma
+        _c("BOS", "KXHIGHTBOS", 42.3606, -71.0106),  # KBOS Boston Logan
+        _c("OKC", "KXHIGHTOKC", 35.3886, -97.6003),  # KOKC Oklahoma City Will Rogers
+        _c("DAL", "KXHIGHTDAL", 32.8974, -97.0220),  # KDFW Dallas / Fort Worth
+        _c("DC", "KXHIGHTDC", 38.8483, -77.0342),  # KDCA Washington Reagan National
+        _c("SATX", "KXHIGHTSATX", 29.5328, -98.4636),  # KSAT San Antonio
+        _c("TTN", "KXHIGHTTTN", 40.2764, -74.8164),  # KTTN Trenton-Mercer
+        _c("MIN", "KXHIGHTMIN", 44.8831, -93.2289),  # KMSP Minneapolis-St Paul
+        _c("SFO", "KXHIGHTSFO", 37.6196, -122.3656),  # KSFO San Francisco Intl
+        _c("EWR", "KXHIGHTEWR", 40.6825, -74.1694),  # KEWR Newark Liberty
+    )
+}
+
 
 def resolve_cities(names: list[str] | tuple[str, ...]) -> list[City]:
     """Accept short keys (NY), series (KXHIGHNY), stations (KNYC) or CLI PILs."""
     out = []
-    pool = list(CITIES.values()) + (list(SPATIAL_OOS_CITIES.values()) if unlock.active() else [])
+    pool = (list(CITIES.values()) + (list(SPATIAL_OOS_CITIES.values()) if unlock.active("phl_lax") else [])
+            + (list(SPATIAL_OOS17_CITIES.values()) if unlock.active("oos17") else []))
     for n in names:
         u = n.upper()
         hit = [c for c in pool if u in (c.key, c.series_ticker, c.station_id, c.cli_pil)]
