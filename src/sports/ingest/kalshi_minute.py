@@ -35,7 +35,7 @@ from sports.contracts import fees
 from sports.contracts.schemas import STATIONS, KalshiCandle
 
 from .http import CachedClient, HttpError, _atomic_write
-from .kalshi import KALSHI_API
+from .kalshi import KALSHI_API, normalize_or_drop
 
 log = logging.getLogger(__name__)
 UTC = dt.timezone.utc
@@ -140,6 +140,7 @@ def collect_minute_candles(client: CachedClient, markets: list[tuple[str, str, d
     hist = [(t, s, d) for t, s, d, tier in markets if tier == "historical"]
     live = [(t, s, d) for t, s, d, tier in markets if tier == "live"]
     raw: list[fees.NormalizedCandle] = []
+    dropped: dict[str, int] = {}
     stats = {"historical_markets": len(hist), "live_markets": len(live), "raw_candles": 0, "errors": 0}
 
     def keep(t, s, d, cs):
@@ -148,8 +149,10 @@ def collect_minute_candles(client: CachedClient, markets: list[tuple[str, str, d
         for c in cs:
             e = c["end_period_ts"]
             if any(lo <= e <= hi for lo, hi in wins):
-                raw.append(fees.normalize_candle(c, t, INTERVAL))
-                n += 1
+                x = normalize_or_drop(c, t, INTERVAL, dropped)  # crossed archived quotes: dropped and counted
+                if x is not None:
+                    raw.append(x)
+                    n += 1
         stats["raw_candles"] += len(cs)
         return n
 
@@ -172,5 +175,7 @@ def collect_minute_candles(client: CachedClient, markets: list[tuple[str, str, d
                 s, d = next((s, d) for tt, s, d in live if tt == t)
                 keep(t, s, d, cs)
     merged = fees.dedupe_candles(raw)
+    stats["crossed_candles_dropped"] = sum(dropped.values())
+    stats["crossed_candle_markets"] = dict(sorted(dropped.items()))
     stats["kept_candles"] = len(merged)
     return [KalshiCandle.from_normalized(c) for c in merged], stats

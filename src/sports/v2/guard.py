@@ -4,6 +4,9 @@
   ``<= DEV_DATA_CUTOFF_UTC`` (2026-08-21 04:00 UTC).
 * Cities: only the five development series / stations. ``KXHIGHPHIL`` / ``KXHIGHLAX`` (and KPHL / KLAX) are
   refused by name.
+* Spatial unlock: ``assert_frame_cities`` also admits KXHIGHPHIL / KPHL and KXHIGHLAX / KLAX inside
+  ``sports.spatial.unlock.scope()`` only (the one-shot run of ``configs/spatial_oos_phl_lax_frozen.json``); the pure
+  predicates and ``PaperGateway`` are unchanged and always refuse them.
 * Files: any path whose name contains ``holdout`` (or the ledger) is refused before it is opened.
 * Stores: ``open_store_read_only`` is the only way this package opens DuckDB, always ``read_only=True``.
 * Orders: ``PaperGateway`` is the only order sink; it records intents in memory and has no network code.
@@ -18,6 +21,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import pandas as pd
+
+from sports.spatial import unlock
 
 from .config import (DEV_DATA_CUTOFF_UTC, DEV_END, DEV_SERIES, DEV_START, DEV_STATIONS, FORBIDDEN_SERIES,
                      FORBIDDEN_STATIONS)
@@ -122,11 +127,12 @@ def station_allowed(station, ops=_PyStr):
 def assert_frame_cities(df: pd.DataFrame, name: str = "frame") -> None:
     cols = [c for c in ("market_ticker", "event_ticker") if c in df.columns]
     for c in cols:
-        bad = sorted({t for t in df[c].astype(str).unique() if not ticker_allowed(t)})
+        bad = sorted({t for t in df[c].astype(str).unique() if not (ticker_allowed(t) or unlock.ticker_ok(t))})
         if bad:
             raise DevGuardViolation(f"{name}: non-development tickers {bad[:5]}")
     if "station_id" in df.columns:
-        bad = sorted({s for s in df["station_id"].astype(str).unique() if not station_allowed(s)})
+        bad = sorted({s for s in df["station_id"].astype(str).unique()
+                      if not (station_allowed(s) or unlock.station_ok(s))})
         if bad:
             raise DevGuardViolation(f"{name}: non-development stations {bad}")
 

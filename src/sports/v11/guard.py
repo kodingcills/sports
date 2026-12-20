@@ -6,6 +6,9 @@
 * Places: only the five development stations and their NWS forecast offices. The spatial out-of-sample
   set (Philadelphia ``KXHIGHPHIL`` / KPHL / WFO PHI and Los Angeles ``KXHIGHLAX`` / KLAX / WFO LOX) is
   refused by name, so no request, feature or descriptor can touch it.
+* Spatial unlock: ``sports.spatial.unlock.scope()`` (the one-shot spatial out-of-sample run of
+  ``configs/spatial_oos_phl_lax_frozen.json``) admits exactly KPHL / KXHIGHPHIL / PHI and KLAX / KXHIGHLAX / LOX;
+  outside that scope they are refused as above.
 * Files: holdout artifacts (``data/m3_holdout.json``, ``data/holdout_ledger.json`` or any name containing
   ``holdout``) are refused.
 
@@ -20,6 +23,7 @@ from pathlib import Path
 import pandas as pd
 
 from sports.backtest import holdout
+from sports.spatial import unlock
 
 UTC = dt.timezone.utc
 DEV_END: dt.date = holdout.DEV_END  # 2026-08-20
@@ -98,8 +102,19 @@ def assert_frame_ts(df: pd.DataFrame, col: str, name: str = "frame") -> tuple:
     return t.min(), t.max()
 
 
+def stations_in_scope() -> tuple[str, ...]:
+    """The development stations, plus KPHL / KLAX inside ``sports.spatial.unlock.scope()`` only."""
+    return DEV_STATIONS + (unlock.STATIONS if unlock.active() else ())
+
+
+def series_in_scope() -> tuple[str, ...]:
+    return DEV_SERIES + (unlock.SERIES if unlock.active() else ())
+
+
 def assert_station(station: str) -> str:
     s = str(station).upper()
+    if unlock.station_ok(s):
+        return s
     if s in FORBIDDEN_STATIONS or s not in DEV_STATIONS:
         raise DevGuardViolation(f"station {station!r} is not a development station {DEV_STATIONS}")
     return s
@@ -107,6 +122,8 @@ def assert_station(station: str) -> str:
 
 def assert_series(series: str) -> str:
     s = str(series).upper()
+    if unlock.series_ok(s):
+        return s
     if s in FORBIDDEN_SERIES or s not in DEV_SERIES:
         raise DevGuardViolation(f"series {series!r} is not a development series {DEV_SERIES}")
     return s
@@ -116,13 +133,15 @@ def assert_wfo(wfo: str) -> str:
     w = str(wfo).upper()
     if w.startswith("AFD"):
         w = w[3:]
+    if unlock.wfo_ok(w):
+        return w
     if w in FORBIDDEN_WFOS or w not in DEV_WFO.values():
         raise DevGuardViolation(f"forecast office {wfo!r} is not a development office {sorted(DEV_WFO.values())}")
     return w
 
 
 def assert_frame_stations(df: pd.DataFrame, col: str = "station_id", name: str = "frame") -> None:
-    bad = sorted(set(df[col].astype(str).str.upper()) - set(DEV_STATIONS))
+    bad = sorted(set(df[col].astype(str).str.upper()) - set(stations_in_scope()))
     if bad:
         raise DevGuardViolation(f"{name}: non-development stations {bad}")
 
@@ -141,12 +160,12 @@ def assert_dev_store(con) -> dict:
     for t in ("asos_observations", "nwp_point_forecasts", "cli_reports", "dsm_reports", "decision_snapshots"):
         if t in tables:
             st = [r[0] for r in con.execute(f"SELECT DISTINCT station_id FROM {t}").fetchall()]
-            bad = sorted(set(st) - set(DEV_STATIONS))
+            bad = sorted(set(st) - set(stations_in_scope()))
             if bad:
                 raise DevGuardViolation(f"{t} holds non-development stations {bad}")
     if "kalshi_markets" in tables:
         ser = [r[0] for r in con.execute("SELECT DISTINCT series_ticker FROM kalshi_markets").fetchall()]
-        bad = sorted(set(ser) - set(DEV_SERIES))
+        bad = sorted(set(ser) - set(series_in_scope()))
         if bad:
             raise DevGuardViolation(f"kalshi_markets holds non-development series {bad}")
     if "afd_products" in tables:

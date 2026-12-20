@@ -27,13 +27,24 @@ STATION_DESCRIPTORS: dict[str, dict] = {
     "KDEN": {"lat": 39.8466, "lon": -104.6562, "elev_m": 1656.0, "water_bearing_deg": float("nan"),
              "water_dist_km": 1500.0},
 }
+# The two spatial out-of-sample stations (configs/spatial_oos_phl_lax_frozen.json), built the same way and fixed
+# before any of their rows was ingested; ``descriptors`` reaches them only through the guard, i.e. inside
+# ``sports.spatial.unlock.scope()``. Coordinates: probe-2 observing-site points (``ingest.cities``); elevations: IEM
+# PA_ASOS / CA_ASOS network metadata (read 2026-12-20; the same source gives KNYC 27.0 m). Water body: KPHL -> the
+# nearest large saline body, Delaware Bay (its upper limit near Hope Creek NJ, 39.45 N 75.48 W: 51 km at 205 deg,
+# onshore from the SSW; the open Atlantic shore is ~90 km to the SE); KLAX -> the Pacific (Santa Monica Bay shore
+# at Dockweiler Beach: 4 km at 250 deg, the perpendicular to a coastline trending 339 deg).
+STATION_DESCRIPTORS_SPATIAL_OOS: dict[str, dict] = {
+    "KPHL": {"lat": 39.8683, "lon": -75.2311, "elev_m": 2.0, "water_bearing_deg": 205.0, "water_dist_km": 51.0},
+    "KLAX": {"lat": 33.9382, "lon": -118.3866, "elev_m": 32.0, "water_bearing_deg": 250.0, "water_dist_km": 4.0},
+}
 
 
 def descriptors(station_ids: pd.Series) -> pd.DataFrame:
     """Per-row static descriptor columns (``stn_*``) for a Series of development station ids."""
     for s in pd.unique(station_ids):
         guard.assert_station(s)
-    d = pd.DataFrame.from_dict(STATION_DESCRIPTORS, orient="index")
+    d = pd.DataFrame.from_dict({**STATION_DESCRIPTORS, **STATION_DESCRIPTORS_SPATIAL_OOS}, orient="index")
     d["stn_lat"] = d["lat"]
     d["stn_elev_m"] = d["elev_m"]
     d["stn_water_logkm"] = np.log10(d["water_dist_km"])

@@ -11,6 +11,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from sports.contracts.schemas import STATIONS, Station
+from sports.spatial import unlock
 
 
 @dataclass(frozen=True)
@@ -54,14 +55,26 @@ CITIES: dict[str, City] = {
     )
 }
 M1_CITY_KEYS = tuple(CITIES)
+# The two spatial out-of-sample stations of configs/spatial_oos_phl_lax_frozen.json (probe-2 observing-site points,
+# research/spikes/probe-2-weather-archive/probe.py). Kept out of ``CITIES`` so that no default ingest, feature build
+# or development run ever includes them; ``resolve_cities`` returns them only when named explicitly inside
+# ``sports.spatial.unlock.scope()`` (outside it they are unknown names, as before).
+SPATIAL_OOS_CITIES: dict[str, City] = {
+    c.key: c
+    for c in (
+        _c("PHIL", "KXHIGHPHIL", 39.8683, -75.2311),  # KPHL Philadelphia Intl
+        _c("LAX", "KXHIGHLAX", 33.9382, -118.3866),  # KLAX Los Angeles Intl
+    )
+}
 
 
 def resolve_cities(names: list[str] | tuple[str, ...]) -> list[City]:
     """Accept short keys (NY), series (KXHIGHNY), stations (KNYC) or CLI PILs."""
     out = []
+    pool = list(CITIES.values()) + (list(SPATIAL_OOS_CITIES.values()) if unlock.active() else [])
     for n in names:
         u = n.upper()
-        hit = [c for c in CITIES.values() if u in (c.key, c.series_ticker, c.station_id, c.cli_pil)]
+        hit = [c for c in pool if u in (c.key, c.series_ticker, c.station_id, c.cli_pil)]
         if not hit:
             raise ValueError(f"unknown city {n!r}; known: {', '.join(CITIES)}")
         out.append(hit[0])
