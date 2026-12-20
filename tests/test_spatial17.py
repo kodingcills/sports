@@ -383,3 +383,28 @@ def test_score_and_report_run_end_to_end_on_a_synthetic_tape(tmp_path, monkeypat
             SC.run(out, B=60, log=lambda *a: None)
     md = RP.render(json.loads(out.read_text()))
     assert "Bar 4: per city" in md and "Bar 6: time of day" in md and md.count("| ") > 100
+
+
+def test_taker_trades_are_attributed_to_their_own_snapshot():
+    """Regression (found after the one-shot score at dee34b8): v11score.taker re-indexes the hours-filtered frame,
+    so every trade's date / city / anchor must come from that frame, not from the unfiltered one."""
+    from sports.v11 import score as v11score
+
+    f, _ = _synthetic_tape(n_dates=6, seed=3)
+    f["city"] = SC.series_of(f["event_ticker"])
+    f["regime"] = f["station_id"].map(lambda s: C.regime_of(s, SPEC))
+    f = f.sort_values("snapshot_id", kind="mergesort").reset_index(drop=True)
+    bb = bt.BlockBoot(sorted(f["climate_date"].unique()), B=40, block=2, seed=1)
+    cb = SC.CircDateBoot(bb)
+    for hours in (bt.EX17, None):
+        tk = SC.taker_trades(f, cb, hours)
+        _, tr = v11score.taker(f, "p_hybrid_stack", cb, hours)
+        own = f.set_index("snapshot_id").loc[tr["snapshot_id"].to_numpy()]
+        assert (tk["city"].to_numpy() == own["city"].to_numpy()).all()
+        assert (tk["climate_date"].to_numpy() == own["climate_date"].to_numpy()).all()
+        assert (tk["local_hour"].to_numpy() == own["local_hour"].to_numpy()).all()
+        if hours is not None:
+            assert tk["local_hour"].isin(hours).all()
+        whole = SC.taker_metrics(tk, bb)["pnl"]["est"]
+        parts = sum(SC.taker_metrics(tk, bb, (tk["city"] == c).to_numpy())["pnl"]["est"] for c in tk["city"].unique())
+        assert parts == pytest.approx(whole)

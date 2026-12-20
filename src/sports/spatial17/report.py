@@ -63,9 +63,27 @@ def taker_row(name: str, t: dict) -> str:
             f"{num(t['sharpe_daily']['est'], 3)} | ${t['max_drawdown']['est']:.2f} | ${t['peak_stake_per_date']:.2f} |")
 
 
-def render(r: dict) -> str:
+def merge_erratum(r: dict, e: dict) -> dict:
+    """The scored result with the erratum's corrected flat-taker blocks (and the B2 cells that read them)."""
+    import copy
+
+    m = copy.deepcopy(r)
+    m["taker"] = e["taker_corrected"]
+    m["verdict"] = e["verdict_corrected_detail"]
+    m["verdict_per_city"] = e["verdict_per_city_corrected"]
+    m["verdict_per_regime"] = e["verdict_per_regime_corrected"]
+    m["_erratum"] = {"scored": e["bars_as_scored"], "corrected": e["bars_corrected"]}
+    return m
+
+
+def render(r: dict, erratum: dict | None = None) -> str:
     out: list[str] = []
     w = out.append
+    if erratum is not None:
+        r = merge_erratum(r, erratum)
+        w("*Flat-taker cells (B2, taker columns and rows) are the erratum's corrected values "
+          "(`oos_17_cities_taker_erratum.json`); every other cell is the scored result as ledgered. Bars as scored "
+          f"{r['_erratum']['scored']}, corrected {r['_erratum']['corrected']}.*\n")
     v = r["verdict"]
     w("### Pass / fail (pooled over the 17 cities; gating)\n")
     w("| Bar | Rule | Value | Result |")
@@ -225,9 +243,11 @@ def render(r: dict) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", default="reports/spatial-oos-17-cities.json")
+    ap.add_argument("--erratum", default=None)
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
-    md = render(json.loads(Path(a.json).read_text()))
+    md = render(json.loads(Path(a.json).read_text()),
+                json.loads(Path(a.erratum).read_text()) if a.erratum else None)
     if a.out:
         Path(a.out).write_text(md + "\n")
     else:

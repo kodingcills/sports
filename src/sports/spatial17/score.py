@@ -147,11 +147,17 @@ def maker_metrics(arr: dict, bb: bt.BlockBoot) -> dict:
 
 
 def taker_trades(f: pd.DataFrame, cb: CircDateBoot, hours) -> pd.DataFrame:
+    """Per-trade frame of the flat taker. ``v11score.taker`` filters ``f`` to ``hours`` and re-indexes it before it
+    builds the trades, so ``tr["row"]`` indexes that filtered frame, never ``f`` itself (the scored run at dee34b8
+    indexed ``f`` and misattributed the 06 / 10 / 14 trades' dates / cities / anchors; see the erratum)."""
     _, tr = v11score.taker(f, "p_hybrid_stack", cb, hours)
+    sub = f if hours is None else f[f["local_hour"].astype(int).isin(hours)].reset_index(drop=True)
     row = tr["row"].to_numpy()
+    if not np.array_equal(sub["snapshot_id"].to_numpy()[row], tr["snapshot_id"].to_numpy()):
+        raise RuntimeError("taker trades are not aligned with their frame")
     out = pd.DataFrame({
-        "climate_date": f["climate_date"].to_numpy()[row], "city": f["city"].to_numpy()[row],
-        "regime": f["regime"].to_numpy()[row], "local_hour": f["local_hour"].to_numpy()[row],
+        "climate_date": sub["climate_date"].to_numpy()[row], "city": sub["city"].to_numpy()[row],
+        "regime": sub["regime"].to_numpy()[row], "local_hour": sub["local_hour"].to_numpy()[row],
         "side": tr["side"].to_numpy(), "contracts": tr["contracts"].to_numpy(dtype="float64"),
         "fill": tr["fill"].to_numpy(dtype="float64"), "fee": tr["fee"].to_numpy(dtype="float64"),
         "payoff": tr["payoff"].to_numpy(dtype="float64"), "net1": tr["net1"].to_numpy(dtype="float64"),
