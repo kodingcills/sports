@@ -53,6 +53,11 @@ BR_COLS = ["b_rel_nwp", "b_rel_mkt", "b_z_mkt", "b_z_nwp", "b_hi_minus_max", "b_
 EDGE_INF = 1e3
 
 
+def br_cols(feature_set: str) -> list[str]:
+    """Bracket inputs: the fixed Milestone-2/3 columns plus a feature set's ``bracket_extra`` (Challenger v1.1)."""
+    return BR_COLS + list(FEATURE_SETS[feature_set].get("bracket_extra", []))
+
+
 @dataclass(frozen=True)
 class HurdleConfig:
     hidden: int = 64
@@ -116,7 +121,7 @@ def event_tensors(df: pd.DataFrame, k_max: int, feature_set: str = "m3"):
     below = ((hi_i < rM[codes]) & has_m[codes]).astype("float64")
     cons = df.loc[first, "cons_mean_f"].to_numpy(dtype="float64")
     out = {
-        "ev": ev, "br": np.stack([grid(df[c].to_numpy(dtype="float64"), 0.0) for c in BR_COLS], axis=-1),
+        "ev": ev, "br": np.stack([grid(df[c].to_numpy(dtype="float64"), 0.0) for c in br_cols(feature_set)], axis=-1),
         "elo": grid(e_lo, 0.0), "ehi": grid(e_hi, 0.0), "mask": grid(np.ones(len(df)), 0.0),
         "atom": grid(atom, 0.0), "below": grid(below, 0.0), "M": M, "cons": cons,
         "logp_mkt": grid(np.log(np.clip(df["p_market"].to_numpy(dtype="float64"), P_FLOOR, 1.0)), 0.0),

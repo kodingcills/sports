@@ -34,6 +34,11 @@ RESIDUAL_FEATURES = EVENT_FEATURES + MARKET_EVENT_FEATURES + BRACKET_FEATURES + 
 CAT_FEATURES = ["station_id", "local_hour_cat"]
 
 
+def cat_features(feature_set: str) -> list[str]:
+    """CatBoost categorical columns; a city-agnostic feature set (``+agn``) drops the station identity."""
+    return [c for c in CAT_FEATURES if not (c == "station_id" and FEATURE_SETS[feature_set].get("agnostic"))]
+
+
 def direct_features(feature_set: str) -> list[str]:
     fs = FEATURE_SETS[feature_set]
     return fs["event"] + fs["bracket"]
@@ -126,7 +131,8 @@ class LgbmResidual:
 
 def _cat_frame(df: pd.DataFrame, feature_set: str = "m2") -> pd.DataFrame:
     X = df[residual_features(feature_set)].copy()
-    X["station_id"] = df["station_id"].astype(str).to_numpy()
+    if "station_id" in cat_features(feature_set):
+        X["station_id"] = df["station_id"].astype(str).to_numpy()
     X["local_hour_cat"] = df["local_hour"].astype(int).astype(str).to_numpy()
     return X
 
@@ -154,17 +160,17 @@ class CatBoostResidual:
         best = self.cfg.max_rounds // 4
         if val.any() and (~val).any():
             m = self._model(self.cfg.max_rounds // 2, True)
-            m.fit(Pool(X[~val], y[~val], cat_features=CAT_FEATURES, baseline=base[~val]),
-                  eval_set=Pool(X[val], y[val], cat_features=CAT_FEATURES, baseline=base[val]))
+            m.fit(Pool(X[~val], y[~val], cat_features=cat_features(self.cfg.feature_set), baseline=base[~val]),
+                  eval_set=Pool(X[val], y[val], cat_features=cat_features(self.cfg.feature_set), baseline=base[val]))
             best = max(int(m.get_best_iteration()) + 1, 10)
-        self.model = self._model(best, False).fit(Pool(X, y, cat_features=CAT_FEATURES, baseline=base))
+        self.model = self._model(best, False).fit(Pool(X, y, cat_features=cat_features(self.cfg.feature_set), baseline=base))
         self.n_rounds = best
         return self
 
     def predict(self, te: pd.DataFrame) -> np.ndarray:
         from catboost import Pool
 
-        pool = Pool(_cat_frame(te, self.cfg.feature_set), cat_features=CAT_FEATURES,
+        pool = Pool(_cat_frame(te, self.cfg.feature_set), cat_features=cat_features(self.cfg.feature_set),
                     baseline=logit(te["p_market"].to_numpy()))
         raw = self.model.predict(pool, prediction_type="RawFormulaVal", thread_count=self.cfg.threads)
         return simplex_normalize(sigmoid(raw), event_codes(te))

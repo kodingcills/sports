@@ -39,9 +39,15 @@ class EmosPlusConfig:
     ridge_coef: float = 1e-3
     max_iter: int = 300
     min_train_rows: int = 200
+    # Challenger v1.1 city-agnostic mode: no per-station intercept (the field is left out of to_dict while
+    # it holds its default, so the Milestone-3 frozen configuration hash is unchanged)
+    city_intercepts: bool = True
 
     def to_dict(self) -> dict:
-        return asdict(self)
+        d = asdict(self)
+        if d["city_intercepts"]:
+            d.pop("city_intercepts")
+        return d
 
 
 def design(ev: pd.DataFrame) -> pd.DataFrame:
@@ -136,7 +142,8 @@ def fit_emos_plus(train_ev: pd.DataFrame, labels: np.ndarray, cfg: EmosPlusConfi
     cols = sorted(set(MU_COLS) | set(SIG_COLS) | set(SET_COLS))
     center = {c: float(np.nanmean(x[c])) if x[c].notna().any() else 0.0 for c in cols}
     scale = {c: (float(np.nanstd(x[c])) or 1.0) if x[c].notna().any() else 1.0 for c in cols}
-    model = EmosPlusModel(sorted(x["city"].unique()), center, scale, np.zeros(0), len(x), math.nan, False)
+    cities = sorted(x["city"].unique()) if cfg.city_intercepts else []
+    model = EmosPlusModel(cities, center, scale, np.zeros(0), len(x), math.nan, False)
     L = model.layout(len(model.cities))
     zmu, zsig, zset, city = model._z(x, MU_COLS), model._z(x, SIG_COLS), model._z(x, SET_COLS), model._city(x)
     M = x["M"].to_numpy()
