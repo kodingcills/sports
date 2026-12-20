@@ -222,11 +222,15 @@ def amm_config(components: frozenset, base: AMMConfig, sub: dict | None = None) 
 
 
 def simulate(f: pd.DataFrame, ex_m3: pd.DataFrame, ex_v2: pd.DataFrame, components, cfg: V2Config,
-             sub: dict | None = None, sizer=None) -> pd.DataFrame:
+             sub: dict | None = None, sizer=None, portfolio=None) -> pd.DataFrame:
     """Every posted order (incl. gated shadow orders) with its fill and settlement outcome.
 
     ``sizer`` (component A only): ``sizer(quotes, p, held, acfg, other_events_wc, portfolio_cap) -> [(quote, size)]``
-    replaces the unit-size ``amm.select_orders``; the realised-fill cap check below still applies."""
+    replaces the unit-size ``amm.select_orders``; the realised-fill cap check below still applies.
+
+    ``portfolio`` (component A only, a ``portfolio.PortfolioCapConfig``): adds the daily / regional / gross caps of
+    ``sports.v2.portfolio`` to the admission (same climate date, other events' still-resting orders included) and
+    checks them again on the realised positions after every event snapshot. ``None`` = unchanged behaviour."""
     sub = sub or {}
     comps = frozenset(components)
     acfg = amm_config(comps, cfg.amm, sub)
@@ -279,6 +283,17 @@ def simulate(f: pd.DataFrame, ex_m3: pd.DataFrame, ex_v2: pd.DataFrame, componen
                      for k, v in held.items() if k != ev and _same_date(k, ev))
         if sizer is not None and "A" in comps:
             chosen = sizer(qe["quotes"], p, pos, acfg, others, None)
+        elif portfolio is not None and "A" in comps:
+            from . import portfolio as pf
+
+            region = pf.region_of(SERIES_STATION[guard.series_of(ev)], portfolio.regions)
+            pothers = []
+            for k, v in held.items():
+                if k != ev and _same_date(k, ev):
+                    rr = rest[k][1] if (k in rest and rest[k][0] > ts) else []
+                    pothers.append((pf.region_of(SERIES_STATION[guard.series_of(k)], portfolio.regions),
+                                    int(pf.event_wc(v, rr)), int(pf.event_gross(v, rr))))
+            chosen = pf.select_orders(qe["quotes"], pos, acfg, region, pothers, portfolio, (), others, None)
         else:
             chosen = amm.select_orders(qe["quotes"], pos, acfg, others, None if "A" in comps else 10**12)
         rest[ev] = (ts + pd.Timedelta(minutes=cfg.window_min), [(q_.bracket, q_.side, z_, q_.price_cents)
@@ -310,12 +325,30 @@ def simulate(f: pd.DataFrame, ex_m3: pd.DataFrame, ex_v2: pd.DataFrame, componen
         held[ev] = new_pos
         if "A" in comps:  # runtime check of the cap guarantee on the realised fills
             assert amm.worst_case_loss_cents(new_pos) <= acfg.max_event_loss_cents, (ev, ts)
+        if portfolio is not None and "A" in comps:
+            _assert_portfolio(held, ev, portfolio)
     cols = ["snapshot_id", "event_ticker", "climate_date", "as_of_ts", "local_hour", "bracket", "side", "price_cents",
             "cost", "payoff", "filled", "gated", "zone", "p_market_row", "route", "queue", "edge", "contracts",
             "mid_move_our_side"]
     out = pd.DataFrame(rows, columns=cols)
     out["net1"] = out["payoff"] - out["cost"]
     return out
+
+
+def _assert_portfolio(held: dict, ev: str, pcfg) -> None:
+    """Realised (held-only) daily / regional / gross totals of ``ev``'s climate date are within the caps."""
+    from . import portfolio as pf
+
+    tot, gross, reg = 0, 0, defaultdict(int)
+    for k, v in held.items():
+        if _same_date(k, ev):
+            w = int(pf.event_wc(v, []))
+            tot += w
+            gross += int(pf.event_gross(v, []))
+            reg[pf.region_of(SERIES_STATION[guard.series_of(k)], pcfg.regions)] += w
+    assert pcfg.daily_wc_cents is None or tot <= pcfg.daily_wc_cents, (ev, tot)
+    assert pcfg.date_gross_cents is None or gross <= pcfg.date_gross_cents, (ev, gross)
+    assert pcfg.region_wc_cents is None or max(reg.values(), default=0) <= pcfg.region_wc_cents, (ev, dict(reg))
 
 
 def _same_date(ev_a: str, ev_b: str) -> bool:

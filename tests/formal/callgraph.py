@@ -268,8 +268,9 @@ def _has_io(stmt: ast.stmt) -> bool:
     return False
 
 
-def build_graph(overrides: dict[str, str] | None = None, extra_entries: tuple[str, ...] = ()) -> Graph:
-    mods = import_closure(overrides=overrides)
+def build_graph(overrides: dict[str, str] | None = None, extra_entries: tuple[str, ...] = (),
+                roots: tuple[str, ...] = SHADOW_ENTRY_MODULES) -> Graph:
+    mods = import_closure(roots, overrides=overrides)
     cols = {}
     for m, tree in mods.items():
         c = _Collector(m)
