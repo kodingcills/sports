@@ -294,3 +294,92 @@ def test_maker_roi_is_pnl_over_stake():
     m = SC.maker_metrics(SC.maker_arrays(o, bb), bb)
     assert m["stake"] == pytest.approx(0.70) and m["roi"]["est"] == pytest.approx(0.30 / 0.70)
     assert m["pnl"]["est"] == pytest.approx(0.30) and m["peak_stake_per_date"] == pytest.approx(0.40)
+
+
+# ---------------------------------------------------------------- end-to-end smoke test of score + report (synthetic)
+def _synthetic_tape(n_dates: int = 14, seed: int = 0) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """A synthetic evaluation frame / 1-minute tape over the 17 tickers (structure only; no real data)."""
+    from zoneinfo import ZoneInfo
+
+    from sports.contracts.schemas import STATIONS as REG
+
+    rng = np.random.default_rng(seed)
+    rows, candles = [], []
+    for ser, stn in sorted(unlock.SERIES_STATION17.items()):
+        tz = ZoneInfo(REG[ser].iana_tz)
+        for k in range(n_dates):
+            day = dt.date(2026, 9, 1) + dt.timedelta(days=k)
+            ev = f"{ser}-{day:%y%b%d}".upper()
+            centre = 70 + rng.normal(0, 3)
+            truth = centre + rng.normal(0, 2)
+            edges = [-np.inf, 66.5, 68.5, 70.5, 72.5, 74.5, np.inf]
+            win = int(np.searchsorted(edges, truth) - 1)
+            for h in (6, 10, 14, 17):
+                a = dt.datetime.combine(day, dt.time(h), tzinfo=tz).astimezone(dt.timezone.utc).replace(tzinfo=None)
+                pm = np.diff([0, *[float(1 / (1 + np.exp(-(e - centre) / 1.5))) for e in edges[1:-1]], 1])
+                pm = np.clip(pm, 0.02, None)
+                pm = pm / pm.sum()
+                pmod = np.clip(pm + rng.normal(0, 0.02, 6), 0.01, None)
+                pmod = pmod / pmod.sum()
+                for j in range(6):
+                    mt = f"{ev}-B{65.5 + 2 * j}"
+                    bid = max(0.01, round(pm[j] - 0.02, 2))
+                    ask = min(0.99, round(pm[j] + 0.02, 2))
+                    sid = f"{mt}@{a:%Y%m%dT%H%M}"
+                    rows.append({"snapshot_id": sid, "market_ticker": mt, "event_ticker": ev, "station_id": stn,
+                                 "climate_date": day, "as_of_ts": a, "local_hour": h, "bracket_lo": edges[j],
+                                 "bracket_hi": edges[j + 1], "bracket_rank": j, "bracket_order": j, "n_brackets": 6,
+                                 "yes_bid": bid, "yes_ask": ask, "yes_bid_str": f"{bid:.2f}", "yes_ask_str": f"{ask:.2f}",
+                                 "raw_mid": (bid + ask) / 2, "p_market": pm[j], "two_sided": True, "quote_fresh": True,
+                                 "quote_age_min": 1.0, "spread": ask - bid, "label_f": truth, "y": int(j == win),
+                                 "result": "yes" if j == win else "no", "volume": 100.0, "open_interest": 50.0,
+                                 "p_hybrid_stack": pmod[j], "p_emos_plus": pmod[j], "p_lgbm_residual": pmod[j],
+                                 "p_catboost_residual": pmod[j], "p_mlx_dist_net": pmod[j], "p_hurdle_bqn": pmod[j]})
+                    for m_ in range(1, 61):
+                        px = float(np.clip(pm[j] + rng.normal(0, 0.03), 0.01, 0.99))
+                        candles.append({"market_ticker": mt, "end_period_ts": a + dt.timedelta(minutes=m_),
+                                        "bid_close": bid, "ask_close": ask, "price_low": px - 0.01,
+                                        "price_high": px + 0.01, "volume": 1.0, "available_at_ts": a})
+    return pd.DataFrame(rows), pd.DataFrame(candles)
+
+
+def test_score_and_report_run_end_to_end_on_a_synthetic_tape(tmp_path, monkeypatch):
+    from sports.candidate.frames import sha256
+    from sports.spatial17 import report as RP
+
+    f, c1 = _synthetic_tape()
+    logs = tmp_path / "logs"
+    logs.mkdir()
+    monkeypatch.setattr(C, "OOS_EVAL", tmp_path / "eval.parquet")
+    monkeypatch.setattr(C, "OOS_CANDLES", tmp_path / "c1.parquet")
+    monkeypatch.setattr(C, "OOS_LOGS", logs)
+    monkeypatch.setattr(C, "LEDGER", tmp_path / "ledger_a.json")
+    monkeypatch.setattr(C, "ROOT_LEDGER", tmp_path / "ledger_b.json")
+    f.to_parquet(C.OOS_EVAL, index=False)
+    c1.to_parquet(C.OOS_CANDLES, index=False)
+    art = {"sha256": SPEC["candidate"]["probabilities"]["artifact_sha256"], "train_stations": sorted(C.DEV_STATIONS),
+           "train_max_climate_date": "2026-08-19"}
+    (logs / "predict.json").write_text(json.dumps({"eval_sha256": sha256(C.OOS_EVAL), "pred_sha256": "x",
+                                                   "coverage": {"synthetic": True}, "two_fits_bit_identical": True,
+                                                   "artifact": art}))
+    for c in R.G1_CUTOFFS:
+        (logs / f"g1_{pd.Timestamp(c):%Y%m%dT%H%M}.json").write_text(json.dumps(
+            {"cutoff": c, "trials": 3, "passed": True, "digest": "d", "planted_leak_controls": {
+                "asos_observations-1h": {"caught": True}, "nwp_point_forecasts-6h": {"caught": True}}}))
+    out = tmp_path / "res.json"
+    with unlock.scope17():
+        res = SC.run(out, B=60, log=lambda *a: None)
+    assert set(res["makers"]) == {"d1_A", "mid_A", "d1_maker", "d1_A_shared12"}
+    assert len(res["maker_per_city"]["d1_A"]) == 17 and len(res["bar1"]["per_city"]) == 17
+    assert res["makers"]["d1_A"]["worst_event_loss"]["est"] <= 3.0 + 1e-9
+    assert res["makers"]["mid_A"]["orders"] > 0  # the dummy quotes around the mid
+    assert [c["id"] for c in res["verdict"]["criteria"]] == ["B1_log_loss", "B2_taker", "B3_maker", "L_leakage"]
+    assert set(res["hypotheses"]) == {"H4_coastal_weakness_systematic", "H4b_pacific_marine_layer_weakness",
+                                      "H5_forecasting_alpha_beyond_spread_capture", "H6_14h_toxicity_cliff"}
+    # per-city books: the shared $12 book can only ever hold fewer fills than the 17 independent books
+    assert res["makers"]["d1_A_shared12"]["fills"] <= res["makers"]["d1_A"]["fills"]
+    with pytest.raises(R.LedgerRefused):  # scored once: the ledger now refuses
+        with unlock.scope17():
+            SC.run(out, B=60, log=lambda *a: None)
+    md = RP.render(json.loads(out.read_text()))
+    assert "Bar 4: per city" in md and "Bar 6: time of day" in md and md.count("| ") > 100
