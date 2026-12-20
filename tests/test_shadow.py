@@ -78,6 +78,22 @@ def test_maker_quotes_cancel_in_the_window_and_fill_only_on_a_cross():
     assert any(e["action"] == "fill" and e["side"] == "yes" for e in ev)
 
 
+def test_maker_quote_never_fills_on_a_book_inside_the_window():
+    """Regression: a quote resting from :50 used to fill on the first book inside :51-:56 (fills ran before the
+    adverse-selection cancel). It must be cancelled there instead, and only a later book may fill a re-post."""
+    mk = MakerSimulator(edge=D("0.02"))
+    mk.step(_book(T0.replace(minute=50, second=30)), 0.47)
+    yes_q = mk.quotes[("KXHIGHNY-26DEC19-B40.5", "yes")]
+    through = {"yes_dollars": [["0.4000", "5"]], "no_dollars": [[str(1 - yes_q.price + D("0.01")), "3"]]}
+    for ts in (T0.replace(minute=51, second=0), T0.replace(minute=56, second=59)):
+        mk.quotes[("KXHIGHNY-26DEC19-B40.5", "yes")] = yes_q
+        ev = mk.step(Book.from_api("KXHIGHNY-26DEC19-B40.5", ts, through), None)
+        assert {e["action"] for e in ev} == {"cancel"} and not mk.quotes
+    mk.quotes[("KXHIGHNY-26DEC19-B40.5", "yes")] = yes_q
+    ev = mk.step(Book.from_api("KXHIGHNY-26DEC19-B40.5", T0.replace(minute=57), through), None)
+    assert any(e["action"] == "fill" for e in ev)  # :57:00 is outside the window
+
+
 def test_read_only_session_refuses_every_write_and_portfolio_path():
     s = sc.ReadOnlySession()
     for m in ("POST", "PUT", "DELETE", "PATCH"):
