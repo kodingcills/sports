@@ -1,0 +1,23 @@
+{
+ "toolchain": "Python 3.12.13 (root .venv, read-only), z3-solver 5.5.0.0 from the uv cache on PYTHONPATH (no new wheel, no venv change), hypothesis 6.177.1, pytest 9.2.0",
+ "formal": {
+  "command": "pytest tests/formal/ --hypothesis-show-statistics (+ a scratch plugin counting z3.Solver.check / z3.Fixedpoint.query results per file)",
+  "result": {"passed": 162, "xfailed": 2, "failed": 0, "seconds": 72.7},
+  "suites": {
+   "test_z3_invariants.py": {"origin": "formal-verification", "tests": 66, "passed": 66, "z3_unsat": 148, "z3_unsat_split": "146 solver + 2 Datalog fixed point", "z3_sat_witnesses": 29, "hypothesis_examples": 0},
+   "test_hypothesis_properties.py": {"origin": "formal-verification", "tests": 29, "passed": 27, "xfailed": 2, "z3_unsat": 0, "hypothesis_properties": 27, "hypothesis_examples": 18939, "hypothesis_examples_note": "includes the 139 failing examples generated inside the two strict-xfail properties"},
+   "test_v2_formal.py": {"origin": "challenger-v2", "tests": 41, "passed": 41, "z3_unsat": 212, "z3_unsat_split": "211 solver + 1 Datalog fixed point", "z3_sat_witnesses": 2, "hypothesis_properties": 12, "hypothesis_examples": 7200, "model_check": {"states": 72194, "transitions": 1877044}},
+   "test_v12_formal.py": {"origin": "challenger-v1-2-orthogonal", "tests": 16, "passed": 16, "z3_unsat": 29, "z3_sat_witnesses": 5, "hypothesis_properties": 4, "hypothesis_examples": 1212},
+   "test_candidate_formal.py": {"origin": "candidate-v1-2-a (new)", "tests": 12, "passed": 12, "z3_unsat": 288, "hypothesis_properties": 2, "hypothesis_examples": 1200}
+  },
+  "totals": {"inherited_tests": 152, "inherited_passed": 150, "inherited_xfailed": 2, "new_tests": 12, "z3_unsat_inherited": 389, "z3_unsat_new": 288, "z3_unsat_total": 677, "z3_sat_witnesses_and_negative_controls": 36, "hypothesis_examples_total": 28551, "model_check_states": 72194, "model_check_transitions": 1877044},
+  "xfail": {
+   "test_floored_kelly_worst_case_loss_below_bankroll_counterexample": "strict xfail, spec note 3 of formal-verification: kelly.solve_event keeps wealth > 0 only for the continuous optimum; flooring a fractional hedge leg can push the worst-case loss above the bankroll (toy: $1.50 bankroll, cap 2 -> $1.532). Frozen M3 sizing, not changed; the candidate does not use Kelly (the diagnostic Kelly row is clipped by Component A's $3.00 cap, proven for sizes 1..10).",
+   "test_dev_simulator_cancel_window_matches_the_live_rule": "strict xfail, spec note 2 of formal-verification: the development simulator (dev_stats.maker_fills and sports.v2's M3 pull set) ignores 1-minute candles ending :52-:56, i.e. prints :51:00-:55:59, while the pre-registered live rule pulls :51:00-:56:59. Every maker row in this report, Component A included, inherits this one-minute offset."
+  }
+ },
+ "targeted_regressions": {"files": ["test_candidate", "test_v12", "test_v12_leakage", "test_real_data_v12", "test_v2_backtest", "test_shadow", "test_shadow_m4", "test_kalshi_contracts", "test_m3_components", "test_arena_components", "test_leakage_invariance", "test_bracket_math", "test_v11", "test_v11_leakage"], "passed": 361, "failed": 0},
+ "full_suite": {"passed": 613, "skipped": 26, "xfailed": 2, "failed": 0, "seconds": 119.2,
+  "skipped_detail": "test_real_data_arena (8), test_real_data_m3 (9), test_real_data_leakage (6) need data/sports.duckdb inside the checkout and copy the 844 MB store to disk (the M3 and leakage ones also read dates after 2026-08-20); test_real_data_v11 (3) clones the whole store, holdout rows included, into memory. All four were deliberately not pointed at the root store. test_real_data_v12 (3) and the real-data test of test_v2_backtest ran against the root store opened read_only=True."},
+ "merge_state_check": {"full_suite_before_candidate_code": {"passed": 593, "skipped": 26, "xfailed": 2, "failed": 0}, "formal_before_candidate_code": {"passed": 150, "xfailed": 2}}
+}

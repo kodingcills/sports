@@ -1,0 +1,56 @@
+{
+ "lamp_gap_dates": [
+  "2026-03-27",
+  "2026-03-28",
+  "2026-03-29"
+ ],
+ "rows": {
+  "m3_maker": {
+   "gap_pnl": 8.750000000000004,
+   "gap_fills": 100,
+   "other_pnl": 424.75,
+   "other_fills": 10956
+  },
+  "s4_maker": {
+   "gap_pnl": 4.770000000000001,
+   "gap_fills": 98,
+   "other_pnl": 551.0,
+   "other_fills": 11332
+  },
+  "m3_A": {
+   "gap_pnl": 7.739999999999999,
+   "gap_fills": 126,
+   "other_pnl": 450.86,
+   "other_fills": 15451
+  },
+  "s4_A": {
+   "gap_pnl": 2.219999999999999,
+   "gap_fills": 116,
+   "other_pnl": 525.48,
+   "other_fills": 15521
+  },
+  "s3_maker": {
+   "gap_pnl": 5.41,
+   "gap_fills": 94,
+   "other_pnl": 499.70000000000005,
+   "other_fills": 11156
+  }
+ },
+ "event_ll_vs_market": {
+  "m3": {
+   "gap": -0.0967001837565893,
+   "gap_event_snapshots": 60,
+   "other": -0.030497236397671976
+  },
+  "s3_lamp_ifs": {
+   "gap": -0.08388320830972926,
+   "gap_event_snapshots": 60,
+   "other": -0.032756840617044425
+  },
+  "s4_agn": {
+   "gap": -0.06435108584271305,
+   "gap_event_snapshots": 60,
+   "other": -0.03523347777631456
+  }
+ }
+}

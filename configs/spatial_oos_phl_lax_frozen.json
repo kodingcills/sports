@@ -1,0 +1,47 @@
+{
+ "name": "One-shot spatial out-of-sample test of release candidate v1.2-a on Philadelphia and Los Angeles",
+ "status": "FROZEN, NOT RUN. No Philadelphia or Los Angeles row, request, file or descriptor exists on this branch.",
+ "frozen": "2026-12-20, after the candidate-v1-2-a development run (reports/candidate-v1-2-a-dev.md) and before any KPHL / KLAX data is ingested",
+ "unlock_requirement": "Running this test requires owner sign-off and then exactly ONE reviewed guard-unlock commit that (a) adds KPHL / KXHIGHPHIL / KLAX / KXHIGHLAX to the allow-lists of sports.v12.guard, sports.v2.guard and sports.candidate.frames for this run only, (b) changes nothing else (no model, feature, threshold, fill-model or execution parameter), and (c) records this file's sha256. The test is scored exactly once; its result is appended to a ledger and the run refuses to repeat while that entry exists. Any failure of a bar below is final for this candidate: no re-tuning and no re-run on these cities.",
+ "candidate": {
+  "frozen_code_commit": "285b490031b1cc16159f4e41a144a0ff2b5905a8",
+  "frozen_code_commit_note": "pre-registration commit of candidate-v1-2-a: sports.candidate (loader, scorer) on top of the merged challenger-v1-2-orthogonal e2964d8 + formal-verification 95937f2 + challenger-v2 50190fd; the development results were produced by this code unchanged",
+  "probabilities": {
+   "step": "s4_agn",
+   "spec": "m3+lamp+ifs+agn:agn:hurdle=m3+lamp+agn",
+   "column": "p_hybrid_stack",
+   "hyperparameters": "frozen M3, configs/m3_frozen.json sha256 fabd14a45037846fce3d63b58be8a6ca486e5526aab44aa09191063f65fca115",
+   "features": "exactly the configs/v12_preregistration.json lamp (14 event + 1 bracket) and ifs (8 event + 1 bracket) groups, same sources, cycles, availability lags (LAMP HH:30Z usable from HH:40Z, max age 6 h; IFS 00Z from 08:45Z, 12Z from 19:45Z, nearest 0.25 deg grid point, mx2t3 15Z-24Z) and missing-data rule; city-agnostic: no city id, no station categorical, no EMOS+ city intercepts, static station descriptors (latitude, elevation, water proximity) built for KPHL / KLAX by the same code as for the development stations",
+   "training": "walk-forward exactly as frozen (weekly folds, 1-day embargo); every model is fitted on the FIVE DEVELOPMENT STATIONS ONLY (KNYC, KMDW, KMIA, KAUS, KDEN) and applied to KPHL / KLAX: no Philadelphia or Los Angeles label ever enters a fit, a stack weight, a calibration or an ACI interval"
+  },
+  "execution": {
+   "mode": "component_A",
+   "selected_by": "the rule registered in configs/candidate_v1_2_a_preregistration.json before scoring: eligible modes have development worst-case event loss <= $3.00; s4 simple maker $4.95 (ineligible), s4 + Component A $3.00 (eligible) -> Component A. On development dates Component A earned less than the simple maker on s4 probabilities (-$28.07 [-$78.31, +$22.42]); it is frozen for its proven exposure cap, not for P&L.",
+   "config": "sports.v2 Component A as committed in challenger-v2 50190fd: gamma 0.02, half-spread max(1c, 1c + 4c r(1-r)), min edge 2c, <= 1 tick inside / <= 3 ticks behind the touch, two-sided, Jacobian inventory skew on, simplex skew off, router off, toxicity schedule / gating / premium off, unit size (1 contract per order), caps $3.00 worst-case event loss over every fill subset, 3 contracts one-sided per bracket, $12.00 portfolio",
+   "anchors": "fixed clock 06 / 10 / 14 local (17:00 excluded), 25-min observation lag spine",
+   "fill_model": "60-minute rest, strict trade-through on 1-minute prints (touch never fills), prints in candles ending :52-:56 ignored (M3 pull set), maker fee 0, held to settlement",
+   "sizing": "unit size; the fixed-Kelly diagnostic is NOT part of the candidate"
+  }
+ },
+ "targets": {
+  "series": ["KXHIGHPHIL", "KXHIGHLAX"],
+  "stations": ["KPHL", "KLAX"],
+  "climate_dates": ["2025-05-16", "2026-08-20"],
+  "date_note": "the development window, so the test is purely spatial; dates after 2026-08-20 are excluded because 2026-08-21..2026-12-18 is the consumed M3 temporal holdout and later dates belong to the live shadow",
+  "status_at_freeze": "untouched: never downloaded, ingested, featurised, predicted or scored by any branch"
+ },
+ "pass_bar": {
+  "all_must_hold": true,
+  "pooled_over": "KXHIGHPHIL + KXHIGHLAX together (per-city results are reported, not gating)",
+  "bootstrap": "circular moving-block over the ordered OOS climate dates, block 7 days, B = 2,000, seed 20261220",
+  "criteria": [
+   {"id": "B1_log_loss", "rule": "event delta log-loss (s4 hybrid stack minus market) 95% CI upper bound < 0"},
+   {"id": "B2_pnl", "rule": "net maker P&L (Component A, unit size, 17:00 excluded) 95% CI lower bound > 0"},
+   {"id": "B3_psr", "rule": "PSR(0) of the daily P&L >= 0.95"},
+   {"id": "B4_edge_per_fill", "rule": "net P&L per filled contract >= +1.0c (point estimate)"},
+   {"id": "B5_worst_event", "rule": "worst-case settlement loss of any event's final held position <= $3.00"},
+   {"id": "B6_leakage", "rule": "G1 leakage proof passes on the OOS store: randomising / deleting every row available after the cutoff in every point-in-time table (incl. lamp_hourly, ifs_point, kalshi_candles) leaves the M3 + v1.1 + v1.2 features and every model's walk-forward predictions for KPHL / KLAX bit-identical, and the planted-leak negative controls (LAMP read 1 h early, IFS read 6 h early) are caught"}
+  ]
+ },
+ "trials": {"before_oos": 1369, "oos_rows": 1, "note": "the OOS run is one confirmatory test, scored once"}
+}
