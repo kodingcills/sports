@@ -8,6 +8,9 @@ Every ingest request, stored row, feature row, fit and benchmark goes through th
   further, so nothing after the development end is ever stored.
 * Stations: only ``KNYC``, ``KMDW``, ``KMIA``, ``KAUS``, ``KDEN``. ``KPHL`` / ``KXHIGHPHIL`` and ``KLAX`` /
   ``KXHIGHLAX`` are refused by name (and every other station by non-membership).
+* Spatial unlock: inside ``sports.spatial.unlock.scope()`` only, the concrete asserts below also admit KPHL /
+  KXHIGHPHIL and KLAX / KXHIGHLAX (the one-shot run of ``configs/spatial_oos_phl_lax_frozen.json``). The pure
+  predicates (``station_allowed`` etc., verified by Z3) are unchanged and always refuse them.
 * Files: any path whose name contains ``holdout`` (and the M3 holdout artifacts) is refused before open.
 * Point in time: a feature row is admissible only if ``available_ts <= decision_ts``. LAMP cycle ``HH:30Z``
   is published at ``HH:36Z``; it is used from ``HH:40Z`` (``LAMP_LAG_S``). IFS 00Z is used from 08:45Z and
@@ -26,6 +29,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from sports.spatial import unlock
 from sports.v11 import guard as g11
 
 UTC = dt.timezone.utc
@@ -120,7 +124,7 @@ def assert_date(d, what: str = "date") -> dt.date:
 
 def assert_station(station: str) -> str:
     s = str(station).upper()
-    if not station_allowed(s):
+    if not (station_allowed(s) or unlock.station_ok(s)):
         raise DevGuardViolation(f"station {station!r} is not a development station {DEV_STATIONS}")
     return s
 
@@ -136,7 +140,8 @@ def assert_source_frame(df: pd.DataFrame, name: str, date_col: str, ts_col: str 
     d = pd.to_datetime(df[date_col])
     if d.max().date() > DEV_END or d.min().date() < DATA_FIRST:
         raise DevGuardViolation(f"{name}: {date_col} {d.min().date()}..{d.max().date()} outside {DATA_FIRST}..{DEV_END}")
-    bad = sorted({s for s in df["station_id"].astype(str).unique() if not station_allowed(s)})
+    bad = sorted({s for s in df["station_id"].astype(str).unique()
+                  if not (station_allowed(s) or unlock.station_ok(s))})
     if bad:
         raise DevGuardViolation(f"{name}: non-development stations {bad}")
     g11.assert_frame_ts(df, ts_col, name)
@@ -161,11 +166,13 @@ def assert_pit(df: pd.DataFrame, avail_cols: list[str], decision_col: str = "as_
 
 def assert_frame(df: pd.DataFrame, name: str = "frame") -> None:
     g11.assert_frame_dates(df, name=name)
-    bad = sorted({s for s in df["station_id"].astype(str).unique() if not station_allowed(s)})
+    bad = sorted({s for s in df["station_id"].astype(str).unique()
+                  if not (station_allowed(s) or unlock.station_ok(s))})
     if bad:
         raise DevGuardViolation(f"{name}: non-development stations {bad}")
     for c in ("market_ticker", "event_ticker"):
         if c in df.columns:
             ser = {t.split("-", 1)[0] for t in df[c].astype(str).unique()}
-            if ser & set(FORBIDDEN) or ser - set(g11.DEV_SERIES):
-                raise DevGuardViolation(f"{name}: non-development series {sorted(ser - set(g11.DEV_SERIES))}")
+            ser_ok = {x for x in ser if unlock.series_ok(x)}
+            if (ser - ser_ok) & set(FORBIDDEN) or ser - ser_ok - set(g11.DEV_SERIES):
+                raise DevGuardViolation(f"{name}: non-development series {sorted(ser - ser_ok - set(g11.DEV_SERIES))}")
