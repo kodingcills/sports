@@ -8,7 +8,8 @@ live shadow daemon; probe 4). Decided policies: Gate G2 = pre-settlement CLI
 match (section 7); default taker-fee rounding = whole cent (section 4.5);
 observation availability lags HFMETAR 25 min, METAR/SPECI 25 min (section 4.6,
 Milestone 3; the Milestone-2 HFMETAR 15 min is the lag-sensitivity variant);
-frozen holdout 2026-08-21..2026-12-18, scored exactly once (section 12.1).
+frozen holdout 2026-08-21..2026-12-18, scored exactly once (section 12.1). Challenger v1.1
+(section 13) is development-only (climate dates <= 2026-08-20).
 
 | Probe | Path | Scope |
 |---|---|---|
@@ -949,4 +950,57 @@ uv run python -m sports.m3 holdout --db data/sports.duckdb --report reports/mile
 uv run python -m sports.shadow --once                               # one live paper cycle
 uv run python -m sports.ingest.aifs_daily                           # log the newest AIFS cycle
 uv run pytest
+```
+
+---
+
+## 13. Challenger v1.1 (development only; `src/sports/v11/`, report `reports/challenger-v1-1-dev.md`)
+
+### 13.1 Guard (`v11/guard.py`)
+
+Every v1.1 ingestion, feature build, fit, selection and benchmark calls the guard first: climate dates
+`<= 2026-08-20`, timestamps `<= 2026-08-21 04:00 UTC`, stations KNYC / KMDW / KMIA / KAUS / KDEN and their
+offices OKX / LOT / MFL / EWX / BOU only. Philadelphia and Los Angeles (`KXHIGHPHIL`, `KXHIGHLAX`, KPHL,
+KLAX, WFO PHI / LOX) are refused by name (spatial out-of-sample set, untouched); holdout artifacts are
+refused by file name. Violations raise `DevGuardViolation` (a `HoldoutViolation`). `data/sports.duckdb`
+is only opened read-only and copied into the in-memory development store (`holdout.make_dev_store`).
+
+### 13.2 New sources (`v11/ingest.py`; side store `data/v11_features.duckdb`, git-ignored)
+
+| Source | Product | `available_at_ts` |
+|---|---|---|
+| NWS Area Forecast Discussion | IEM AFOS `AFD<WFO>` zip, offices of 13.1 | WMO header DDHHMM anchored to the IEM file time + 15 min |
+| NBM qmd TMAX percentiles | NODD `blend.<D>/<CC>/qmd/...co.grib2`, CC 00/06/12, window ending 06Z D+1, q 10/25/50/75/90 | `init + 31,446 s` (`PUBLISH_LAG_SECONDS["NBM_QMD"]`) |
+
+AFD rows form the point-in-time table `afd_products`; qmd rows join `nwp_point_forecasts` (source
+`NBM_QMD`). Both are perturbed by G1 (`run.V11_TABLES` = the five M3 point-in-time tables + `afd_products`).
+Verified but not ingested (cost or no point-in-time stamp): IEM 1-min ASOS (≈5.5-day publication delay),
+IEM 5-min ASOS (404), GEFS perturbed members (~113K messages), ECMWF IFS ENS on AWS (throttled, ~80 GB),
+AIGEFS (re-copied objects), AIFS ensemble (no history over most of the window).
+
+### 13.3 Feature groups (`features/v11_names.py`, `v11/features.py`)
+
+Composite feature-set names `m3+<group>...` resolve in `features.store.FEATURE_SETS`: `intra` (OLS
+temperature slopes 30 min-3 h, time since and drop below the day's observed max, peaked flag, 3-h trends of
+dew point / wind / altimeter / sky, ceiling, visibility, weather, solar geometry), `afd` (deterministic
+lexicon flags of the newest discussion), `ens` (NBM qmd median / IQR / 10-90 width / Bowley skew / mass
+below M_t, multi-source skew / MAD / MOS-minus-dynamical, bracket-edge distances, per-bracket qmd
+probability conditioned on `T >= M_t`), `stn` (static station descriptors and walk-forward 30-day NBM
+bias / error spread, CLI-high climate, diurnal range, peak hour), and `agn` (city-agnostic: implies
+`stn`, drops `city_code` and the station-keyed onshore features, removes the CatBoost station categorical
+and the EMOS+ city intercepts). `m2` / `m3` are unchanged and the M3 frozen configuration hash is
+unchanged (tested). The Hurdle-BQN head can take its own feature set (`run.arena_config(hurdle_fs=)`).
+
+### 13.4 Commands
+
+```
+uv run python -m sports.v11.ingest afd            # IEM AFOS, 5 development offices
+uv run python -m sports.v11.ingest qmd            # NBM qmd percentiles, 3 processes
+uv run python -m sports.v11.run --db <sports.duckdb> frame
+uv run python -m sports.v11.run --db <sports.duckdb> step <name> <feature_set> [--agn] [--hurdle-fs FS]
+uv run python -m sports.v11.analyze ablation s0_m3 <step>[@<reference>] ...
+uv run python -m sports.v11.analyze final s0_m3 <v11 step> --extra <steps> --calib
+uv run python -m sports.v11.run --db <sports.duckdb> g1 <feature_set>[:agn][:hurdle=FS] ...
+uv run python -m sports.v11.report
+SPORTS_DB=<sports.duckdb> uv run pytest
 ```

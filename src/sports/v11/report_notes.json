@@ -1,0 +1,140 @@
+{
+ "sources_intro": "Every new external source was checked live (2026-12-19) for endpoint format, coverage at both ends of the development window (2024-12-19 for training, 2025-05-16 .. 2026-08-20 scored), rate limits and a defensible availability time before any ingestion code was written. Only the five development stations / offices were requested.",
+ "sources": [
+  [
+   "IEM 5-min ASOS",
+   "`cgi-bin/request/asos5min.py`",
+   "none: HTTP 404 (re-checked 2026-12-19)",
+   "\u2014",
+   "not available"
+  ],
+  [
+   "IEM 1-min ASOS (DSI-6405)",
+   "`cgi-bin/request/asos1min.py`",
+   "archive covers the window (KNYC 2025-07-01 18:00-18:04 UTC returned 87/87/86/86/86 F)",
+   "published ~5.5 days after the observation (probe 2, SPEC 4.6): `available_at >= obs day + 6 d`; whole F only",
+   "dropped: never available at an intraday snapshot (offline validation only)"
+  ],
+  [
+   "5-min HFMETAR (MADIS HF)",
+   "IEM `cgi-bin/request/asos.py` `report_type=1` (already in the store)",
+   "KAUS 209,727, KDEN 187,752, KMDW 209,371, KMIA 204,666 rows from 2024-12-18; **none for KNYC** (no MADIS HF feed for Central Park)",
+   "`obs_ts + 25 min` (above the 23.8-min worst first-seen IEM latency; M3 primary)",
+   "used: `intra` group (slopes, time since max, peaked); T-group is whole C"
+  ],
+  [
+   "Hourly METAR / SPECI (RMK 6-h max `1snnn`, `Annnn`, sky, weather, visibility)",
+   "IEM `asos.py` `report_type=3/4` (in the store)",
+   "~17.5K METAR + 2.2-3.9K SPECI per station from 2024-12-18",
+   "`obs_ts + 25 min`",
+   "used: 6-h max already in the M3 running max; v1.1 adds 3-h trends, ceiling, visibility, weather flags (`intra`)"
+  ],
+  [
+   "NWS Daily Summary Message (DSM)",
+   "IEM AFOS `DSM<site>` (in the store)",
+   "2,180-3,494 issuances per station from 2024-12-17",
+   "`max(WMO header, IEM file time)`",
+   "already an M3 input (`dsm_max_f`, running max); unchanged"
+  ],
+  [
+   "NWS Area Forecast Discussion",
+   "IEM AFOS `cgi-bin/afos/retrieve.py?pil=AFD<WFO>&fmt=zip` for OKX, LOT, MFL, EWX, BOU only (LOX / PHI refused by `guard.assert_wfo`)",
+   "20,168 products 2024-12-17 .. 2026-08-20, largest gap between consecutive issuances 13.2 h (MFL; 9.6-12.7 h elsewhere; table below)",
+   "issued = WMO header DDHHMM anchored to the IEM file-name time (equal on every sampled product); `available_at = issued + 15 min` (no first-seen archive exists, so a conservative transmission margin)",
+   "ingested and tested (`afd` group, deterministic regex lexicon, no paid API); **dropped by the ablation**"
+  ],
+  [
+   "NBM quantile-mapped TMAX percentiles (qmd)",
+   "NODD `noaa-nbm-grib2-pds` `blend.<D>/<CC>/qmd/blend.t<CC>z.qmd.f<FFF>.co.grib2` (+`.idx`): 00Z f030 `12-30 hour max`, 06Z f024 `6-24`, 12Z f018 `0-18` (all end 06Z D+1), 99 levels; pulled 10/25/50/75/90%",
+   "present at 2024-12-19, 2025-05-16 and 2026-08-20 for all three cycles; **1,830 / 1,830 files, 0 missing**",
+   "`init + 31,446 s` (probe-2 p99 + 10 min = 524 min; e.g. the 2025-07-01 00Z object was written 07:19Z, used from 08:44Z); S3 LastModified never used",
+   "ingested (`ens` group)"
+  ],
+  [
+   "GEFS 0.25 deg perturbed members",
+   "NODD `noaa-gefs-pds` `gefs.<D>/<CC>/atmos/pgrb2sp25/gepNN.t<CC>z.pgrb2s.0p25.f<FFF>`",
+   "present (e.g. gep01 2025-06-01 00Z f024 `TMAX:2 m:18-24 hour max`, ~0.42 MB per member message)",
+   "`init + 15,780 s` (GEFS constant)",
+   "verified, not ingested: 3 cycles x 2 windows x 31 members x 610 days = ~113K messages (~48 GB) for the window; GEFS mean / spread are already M3 inputs and NBM qmd carries a calibrated distribution shape at ~1/10 of the volume"
+  ],
+  [
+   "ECMWF IFS ENS (51 members)",
+   "AWS `ecmwf-forecasts` `<D>/00z/ifs/0p25/enfo/<D>000000-<S>h-enfo-ef.grib2` + `.index` (`2t`, `mx2t3` per member, ~0.64 MB each)",
+   "objects present (HEAD 200) on 2024-12-19, 2025-05-16 and 2026-08-20",
+   "00Z 24-h objects last-modified 08:41Z (2024-12-19), 08:40Z (2025-05-16), 07:40Z (2026-08-20); a lag study would be needed before use",
+   "verified, not ingested: whole-object GETs throttled (HTTP 503 SlowDown three times on a 1.9 MB index; only byte ranges succeeded) and ~80 GB of member messages for the window"
+  ],
+  [
+   "NOAA AIGEFS",
+   "NODD `noaa-nws-graphcastgefs-pds`",
+   "archive exists but objects were re-copied (probe 2: LastModified lags 77-281 days; 24/80 recent cycle-fxx > 24 h)",
+   "no trustworthy historical availability time",
+   "not used (no honest point-in-time stamp)"
+  ],
+  [
+   "ECMWF AIFS",
+   "AWS `ecmwf-forecasts` `<D>/00z/aifs-single/...` and `aifs-ens/`",
+   "`aifs-single` (deterministic) present on 2025-06-01; `aifs-ens` empty on 2025-06-01",
+   "same throttled bucket",
+   "not used: no perturbed members over most of the window; deterministic AI guidance already enters M3 as AIGFS (from 2026-04-16)"
+  ]
+ ],
+ "guard": "**Development data only.** Every number comes from climate dates 2025-05-16 .. 2026-08-20 (models train from 2024-12-19). `data/sports.duckdb` was opened read-only and copied into the in-memory development store (`holdout.make_dev_store`: nothing available after 2026-08-21 04:00 UTC, no market, label or snapshot after 2026-08-20). `v11.guard` asserts `max(climate_date) <= 2026-08-20` (and `max(timestamp) <= 2026-08-21 04:00 UTC`) on every request window, feature frame, evaluation frame, label set and 1-minute candle set, refuses holdout files (`data/m3_holdout.json`, the ledger, any `*holdout*` name; none was opened) and refuses Philadelphia and Los Angeles by name (`KXHIGHPHIL`, `KXHIGHLAX`, KPHL, KLAX, WFO PHI / LOX): no request, row or descriptor for them exists. New raw files and caches live in the git-ignored `data/v11_cache/` and `data/v11_features.duckdb`. The M3 baseline was regenerated inside this pipeline and reproduces the stored M3 development predictions bit for bit (max |\u0394p| = 0 for all six models; stack log-loss 0.686534, flat taker $290.83 on 8,896 trades).",
+ "brief": [
+  "**The 8-10c middle-bracket target was not reached.** Gross edge per contract on 20-80c brackets (flat taker \u03b8 0.02, 17:00 excluded): M3 +7.46c [+5.71, +9.30] \u2192 v1.1 +6.97c [+5.25, +8.75]; overall +6.29c \u2192 +6.06c. No v1.1 configuration exceeded +7.52c. v1.1 takes more trades (8,658 vs 8,240), so the extra trades are lower-edge. The closest any v1.1 row gets is the contract-weighted middle gross edge under fixed Kelly sizing, +7.83c [+6.02, +9.63] vs +7.11c [+5.28, +8.99] for M3 under the same rule.",
+  "**Bar 1 moved by less than its noise.** Challenger v1.1 (city-agnostic, `m3+ens+agn`, hurdle on `m3+agn`): event \u0394 log-loss vs market \u22120.0314 [\u22120.0362, \u22120.0264] vs M3 \u22120.0309 [\u22120.0357, \u22120.0260]; paired v1.1 \u2212 M3 \u22120.0004 [\u22120.0024, +0.0015]. Middle 20-80c: \u22120.0086 [\u22120.0120, \u22120.0052] vs \u22120.0091; paired +0.0005 [\u22120.0011, +0.0020]. Calibration stays right-sized: slope 1.000 [0.961, 1.043] overall, 0.987 [0.898, 1.081] in the middle.",
+  "**Ablation.** Of four new groups only `ens` (NBM qmd percentiles, multi-source skew / disagreement, bracket-edge proximity, qmd bracket prior) was kept (\u22120.0005 [\u22120.0025, +0.0015]). Intraday physics + solar geometry (+0.0023 [+0.0008, +0.0039]) and the AFD lexicon flags (+0.0031 [+0.0014, +0.0049]) made the stack significantly worse; station descriptors in city-ID mode were neutral (+0.0001). The mechanism is the Hurdle-BQN head (the largest stack weight): with frozen hyperparameters its log-loss rises with every added input (0.6897 \u2192 0.6987 with intraday) while LightGBM, CatBoost and MLX gain; routing new features away from the hurdle gives the best city-ID result (`s5`, \u22120.0009 [\u22120.0023, +0.0006] vs M3).",
+  "**City-agnostic mode preserves Bar 1 against M3 but gives back a little against city-ID v1.1:** +0.0004 [\u22120.0015, +0.0023] event and +0.0010 [\u22120.0004, +0.0025] middle vs `s5` (both n.s.). The trees are better without city ids (LightGBM 0.6913 vs 0.6916, CatBoost 0.6917 vs 0.6924); EMOS+ loses most without its city intercepts (0.9160 \u2192 0.9405). It is the primary v1.1 candidate as briefed, and the one to pre-register for the zero-shot KXHIGHPHIL / KXHIGHLAX test.",
+  "**Bar 2 on the same snapshots (development, in-sample to the v1.1 choices).** Flat taker ex-17:00 $294.20 \u2192 $290.26 (paired \u2212$3.94 [\u221264.46, +59.94]); maker ex-17:00 $433.50 \u2192 $468.75 (paired +$35.25 [\u221228.35, +102.81]; fill rate 52.7% \u2192 52.9%, adverse selection 2.71c \u2192 2.57c per fill, net per fill 3.92c \u2192 4.13c, daily Sharpe 0.353 \u2192 0.380). Fixed Kelly (no second Baker-McHale shrink, 17:00 excluded) $2,624.97 \u2192 $3,107.18, paired +$482.21 [+113.68, +844.79] \u2014 the only paired difference whose CI excludes 0, from a sizing rule that compounds model differences on many small edges. Removing the double shrink itself is the larger lever (M3: $1,058.99 frozen Kelly \u2192 $2,624.97 fixed).",
+  "**Post-hoc recalibration does not help:** walk-forward Beta (+0.0004 [\u22120.0002, +0.0011]) and isotonic (+0.0025 [+0.0008, +0.0042]) both worsen the stack, which is already calibrated; v1.1 ships uncalibrated.",
+  "**G1: zero leakage** on the real development store for every v1.1 feature column and every model's walk-forward predictions of two configurations; the synthetic G1 catches all four negative controls (AFD by issue time, observations by obs time, qmd by init time, CLI without availability). Tests: see section 5.",
+  "**Trials.** v1.1 evaluated 9 model configurations (7 feature / routing / city-mode variants + 2 recalibrations) and 36 new strategy rows; cumulative strategy trials 1,289 \u2192 1,325.",
+  "**Verdict.** On development data v1.1 is a lateral move on Bar 1 and on the taker rule; its value is (i) a city-agnostic model that does not lose to M3 and can be scored zero-shot on untouched stations, (ii) a verified NBM-qmd distributional input, and (iii) a measured negative result for intraday-physics and AFD features under the frozen heads. The money levers remain execution (maker) and sizing (no double shrink), as in the M3 diagnosis."
+ ],
+ "ablation_intro": "Rule fixed before the first v1.1 result: a step is kept when, against its reference on the same 9,161 scored event snapshots, the stack's event log-loss falls (paired mean difference < 0) and the 20-80c middle per-market log-loss does not rise (<= 0). Bar-2 columns are reported, never used to select. Stage A screened each group alone against M3 with every model receiving it. Stage B (added after `s1`, counted as trials): when a group was rejected while the trees / MLX improved and the hurdle degraded, the same group was retried with the Hurdle-BQN head kept on its previous features (`s1r`). Stage C combined the kept groups, routing a group to the hurdle only if the hurdle itself improved in that group's screen (none did): `s5`. Stage D removed city identity (`s6`). CIs: date-clustered bootstrap, 462 dates, B = 2,000. \u0394 = model \u2212 market (or step \u2212 reference); negative is better.",
+ "ablation_reading": "Reading: the stack's Bar-1 edge is hard to move with more inputs. The market microprice already absorbs what the hourly observation stream says (M3 already has the running max, current temperature, heating rates, wind, sky, dew point, DSM), and the new intraday / AFD inputs mostly add dimensions in which the frozen Hurdle-BQN over-fits (its development log-loss rises in 2025-06 and 2026-04 blocks by +0.04 per event snapshot with intraday features). The NBM qmd percentiles are the one source with incremental signal for the trees (LightGBM 0.6940 \u2192 0.6916, CatBoost 0.6954 \u2192 0.6924), consistent with a calibrated distribution shape the single-number guidance lacks. None of these differences is individually significant except the two harmful groups.",
+ "h2h_intro": "Same 9,161 event snapshots / 54,966 market snapshots (2025-05-16 .. 2026-08-20), fixed clock, 25-min observation lag, frozen M3 hyperparameters and thresholds. M3 frozen = `configs/m3_frozen.json` regenerated (bit-identical). Challenger v1.1 = `s6_ens_agn`. Paired columns resample the same dates for both models. Maker rule as in the M3 diagnosis (join the touch at the snapshot, 60-minute rest, fill only on a strictly better print, prints during :51-:56 ignored, maker fee 0, held to settlement) with the 17:00 anchor removed. Kelly as frozen in M3 ($50 notional per event snapshot, <= 10 contracts per bracket and side, $60 cross-city synoptic cap); 'fixed' drops the Baker-McHale shrink (the stack is already pooled toward the market) and the 17:00 anchor.",
+ "h2h_reading": "Reading: v1.1 is statistically indistinguishable from M3 on Bar 1 and on the taker rule. Its stack is better at 06:00 (\u22120.0406 vs \u22120.0391) and 10:00 and slightly worse at 14:00; the maker and fixed-Kelly rows favour v1.1, the flat taker rows do not. Because the v1.1 choices were made on these dates, the positive Bar-2 differences are hypotheses for fresh data, not results. The city-ID variant `s5` is the better development model on Bar 1 (\u22120.0009 vs M3) and on frozen Kelly (+$253.61 [+115.12, +404.01]); the city-agnostic `s6` is preferred only because it can be applied unchanged to a station it has never seen.",
+ "trials": [
+  "Model configurations evaluated on development dates (Bar-1 selection trials): `s1_intra`, `s1r_intra_routed`, `s2_afd`, `s3_ens`, `s4_stn`, `s5_ens_routed`, `s6_ens_agn`, plus Beta and isotonic recalibration of `s6` = **9**. `s0_m3` is the regenerated M3 configuration (not new).",
+  "Strategy rows (configuration \u00d7 trading rule) scored for the first time: 7 configurations \u00d7 {flat taker all anchors, flat taker ex-17:00, maker ex-17:00} = 21; M3 with the two new rules (flat taker ex-17:00, maker ex-17:00) = 2; fixed Kelly for M3 = 1; frozen + fixed Kelly for `s3`, `s5`, `s6` = 6; 2 recalibrations \u00d7 3 rules = 6. Total **36** new strategy rows.",
+  "Cumulative strategy trials: 1,289 (through the M3 development diagnosis) + 36 = **1,325**. Re-scoring the same steps on subsets while developing the analysis produced identical numbers and is not counted.",
+  "Descriptive slices (per hour, per price zone, base-model log-losses) select nothing and are not counted; any rule later restricted by them inherits their multiplicity."
+ ],
+ "g1_reading": "Synthetic G1 (`tests/test_v11_leakage.py`): two stations, 17 days, cutoffs 15:07Z and 22:02Z, four trials each over all six point-in-time tables; the v1.1 raw feature table is bit-identical. Negative controls \u2014 the AFD join by `issued_utc` instead of availability, observations by `obs_ts`, NBM qmd by `init_ts`, and the walk-forward CLI climate without its availability filter \u2014 are each injected by rewriting the query and each raises `FutureLeakageError`. The feature-level G1 on the real development store (`tests/test_real_data_v11.py`, cutoff 2026-06-19 23:00 UTC, 2 trials) also passes.",
+ "caveats": [
+  "Development data only, and the v1.1 choices (groups, routing, city mode) were made on these dates: every v1.1 number carries selection bias. The burned M3 holdout cannot validate it; fresh settled dates after 2026-12-18 and the untouched KXHIGHPHIL / KXHIGHLAX stations can.",
+  "With five training stations, static descriptors (latitude, elevation, water proximity) still identify each station uniquely, so 'city-agnostic' here means no explicit identity input, not proven transfer. The walk-forward descriptors (30-day NBM bias and error spread, recent climate, diurnal range, peak hour) are the transferable part; a zero-shot test must add descriptors for the new station built the same way and freeze everything else.",
+  "AFD availability uses issue time + 15 min because the archive has no first-seen times; NBM qmd uses the probe-2 recent-window lag (524 min) for the whole window. 54 of 9,150 qmd percentile sets are out of order by <= 0.165 K (GRIB packing); the CDF enforces monotonicity.",
+  "KNYC has no 5-min HFMETAR feed, so its intraday slopes come from hourly METAR / SPECI only.",
+  "GEFS and ECMWF perturbed members were verified but not ingested (volume, throttling); a member-level bimodality test is therefore not part of v1.1.",
+  "The maker and Kelly rows inherit the M3 diagnosis caveats: snapshot quotes assumed live, no queue position, our own orders do not move the book, no depth in historical candles (Kelly capped at 10 contracts per bracket and side).",
+  "Hyperparameters were not retuned for the larger inputs; the hurdle's fragility may be fixable with regularisation, which would be a new development trial."
+ ],
+ "reproduce": [
+  "uv sync --group dev --group grib",
+  "uv run python -m sports.v11.ingest afd                       # IEM AFOS, OKX/LOT/MFL/EWX/BOU (~3 min)",
+  "uv run python -m sports.v11.ingest qmd --workers 3           # NBM qmd, 1,830 files (~42 min)",
+  "DB=/path/to/sports.duckdb                                     # opened read-only",
+  "uv run python -m sports.v11.run --db $DB frame",
+  "V11_WORKERS=3 uv run python -m sports.v11.run --db $DB steps s0_m3=m3 s1_intra=m3+intra 's1r_intra_routed=m3+intra:hurdle=m3' \\",
+  "    s2_afd=m3+afd s3_ens=m3+ens s4_stn=m3+stn 's5_ens_routed=m3+ens:hurdle=m3' 's6_ens_agn=m3+ens+agn:agn:hurdle=m3+agn'",
+  "uv run python -m sports.v11.analyze ablation s0_m3 s1_intra s1r_intra_routed s2_afd s3_ens s4_stn s5_ens_routed@s3_ens s6_ens_agn@s5_ens_routed",
+  "uv run python -m sports.v11.analyze final s0_m3 s6_ens_agn --extra s5_ens_routed s3_ens --calib",
+  "uv run python -m sports.v11.run --db $DB g1 'm3+ens+agn:agn:hurdle=m3+agn' m3+intra+afd+ens+stn",
+  "uv run python -m sports.v11.report",
+  "SPORTS_DB=$DB uv run pytest"
+ ],
+ "decision_labels": {
+  "s5_ens_routed": "kept (best city-ID)",
+  "s6_ens_agn": "primary v1.1 (city-agnostic); not better than s5"
+ },
+ "tests": {
+  "lines": [
+   "**Full suite with the stores** (`SPORTS_DB` set; the pre-existing real-data tests copy the store before opening it, reached through a temporary git-ignored link that was removed afterwards): **370 passed, 0 skipped, 0 failed** in 26 min 58 s \u2014 every Milestone 1-3 test, the M3 real-data G1 and arena checks, and all 23 new v1.1 tests.",
+   "**Fast suite** after the final clean-up commit candidate: **347 passed** (344 store-free tests + the 3 v1.1 real-data tests) in 39 s; the 23 skipped are the pre-existing real-data tests that look for `data/sports.duckdb` inside the worktree (they passed in the full run above; nothing they import changed since, apart from import order clean-ups).",
+   "New tests: `tests/test_v11.py` (14: the `<= 2026-08-20` hard date guard incl. tz-aware timestamps and empty frames, PHL / LAX / WFO PHI / LOX refusal, holdout-file refusal, dev-store guard, AFD header anchoring and 15-min availability, AFD lexicon section rules, METAR extras, qmd windows and CDF, solar geometry, station descriptors, composite / city-agnostic feature sets, unchanged M3 config hash, EMOS+ without city intercepts), `tests/test_v11_leakage.py` (6: synthetic G1 at two cutoffs + 4 negative controls), `tests/test_real_data_v11.py` (3: side-table availability contracts, development-store guard, feature-level G1 on the real development store).",
+   "Reproduction check: the regenerated M3 baseline equals `data/diagnosis/m3_dev_fixed25m_eval.parquet` for all six probability columns (max |\u0394| = 0.0) and the scorer reproduces the M3 diagnosis (flat taker $290.83 [+185.59, +399.59] on 8,896 trades, +6.03c gross; Bar 1 \u22120.0309 [\u22120.0357, \u22120.0260]; middle \u22120.0091; slopes 1.006 / 0.997)."
+  ]
+ }
+}

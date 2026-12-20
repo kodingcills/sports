@@ -317,10 +317,23 @@ MARKET_FEATURES = EVENT_FEATURES + MARKET_EVENT_FEATURES + BRACKET_FEATURES + BR
 # Milestone 3 (build_features(..., m3=True))
 M3_EVENT_FEATURES = EVENT_FEATURES + GUIDANCE_FEATURES + CLIFF_FEATURES
 M3_BRACKET_FEATURES = BRACKET_FEATURES + BRACKET_CLIFF_FEATURES
-FEATURE_SETS = {
+
+
+class _FeatureSets(dict):
+    """``m2`` / ``m3`` as before; composite Challenger v1.1 names (``m3+intra+...``) resolve on first use."""
+
+    def __missing__(self, key: str) -> dict:
+        from .v11_names import compose
+
+        v = compose(key, {k: dict.__getitem__(self, k) for k in ("m2", "m3")})
+        self[key] = v
+        return v
+
+
+FEATURE_SETS = _FeatureSets({
     "m2": {"event": EVENT_FEATURES, "bracket": BRACKET_FEATURES},
     "m3": {"event": M3_EVENT_FEATURES, "bracket": M3_BRACKET_FEATURES},
-}
+})
 CITY_CODES = {"KAUS": 0, "KDEN": 1, "KMDW": 2, "KMIA": 3, "KNYC": 4}
 
 
