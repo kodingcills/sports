@@ -28,7 +28,7 @@ Blunt reading:
 - **LAX was not a general coastal weakness; it looks like a Pacific one.** Atlantic / Gulf coastal cities have the strongest edge of any group (−0.0263). The three Pacific marine-layer stations have none that is significant (KSEA +0.0012, KSFO −0.0099, KSAN −0.0474 with a CI through 0). The "Mountain" pair is the weakest inland-type group (−0.0121; KPHX alone −0.0057, not significant).
 - **The four thin, late-listed series are a trap.** KXHIGHTEWR / KXHIGHTTTN / KXHIGHTSAN / KXHIGHTSDF have the largest model edges (−0.033 to −0.072) and the worst fills: 17.3c, 22.4c, 12.1c and 8.2c of adverse selection per fill. Their books are thin and stale; the prints that cross a resting quote are informed.
 - **Component A did worse than the plain M3 maker** (−$75.31 [−$137.56, −$13.48]). Quoting a tick inside buys 3.7 pp more fills, and they are toxic ones. The plain maker has no exposure cap, though, and its worst event was $5.19. The literal single 17-city book with a shared $12.00 cap loses less (−$71.97) only because the cap binds and it trades half as much.
-- Nothing here can be re-run or re-tuned on this window: the 17 cities' 2026-08-21 .. 2026-12-18 tape is now consumed (ledger). Cumulative trials 1,371.
+- Nothing here can be re-run or re-tuned on this window: the 17 cities' 2026-08-21 .. 2026-12-18 tape is now consumed (ledger). Trials: the spec froze 1,370 before + 1; a concurrent branch (`feat-defensive-pull-and-portfolio-risk`) added 20 development trials shortly before this score, so the project-wide count is now **1,391**.
 
 ### Against PHL / LAX (same frozen model family; PHL / LAX used the v1.2 walk-forward on 2025-05-16 .. 2026-08-20)
 
@@ -241,7 +241,7 @@ The fix (`5352779`) indexes the filtered frame and asserts snapshot alignment; a
 6. **Descriptor rounding slip, kept as frozen:** KHOU's water distance was frozen at 27 km. The named shore point gives 26.45 km, i.e. 26 km under the rule. A unit test records this as the single known deviation.
 7. **Settlement source** (inherited): Kalshi's rules cite The Weather Company; labels are NWS CLI. The oracle agreed on 2,017 of 2,019 comparable city-days (99.90%). Events that fail the frozen auto-pass rule (24 event snapshots) are excluded, and 0 labels disagree with Kalshi's recorded result.
 8. **Market coverage:** only 23,251 of 47,208 market snapshots (49%) had a two-sided fresh quote; 7,443 of 7,868 event snapshots had at least one one-sided bracket. These are thinner books than the development cities.
-9. **Selection:** DSR at N = 1,371 is ≈0 under both variances, as it must be for a negative daily Sharpe (−0.222, PSR(0) 0.008).
+9. **Selection:** DSR at N = 1,371 (the frozen count; the project-wide count is 1,391 after 20 concurrent development trials) is ≈0 under both variances, as it must be at any N for a negative daily Sharpe (−0.222, PSR(0) 0.008).
 
 ## 6. What remains
 
