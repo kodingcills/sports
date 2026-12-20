@@ -216,6 +216,34 @@ def ablation(names: list[str] | None = None, log=print) -> dict:
     return out
 
 
+def diagnostics(pairs: list[tuple[str, str]], log=print) -> dict:
+    """Descriptive paired comparisons outside the pre-registered decisions (same snapshots, same block
+    bootstrap); nothing here selects a step."""
+    pr = prereg()
+    names = sorted({x for pq in pairs for x in pq} | {pr["s0_name"]})
+    raw = {n: load_step(n) for n in names}
+    frames = common({n: v[0] for n, v in raw.items()})
+    f0 = frames[pr["s0_name"]]
+    bt = pr["bootstrap"]
+    dboot = S.DateBoot(f0["climate_date"], bt["marginal"]["B"], bt["marginal"]["seed"])
+    bboot = BlockBoot(f0["climate_date"], bt["paired"]["B"], bt["paired"]["seed"], bt["paired"]["block_days"])
+    c1 = score.check_candles(pd.read_parquet(guard.assert_path(CANDLES_PARQUET)), f0)
+    res, trades = {}, {}
+    for n in names:
+        r, tr = score.score_model(frames[n], PCOL, c1, dboot, rules=("taker_all", "taker_ex17", "maker_ex17"))
+        res[n] = {"meta": {k: raw[n][1].get(k) for k in ("feature_set", "agnostic", "hurdle_feature_set")},
+                  **score.strip_daily(r),
+                  "base_ll": {m: float(score.event_ll(frames[n], f"p_{m}").mean()) for m in
+                              ("emos_plus", "lgbm_residual", "catboost_residual", "mlx_dist_net", "hurdle_bqn",
+                               "hybrid_stack", "market")}}
+        trades[n] = tr
+    out = {"steps": res, "pairs": {}}
+    for a, b in pairs:
+        out["pairs"][f"{a} - {b}"] = paired(frames[a], trades[a], frames[b], trades[b], bboot, bt["paired"]["slope_B"])
+        log(f"{a} - {b}: ll {_fmt(out['pairs'][f'{a} - {b}']['event_ll'])}")
+    return out
+
+
 def repro(r: dict | None, pr: dict) -> dict:
     """Is ``s0`` the frozen M3 baseline? Compared at the published rounding."""
     if r is None:
@@ -229,17 +257,43 @@ def repro(r: dict | None, pr: dict) -> dict:
     return {"checked": True, "got": got, "target": tgt, "match": all(abs(got[k] - tgt[k]) < 1e-9 for k in tgt)}
 
 
+def bitwise_s0(diag_parquet: str) -> dict:
+    """``s0`` probabilities vs the stored M3 development predictions (``data/diagnosis``), every model column."""
+    f, _ = load_step(prereg()["s0_name"])
+    d = pd.read_parquet(guard.assert_path(diag_parquet))
+    guard.assert_frame(d, name="stored M3 development predictions")
+    cols = [c for c in d.columns if c.startswith("p_") and c in f.columns]
+    j = f[["snapshot_id"] + cols].merge(d[["snapshot_id"] + cols], on="snapshot_id", suffixes=("", "_m3"))
+    out = {"rows_s0": int(len(f)), "rows_stored": int(len(d)), "rows_matched": int(len(j)),
+           "max_abs_diff": {c: float(np.max(np.abs(j[c].to_numpy() - j[c + "_m3"].to_numpy()))) for c in cols}}
+    out["identical"] = bool(len(j) == len(f) == len(d) and all(v == 0.0 for v in out["max_abs_diff"].values()))
+    out["summary"] = (f"{out['rows_matched']:,} market snapshots, {len(cols)} probability columns, max |dp| = "
+                      f"{max(out['max_abs_diff'].values()):.1e}")
+    return out
+
+
 def _fmt(d, k=4):
     return "n/a" if d is None or d.get("est") is None else f"{d['est']:+.{k}f} [{d['lo']:+.{k}f}, {d['hi']:+.{k}f}]"
 
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="python -m sports.v12.analyze")
-    p.add_argument("cmd", choices=["ablation", "decide"])
+    p.add_argument("cmd", choices=["ablation", "decide", "bitwise", "diagnostics"])
+    p.add_argument("--pairs", nargs="*", default=[], help="A-B ... (diagnostics)")
+    p.add_argument("--diag", default=None, help="stored M3 development predictions parquet (bitwise)")
     p.add_argument("--names", nargs="*", default=None)
     p.add_argument("--out", default=str(V12_CACHE / "ablation.json"))
     a = p.parse_args(argv)
     log = lambda *x: print(*x, flush=True)  # noqa: E731
+    if a.cmd == "bitwise":
+        b = bitwise_s0(a.diag)
+        log(json.dumps(b, indent=1))
+        (V12_CACHE / "s0_bitwise.json").write_text(json.dumps(b, indent=1) + "\n")
+        return 0 if b["identical"] else 1
+    if a.cmd == "diagnostics":
+        d = diagnostics([tuple(x.split("-", 1)) for x in a.pairs], log=log)
+        (V12_CACHE / "diagnostics.json").write_text(json.dumps(d, indent=1, default=str) + "\n")
+        return 0
     r = ablation(a.names, log=log)
     for n in r["order"]:
         s = r["steps"][n]

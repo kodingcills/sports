@@ -1004,3 +1004,45 @@ uv run python -m sports.v11.run --db <sports.duckdb> g1 <feature_set>[:agn][:hur
 uv run python -m sports.v11.report
 SPORTS_DB=<sports.duckdb> uv run pytest
 ```
+
+## 14. Challenger v1.2 (development only; `src/sports/v12/`, report `reports/challenger-v1-2-orthogonal-dev.md`)
+
+Pre-registration: `configs/v12_preregistration.json` (committed and pushed before any v1.2 step was scored).
+
+### 14.1 Guard (`v12/guard.py`)
+
+Pure predicates, executed both on concrete values and symbolically by the Z3 suite
+(`tests/formal/test_v12_formal.py`): `date_ordinal_allowed` (2024-12-18 <= d <= 2026-08-20),
+`station_allowed` (KNYC / KMDW / KMIA / KAUS / KDEN; KPHL, KXHIGHPHIL, KLAX, KXHIGHLAX refused by name),
+`pit_allowed` (`available_ts <= decision_ts`), `row_admissible` (all three), `lamp_available_s`
+(cycle + 600 s) and `ifs_available_s` (00Z + 8 h 45 min, 12Z + 7 h 45 min). `assert_pit` refuses a feature
+frame if any bulletin / cycle it used was available after its snapshot. The development store is built with
+the filters inside each read (`v12.run.filtered_dev_store`), so no row after the development cutoff is
+materialised.
+
+### 14.2 Sources (`v12/ingest.py`; side stores `data/v12_lamp.duckdb`, `data/v12_ifs.duckdb`, git-ignored)
+
+| Source | Product | `available_at_ts` |
+|---|---|---|
+| Hourly GFS LAMP | NOAA MDL archive `lmp_lavtxt.<YYYYMM>.<HH>30z.gz`, cycles 08:30-23:30Z; TMP, DPT, CLD, CIG for the five stations (others never parsed; 999 = missing) | cycle + 10 min |
+| ECMWF IFS 0.25° oper | `<D>/<CC>z/ifs/0p25/oper/...-<S>h-oper-fc` (`.index` + byte ranges), CC 00/12, `mx2t3` covering 15-24Z of the climate date, `2t` / `2d` at 21Z; nearest grid point | 08:45Z (00Z) / 19:45Z (12Z) |
+
+Raw `.gz` / GRIB bytes are held in memory only. Both tables are perturbed by G1 (`run.G1_TABLES`).
+
+### 14.3 Feature groups (`features/v12_names.py`, `v12/features.py`)
+
+`lamp` and `ifs` register in `features.v11_names.GROUPS` (composite names such as `m3+lamp+ifs+agn`);
+the per-snapshot readers select the newest and the previous admissible bulletin / cycle. Head routes:
+`FS:hurdle=m3` keeps the Hurdle-BQN on M3 inputs; `FS` feeds every head.
+
+### 14.4 Commands
+
+```
+python -m sports.v12.ingest lamp | ifs | verify | clean-lamp
+SPORTS_DATA_DIR=<root>/data python -m sports.v12.run frame
+SPORTS_DATA_DIR=<root>/data python -m sports.v12.run steps NAME=FS[:agn][:hurdle=FS] ...
+python -m sports.v12.analyze bitwise --diag <root>/data/diagnosis/m3_dev_fixed25m_eval.parquet
+python -m sports.v12.analyze ablation
+SPORTS_DATA_DIR=<root>/data python -m sports.v12.run g1 FS[:agn][:hurdle=FS] ...
+python -m sports.v12.report
+```
