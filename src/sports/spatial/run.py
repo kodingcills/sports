@@ -329,7 +329,8 @@ def spatial_leakage_proof(store, configs: list[tuple[str, bool, str | None]], *,
                 fo = f[f["station_id"].isin(C.STATIONS)].reset_index(drop=True)
                 for fs, agn, hfs in configs:
                     cfg = arena_config(fs, agn, folds=folds, workers=WORKERS, hurdle_fs=hfs)
-                    pd_, po_, _ = walk_forward3_spatial(c, fd, fo, cfg, until=until, log=lambda *_: None)
+                    pd_, po_, _ = walk_forward3_spatial(c, fd, fo, cfg, until=until, log=lambda *_: None,
+                                                        oos_labels="drop")
                     preds = pd.concat([pd_, po_], ignore_index=True)
                     tag = f"{fs}{'+A' if agn else ''}{'|h=' + hfs if hfs else ''}"
                     parts.append(preds.rename(columns={k: f"{k}@{tag}" for k in preds.columns if k != "snapshot_id"}))

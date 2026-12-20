@@ -266,3 +266,17 @@ def test_crossed_archived_candles_are_dropped_and_counted_not_fatal():
         fees.normalize_candle(crossed, "KXHIGHNY-26MAY13-B78.5", 60)
     with pytest.raises(ValueError):  # any other defect still aborts
         normalize_or_drop({**ok, "volume_fp": "1"}, "KXHIGHNY-26MAY13-B78.5", 60, dropped)
+
+
+def test_g1_drop_mode_removes_out_of_sample_labels_before_any_fit(stubs):
+    fd, fo = _frame(DEV, 1), _frame(OOS, 2)
+    a, ao, _ = _run(fd, fo, _labels(DEV, 3))
+    lab = pd.concat([_labels(DEV, 3), _labels(OOS, 4)], ignore_index=True)
+    FIT_LOG.clear()
+    b, bo, _ = Wk.walk_forward3_spatial(_con(lab), fd, fo, _cfg(), log=lambda *_: None, oos_labels="drop")
+    assert FIT_LOG and all(st and st <= set(DEV) for _, st in FIT_LOG)
+    pd.testing.assert_frame_equal(a, b)
+    pd.testing.assert_frame_equal(ao, bo)
+    with pytest.raises(Wk.SpatialLeak):  # a station that is neither development nor spatial OOS is still refused
+        Wk.walk_forward3_spatial(_con(pd.concat([lab, _labels(("KSFO",), 5)])), fd, fo, _cfg(), log=lambda *_: None,
+                                 oos_labels="drop")

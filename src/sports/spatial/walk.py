@@ -48,10 +48,18 @@ class SpatialLeak(AssertionError):
     """An out-of-sample station reached a fit, a label table or the training frame."""
 
 
-def dev_labels(lab: pd.DataFrame, train_stations=C.DEV_STATIONS) -> pd.DataFrame:
+def dev_labels(lab: pd.DataFrame, train_stations=C.DEV_STATIONS, oos_labels: str = "refuse") -> pd.DataFrame:
+    """Point-in-time labels restricted to the training stations, before any join.
+
+    ``oos_labels="refuse"`` (the scored run, whose label store holds development stations only): any other station
+    raises. ``"drop"`` (the G1 proof, whose single dev + OOS store must also hold KPHL / KLAX CLI reports because
+    their own 30-day station features read them): KPHL / KLAX label rows are removed here, so none can reach a fit;
+    any station that is neither development nor spatial OOS still raises."""
     out = lab[lab["station_id"].isin(train_stations)].reset_index(drop=True)
     if len(out) != len(lab):
-        raise SpatialLeak(f"label table holds non-development stations {sorted(set(lab['station_id']) - set(train_stations))}")
+        other = set(lab["station_id"]) - set(train_stations)
+        if oos_labels != "drop" or other - set(C.STATIONS):
+            raise SpatialLeak(f"label table holds non-development stations {sorted(other)}")
     return out
 
 
@@ -130,15 +138,15 @@ def _worker_block(args):
 # walk-forward
 # --------------------------------------------------------------------------
 def walk_forward3_spatial(con, frame_dev: pd.DataFrame, frame_oos: pd.DataFrame, cfg: Arena3Config,
-                          until: dt.date | None = None, train_stations=C.DEV_STATIONS, log=print
-                          ) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
+                          until: dt.date | None = None, train_stations=C.DEV_STATIONS, log=print,
+                          oos_labels: str = "refuse") -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     """(development predictions, out-of-sample predictions, diagnostics); see the module docstring."""
     _check_split(frame_dev, frame_oos, train_stations)
     if cfg.freeze_from is not None:
         raise ValueError("the frozen v1.2 steps refit the stack every block (freeze_from is None)")
     folds = cfg.folds
     blocks = folds.blocks(until)
-    labels_at = {W: dev_labels(block_labels(con, W), train_stations) for W, _ in blocks}
+    labels_at = {W: dev_labels(block_labels(con, W), train_stations, oos_labels) for W, _ in blocks}
     tasks = [(labels_at[W], W, W_end, cfg, W - dt.timedelta(days=folds.embargo_days)) for W, W_end in blocks]
     preds, preds_o, diags = [], [], []
     t0 = time.time()
