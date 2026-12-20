@@ -1,0 +1,72 @@
+{
+ "name": "Release candidate v1.2-a: Challenger v1.2 s4_agn probabilities executed by Challenger v2 Component A",
+ "registered": "2026-12-20T08:35Z, before any candidate row (baselines included) was scored on this branch",
+ "branch": "candidate-v1-2-a",
+ "integration": {
+  "base": "origin/challenger-v1-2-orthogonal e2964d8b9d00cfc258489d07309b2ea323768a94",
+  "merged": [
+   "origin/formal-verification 95937f2739bf873b859d50fd3e72563f60c3fbe1 (merge 4cc24fc)",
+   "origin/challenger-v2 50190fde8a6462050c5b0ed111e92d4b6ae73931 (merge 1f09a67)"
+  ],
+  "common_ancestor": "main c881b2176acb284a0b57ac8f8419a1db23380813",
+  "conflicts": "none textual. The only files touched by more than one branch are pyproject.toml (dev group + z3-solver), uv.lock (z3-solver 5.5.0.0) and tests/formal/__init__.py (empty); all three branches made byte-identical changes, which git merged as one. Semantic overlap checked: formal-verification changes models/common.simplex_normalize (bit-identical for every finite event; the stored s4 / M3 predictions are not recomputed) and shadow/book.MakerSimulator.step (v1 shadow only; not used by any backtest or by the M4 L2 daemon).",
+  "wiring": "sports.candidate.frames.load_step: a v1.2 step frame must hold exactly the M3 eval frame's 54,966 market snapshots with identical market columns; only the 7 model probability columns are replaced. sports.v2.backtest.simulate gains an optional sizer argument (default None = unchanged unit-size path) used only by the diagnostic fixed-Kelly row."
+ },
+ "scope": {
+  "development_only": true,
+  "climate_dates": ["2025-05-16", "2026-08-20"],
+  "expected": {"climate_dates": 462, "event_snapshots": 9161, "market_snapshots": 54966},
+  "series": ["KXHIGHNY", "KXHIGHCHI", "KXHIGHMIA", "KXHIGHAUS", "KXHIGHDEN"],
+  "stations": ["KNYC", "KMDW", "KMIA", "KAUS", "KDEN"],
+  "refused": ["KXHIGHPHIL", "KPHL", "KXHIGHLAX", "KLAX", "*holdout* paths", "climate dates > 2026-08-20", "timestamps > 2026-08-21T04:00Z"],
+  "stores": "data/sports.duckdb is not opened by this run (the Component A rows use the M3 pull set only; no SPECI / DSM / CLI windows); the M3 eval frame and its 1-minute candles are read from data/diagnosis/; v1.2 step predictions from data/v12_cache/steps/ (read-only)"
+ },
+ "inputs_sha256": {
+  "s0_m3.parquet": "9a8e79b6b1a0b95bb8a557c0f571d50f73b4037e34c793b48f00826388ede0b3",
+  "s3_lamp_ifs.parquet": "220e70f72a723bcbd96898b87cb3260455048db458dc16324b7d9bc03f10c0a8",
+  "s4_agn.parquet": "3010a5f71f8413df00694073520e733c1d09b49922d75190a6630c60959c9ba0",
+  "d1_m3_agn.parquet": "659f011a5b5f7aaaae268f58d89751305b92c082f4b4fa491f57ebe78175d703",
+  "m3_dev_fixed25m_eval.parquet": "e1b099caac187a773d2daa4d4ad554be705ae57d4e6b4d6e09ab74f2a2b4806c",
+  "m3_dev_candles_1m.parquet": "2a6f766c8156ff5eb5304ab987a0ea016adc6b29ee1b767706e70ac5c252f4aa",
+  "configs/m3_frozen.json": "fabd14a45037846fce3d63b58be8a6ca486e5526aab44aa09191063f65fca115",
+  "configs/m4_maker_shadow_frozen.json": "85413ec3e2d89fcf7f2a17bb0959ae3d4e8a6a753e3d6ff3c903066e1e2120f0"
+ },
+ "probability_source": {
+  "step": "s4_agn",
+  "spec": "m3+lamp+ifs+agn:agn:hurdle=m3+lamp+agn",
+  "column": "p_hybrid_stack",
+  "frozen_at": "challenger-v1-2-orthogonal e2964d8 (walk-forward development predictions, frozen M3 hyperparameters); not refitted"
+ },
+ "execution": {
+  "component_A": "sports.v2 Component A exactly as committed in challenger-v2 50190fd: B (simplex skew + router) off, C (toxicity schedule, gating, premium) off, M3 pull set (1-minute candles ending :52-:56 ignored), anchors 06/10/14 local (17:00 excluded), 60-minute rest window, strict trade-through fills on 1-minute prints, maker fee 0, held to settlement",
+  "amm_config": {"gamma": 0.02, "half_spread_base": 0.01, "half_spread_var": 0.04, "min_edge": 0.02, "improve_ticks": 1, "max_depth_ticks": 3, "prob_floor": 1e-06, "logit_clip": 30.0, "order_size": 1, "max_bracket_contracts": 3, "max_event_loss_cents": 300, "portfolio_cap_cents": 1200, "two_sided": true, "use_jacobian": true, "use_simplex_skew": false, "use_router": false},
+  "simple_maker": "M3 simple trade-through maker (component set ''): directional, join the touch, theta 0.02, no caps",
+  "fixed_kelly": {
+   "source": "configs/m4_maker_shadow_frozen.json kelly (diagnostic_size_only): shrink none, fee_rate 0, bankroll $50, depth_cap 10",
+   "rule": "one joint kelly.solve_event per event snapshot over Component A's candidate quotes (YES bid at b = YES at b; NO bid = NO at 1 - a), probability = the normalised s4 vector, floor to whole contracts, size 0 posts nothing; admitted greedily in Component A's order, each clipped down to the largest size amm.fits_caps accepts (same $3.00 event / 3-contract bracket / $12.00 portfolio caps); a solver exception posts unit sizes and is counted",
+   "known_property_stated_before_scoring": "a bracket quoted on both sides is a locked spread at fee 0 (YES b + NO 1-a pays $1 for 1-(a-b)), so the joint solve sizes it to the depth cap and the caps decide; this row is a diagnostic, never selected"
+  }
+ },
+ "rows": [
+  {"name": "m3_maker", "probs": "M3 (s0)", "execution": "simple maker", "role": "baseline; must reproduce $433.50 (20,987 orders / 11,056 fills)", "new_trial": false},
+  {"name": "s4_maker", "probs": "s4_agn", "execution": "simple maker", "role": "baseline; must reproduce $555.77 (11,430 fills)", "new_trial": false},
+  {"name": "m3_A", "probs": "M3 (s0)", "execution": "Component A", "role": "baseline; must reproduce $458.60 (27,388 orders / 15,577 fills)", "new_trial": false},
+  {"name": "s4_A", "probs": "s4_agn", "execution": "Component A", "role": "PRIMARY new row", "new_trial": true},
+  {"name": "s4_A_kelly", "probs": "s4_agn", "execution": "Component A + fixed Kelly size", "role": "secondary diagnostic new row", "new_trial": true},
+  {"name": "s3_maker", "probs": "s3_lamp_ifs", "execution": "simple maker", "role": "reproduction ($505.11) for the s4-vs-s3 interaction diagnostic only", "new_trial": false},
+  {"name": "d1_maker", "probs": "d1_m3_agn", "execution": "simple maker", "role": "reproduction ($418.82) for the s4-vs-s3 interaction diagnostic only", "new_trial": false}
+ ],
+ "reproduction_rule": "every baseline / reproduction row must match its published P&L to the cent and its published order / fill counts; event delta log-loss vs market must match -0.0309 (M3), -0.0331 (s3), -0.0354 (s4) at 4 decimals. A mismatch is reported with its cause and is not corrected silently; the new rows are still reported, flagged.",
+ "metrics": ["net P&L", "net c/fill (contract-weighted)", "adverse selection per fill (realised edge of all posted orders - realised edge of filled orders)", "fill rate", "daily Sharpe", "PSR(0)", "max drawdown", "worst-case event loss (max over events of the final held position's worst settlement outcome; must be <= $3.00 for Component A rows, also asserted at run time after every event)", "DSR at the cumulative trial count (M3 cross-trial variance 0.03803 and null variance 1/(T-1))"],
+ "comparisons": {
+  "primary": "s4_A vs m3_maker, s4_maker, m3_A (paired, every metric)",
+  "secondary": "s4_A_kelly vs s4_A and the three baselines; s4_maker vs m3_maker; m3_A vs m3_maker",
+  "per_city": "every row's metrics per city (NY, CHI, MIA, AUS, DEN) and paired s4_A - baseline per city; leave-one-city-out paired P&L",
+  "interaction_diagnostic": "s4 - s3 and (s4 - s3) - (d1 - s0) on simple-maker P&L and event log-loss, per city, meteorological season (MAM / JJA / SON / DJF), anchor hour; concentration of the s4 - s3 maker gain over dates. Diagnostics of already-scored configurations: no new trial, selects nothing."
+ },
+ "bootstrap": {"kind": "circular moving-block over the 462 ordered climate dates (sports.v2.backtest.BlockBoot)", "block_days": 7, "B": 2000, "seed": 20261220, "paired": "one index matrix shared by every row, slice and paired statistic"},
+ "execution_decision_rule": "Eligible execution modes are those whose development worst-case event loss is <= $3.00 (the locked OOS bar); among eligible modes of {s4_maker, s4_A} the higher development net P&L point estimate is frozen. If both are eligible and the paired s4_A - s4_maker difference has a 95% CI containing 0, the higher point estimate still decides (no re-tuning, no tie-break by any other metric). The fixed-Kelly row is a diagnostic and is never selected.",
+ "no_retuning": "no AMM, Kelly, model, feature or fill-model parameter is changed from its frozen value; no other row is scored",
+ "trials": {"before": 1367, "new_strategy_rows": ["s4_A", "s4_A_kelly"], "after": 1369, "note": "per-city / per-season / per-anchor slices and the interaction diagnostic are slices of scored rows, not new rules; a re-run that changes any rule is counted again"},
+ "spatial_oos": "not run here. configs/spatial_oos_phl_lax_frozen.json is written after this run with the execution mode chosen by the rule above; running it requires a single reviewed guard-unlock commit after owner sign-off."
+}

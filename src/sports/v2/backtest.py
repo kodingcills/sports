@@ -222,8 +222,11 @@ def amm_config(components: frozenset, base: AMMConfig, sub: dict | None = None) 
 
 
 def simulate(f: pd.DataFrame, ex_m3: pd.DataFrame, ex_v2: pd.DataFrame, components, cfg: V2Config,
-             sub: dict | None = None) -> pd.DataFrame:
-    """Every posted order (incl. gated shadow orders) with its fill and settlement outcome."""
+             sub: dict | None = None, sizer=None) -> pd.DataFrame:
+    """Every posted order (incl. gated shadow orders) with its fill and settlement outcome.
+
+    ``sizer`` (component A only): ``sizer(quotes, p, held, acfg, other_events_wc, portfolio_cap) -> [(quote, size)]``
+    replaces the unit-size ``amm.select_orders``; the realised-fill cap check below still applies."""
     sub = sub or {}
     comps = frozenset(components)
     acfg = amm_config(comps, cfg.amm, sub)
@@ -274,7 +277,10 @@ def simulate(f: pd.DataFrame, ex_m3: pd.DataFrame, ex_v2: pd.DataFrame, componen
         # cities), bounded conservatively
         others = sum(amm.conservative_worst_case_cents(v, rest[k][1] if (k in rest and rest[k][0] > ts) else [])
                      for k, v in held.items() if k != ev and _same_date(k, ev))
-        chosen = amm.select_orders(qe["quotes"], pos, acfg, others, None if "A" in comps else 10**12)
+        if sizer is not None and "A" in comps:
+            chosen = sizer(qe["quotes"], p, pos, acfg, others, None)
+        else:
+            chosen = amm.select_orders(qe["quotes"], pos, acfg, others, None if "A" in comps else 10**12)
         rest[ev] = (ts + pd.Timedelta(minutes=cfg.window_min), [(q_.bracket, q_.side, z_, q_.price_cents)
                                                                 for q_, z_ in chosen])
         pm = e["p_market"].to_numpy(dtype="float64")
