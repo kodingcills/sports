@@ -10,6 +10,12 @@
 * F4 (Hypothesis): random multi-event, multi-anchor live sessions through ``compa_l2`` with random books and random
   strict fills: the held worst case never exceeds $3.00 per event, the conservative bound never increases on a
   fill, and every climate date's portfolio worst case stays within $12.00.
+* F5 (Hypothesis): the same random sessions through the in-process zero-weather control (``dummy_control``:
+  midpoint +/- 2c through Component A's post-only band and caps): every quote is post-only and inside the band,
+  and the control respects the same $3.00 event and $12.00 portfolio caps through every fill.
+
+F1 covers the telemetry (``compa_telemetry``), the control (``dummy_control``) and the scorecard CLI
+(``scorecard``): all are in the analysed closure, none reaches an order / account endpoint.
 """
 
 from __future__ import annotations
@@ -24,6 +30,7 @@ from hypothesis import strategies as st
 
 from sports.shadow import compa_config as cc
 from sports.shadow import compa_l2 as ca
+from sports.shadow import dummy_control as dc
 from sports.v2 import amm
 from sports.v2.config import AMMConfig
 
@@ -55,7 +62,12 @@ def test_f1_no_order_endpoint_reachable_from_the_challenger_daemon():
               "sports.shadow.compa_daemon:CompAShadowDaemon._fill", "sports.shadow.compa_daemon:CompAShadowDaemon._kill",
               "sports.shadow.compa_l2:plan_event", "sports.shadow.compa_l2:select_orders_live", "sports.v2.amm:fits_caps",
               "sports.shadow.agn_runtime:LiveAgnStack.predict", "sports.shadow.agn_runtime:build_agn_live_store",
-              "sports.shadow.client:ReadOnlySession.request", "sports.shadow.client:ReadOnlySession.send"):
+              "sports.shadow.client:ReadOnlySession.request", "sports.shadow.client:ReadOnlySession.send",
+              "sports.shadow.dummy_control:DummyMidpointEngine.decide", "sports.shadow.dummy_control:dummy_quotes",
+              "sports.shadow.dummy_control:DummyMidpointEngine._fill",
+              "sports.shadow.dummy_control:DummyMidpointEngine.on_trades",
+              "sports.shadow.compa_telemetry:MarkoutTracker.on_book", "sports.shadow.compa_telemetry:log_depth",
+              "sports.shadow.scorecard:main", "sports.shadow.scorecard:snapshot"):
         assert n in reach, n
     assert g.sinks == {}, f"order / write sinks present in the shadow closure: {g.sinks}"
     assert datalog_order_reachable(g) == z3.unsat
@@ -68,6 +80,11 @@ def test_f1_no_order_endpoint_reachable_from_the_challenger_daemon():
     ("sports.shadow.compa_l2", "plan_event", "_formal_nc(None)",
      "def _formal_nc(api):\n    return api.create_order(ticker='X', side='yes', count=1)\n"),
     ("sports.shadow.agn_runtime", "StationHistory.metar", "self.iem.session.request(method, 'https://x')", ""),
+    ("sports.shadow.dummy_control", "DummyMidpointEngine.decide", "self.books(ev)[0].post('https://x', json={})", ""),
+    ("sports.shadow.dummy_control", "DummyMidpointEngine._post", "con.execute('/portfolio/orders')", ""),
+    ("sports.shadow.compa_telemetry", "MarkoutTracker.on_book", "_formal_nc(None)",
+     "def _formal_nc(api):\n    return api.place_order(ticker='X', side='yes', count=1)\n"),
+    ("sports.shadow.scorecard", "collect", "requests.Session().put('https://x')", ""),
 ])
 def test_f1_negative_controls_in_challenger_code_are_detected(module, func, call, defn):
     g = cg.build_graph(overrides=_inject(module, func, call, defn))
@@ -166,6 +183,45 @@ def test_f4_random_live_sessions_respect_every_cap(s):
         port = sum(ca.event_risk(held[k], resting[k])[1] for k in held)
         assert port <= pcap
         # random strict fills of the resting orders, one at a time
+        for o, f in zip(list(resting[e]), fills):
+            if not f:
+                continue
+            before = ca.event_risk(held[e], resting[e])[1]
+            held[e] = held[e].add(*o)
+            resting[e].remove(o)
+            h_wc, cons = ca.event_risk(held[e], resting[e])
+            assert h_wc <= cap and cons <= before
+        assert sum(ca.event_risk(held[k], resting[k])[1] for k in held) <= pcap
+
+
+@HYP
+@given(sessions())
+def test_f5_random_dummy_control_sessions_respect_every_cap(s):
+    """THEOREM F5 (property): the zero-weather control is post-only inside the band and never breaches a cap."""
+    cfg, _ = cc.load_challenger()
+    acfg = ca.amm_config(cfg.strategy.amm)
+    cap, pcap = acfg.max_event_loss_cents, cfg.strategy.amm.portfolio_cap_cents
+    n_events, steps = s
+    held = {e: amm.Position(N) for e in range(n_events)}
+    resting: dict = {e: [] for e in range(n_events)}
+    for e, _, bids, spreads, quotable, fills in steps:
+        resting[e] = []
+        bb = [min(b, 98) for b in bids]
+        ba = [min(b + s_, 99) for b, s_ in zip(bb, spreads)]
+        view = ca.EventView(tuple(range(N)), tuple(bb), tuple(ba), tuple(quotable), (None,) * N, ("",) * N)
+        others = sum(ca.event_risk(held[k], resting[k])[1] for k in held if k != e)
+        for q in dc.dummy_quotes(view, acfg):
+            j = q.bracket
+            assert view.quotable[j] and q.edge >= acfg.min_edge - 1e-12
+            if q.side == 1:
+                assert bb[j] - acfg.max_depth_ticks <= q.price_cents <= min(bb[j] + acfg.improve_ticks, ba[j] - 1)
+                assert q.price_cents <= (bb[j] + ba[j]) / 2 - 100 * dc.HALF_SPREAD + 1e-9
+            else:
+                assert max(ba[j] - acfg.improve_ticks, bb[j] + 1) <= q.price_cents <= ba[j] + acfg.max_depth_ticks
+                assert q.price_cents >= (bb[j] + ba[j]) / 2 + 100 * dc.HALF_SPREAD - 1e-9
+        chosen = ca.select_orders_live(dc.dummy_quotes(view, acfg), held[e], resting[e], acfg, others, pcap)
+        resting[e] = [(q.bracket, q.side, size, q.price_cents) for q, size in chosen]
+        assert sum(ca.event_risk(held[k], resting[k])[1] for k in held) <= pcap
         for o, f in zip(list(resting[e]), fills):
             if not f:
                 continue

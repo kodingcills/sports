@@ -532,7 +532,8 @@ def test_no_order_entry_names_in_the_challenger_modules():
     import re
 
     pat = re.compile(r"\.(post|put|patch|delete)\(|create_order|cancel_order|amend_order|batch_create", re.I)
-    for f in ("compa_daemon.py", "compa_l2.py", "compa_config.py", "agn_runtime.py"):
+    for f in ("compa_daemon.py", "compa_l2.py", "compa_config.py", "agn_runtime.py", "compa_telemetry.py",
+              "dummy_control.py", "scorecard.py"):
         src = (Path(sc.__file__).parent / f).read_text()
         for i, line in enumerate(src.splitlines(), 1):
             assert not pat.search(line), f"{f}:{i}: {line.strip()}"

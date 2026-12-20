@@ -23,7 +23,15 @@ the daily reconciliation with the 1-minute candle simulator replay, Bar-1 log-lo
   JSON, connection-pool reset after a network error, adaptive slow-down after HTTP 429 (honouring Retry-After),
   a circuit breaker that stops hammering an unreachable API (one error per cycle while open), hourly DuckDB
   CHECKPOINT plus a FORCE CHECKPOINT at shutdown, the baseline's disk guard (depth levels stop below 3 GB free,
-  all market-data writes pause below 1 GB), pruned caches and a size-capped rotating log.
+  all market-data writes pause below 1 GB), pruned caches and a size-capped rotating log;
+* telemetry (``compa_telemetry``, no extra request): ``l2_depth_ahead`` = resting contracts at or better than each
+  paper quote on its side of the book, the top-of-book size and the spread, at every post, re-post and fill;
+  ``l2_markouts_tod`` = the live L2 mid and microprice 1 / 5 / 30 minutes after every paper fill, the signed
+  markout in cents per contract and the entry-anchor bucket (06:00 / 10:00 / 14:00 local);
+* the in-process zero-weather control (``dummy_control``): a Kalshi-midpoint +/- 2c passive quoter with Component
+  A's post-only band, caps, pull window, rest window and strict fill rule, deciding at the challenger's own anchor
+  decisions on the same book view and filled by the same snapshots and prints; its quotes, depth, fills, markouts,
+  risk and daily P&L go to ``dummy_*`` tables only (``strategy_id = 'dummy_midpoint'``).
 
 Storage is ``<data root>/shadow_l2_m3_compA/`` only (``compa_config.assert_challenger_path``), never the baseline's
 ``<data root>/shadow_l2/``; a ``flock`` on its own lock keeps a single instance. No order-entry code exists in this
@@ -54,11 +62,15 @@ import requests
 from sports.v2 import amm
 
 from . import compa_l2 as ca
+from . import compa_telemetry as tm
 from . import maker_l2 as mk
 from .agn_runtime import AgnPredictor
 from .client import PAPER_ONLY, ReadOnlySession
 from .compa_config import (CONFIG_PATH, assert_challenger_path, baseline_paths, data_root,
                            load_challenger)
+from .dummy_control import DDL as DUMMY_DDL
+from .dummy_control import STRATEGY_ID as DUMMY_ID
+from .dummy_control import DummyMidpointEngine
 from .l2daemon import (DDL as BASE_DDL, MAX_ENTRY_DELAY, AlreadyRunning, KalshiReader, L2, L2ShadowDaemon,
                        RateLimitExhausted, _git_sha, acquire_lock, aware, check_test_db_path, naive)
 from .stack_live import Prediction
@@ -93,6 +105,10 @@ DDL["l2_settlement_sources"] = ("event_ticker VARCHAR PRIMARY KEY, series VARCHA
                                 "mentions_nws BOOLEAN, cli_code VARCHAR, market_class VARCHAR, event_sources VARCHAR, "
                                 "series_sources VARCHAR, rules_primary VARCHAR, rules_secondary VARCHAR")
 DDL["l2_kill"] = "ts TIMESTAMP, run_id VARCHAR, climate_date DATE, reason VARCHAR"
+DDL["l2_depth_ahead"] = tm.DEPTH_COLS
+DDL["l2_markouts_tod"] = tm.MARKOUT_COLS
+DDL.update(DUMMY_DDL)
+STRATEGY_ID = "m3_compA"
 
 
 def create_tables(con) -> None:
@@ -229,6 +245,7 @@ class CompAShadowDaemon(L2ShadowDaemon):
     # cfg is a ChallengerConfig (the base field is reused, so the positional order cfg, config_sha256 is kept)
     root: Path | None = None
     reader_clock: object = None
+    telemetry: bool = True  # depth / time-of-day markouts / dummy control (tests switch it off to compare requests)
 
     def __post_init__(self):
         assert PAPER_ONLY and self.cfg.paper_only, "the challenger shadow is paper-only"
@@ -256,6 +273,12 @@ class CompAShadowDaemon(L2ShadowDaemon):
         self.portfolio_cap = int(self.cfg.strategy.amm.portfolio_cap_cents)
         self.con = None
         self.run_id = uuid.uuid4().hex[:12]
+        self.tracker = tm.MarkoutTracker("l2_markouts_tod", STRATEGY_ID)
+        ex = self.cfg.execution
+        self.dummy = DummyMidpointEngine(
+            self.acfg, self.portfolio_cap, tuple(ex.cancel_window_minutes), tuple(ex.fill_triggers),
+            self.cfg.strategy.rest_minutes, dt.timedelta(seconds=pol.trade_sweep_seconds + 2 * pol.cycle_seconds),
+            self.run_id, lambda t: (self.l2.get(t), self.book_ts.get(t)), self._err) if self.telemetry else None
         self.series = tuple(self.cfg.universe.series)
         self.markets, self.l2, self.last_hash, self.last_top, self.last_levels_ts = {}, {}, {}, {}, {}
         self.book_ts: dict[str, dt.datetime] = {}
@@ -288,6 +311,8 @@ class CompAShadowDaemon(L2ShadowDaemon):
                              [self.run_id, naive(self.now()), os.getpid(), _git_sha(), self.config_sha256,
                               self.cfg.model.model_config_sha256, self.predictor.status(), PAPER_ONLY,
                               ",".join(self.series)])
+            if self.dummy is not None:
+                self.dummy.record_run(self.con, self.now())
             self.con.execute("CHECKPOINT")
 
     def _assert_disjoint_from_baseline(self) -> None:
@@ -308,6 +333,13 @@ class CompAShadowDaemon(L2ShadowDaemon):
             self._cycle_err_keys.add("circuit")
             where = "kalshi circuit"
         super()._err(where, e)
+
+    def _safe(self, where: str, fn, *args) -> None:
+        """Telemetry / control work: a failure is recorded as an error and never disturbs the challenger."""
+        try:
+            fn(*args)
+        except Exception as e:  # noqa: BLE001
+            self._err(where, e)
 
     # ---------------------------------------------------------------- restore after restart
     def _restore(self) -> None:
@@ -330,11 +362,50 @@ class CompAShadowDaemon(L2ShadowDaemon):
         # resting orders withdrawn by a kill switch never come back
         for oid in [k for k, o in self.orders.items() if o.climate_date in self.killed]:
             del self.orders[oid]
+        if self.telemetry:
+            now = self.now()
+            self.tracker.restore(self.con, self.con.execute(
+                """SELECT order_id, ticker, event_ticker, climate_date, local_hour, side, coalesce(contracts, 1),
+                          post_yes_px, fill_ts FROM l2_orders WHERE status = 'filled'""").fetchall(), now)
+            self.dummy.restore(self.con, now)
 
     # ---------------------------------------------------------------- books: remember when each book was seen
     def _book_fills(self, t: str, book: L2, ts: dt.datetime) -> None:
         self.book_ts[t] = ts
         super()._book_fills(t, book, ts)
+        if self.telemetry:
+            self._safe(f"dummy book fills {t}", self.dummy.on_book, self.con, t, book, ts)
+
+    def _trade_fills(self, t: str, rows: list, now: dt.datetime) -> None:
+        super()._trade_fills(t, rows, now)
+        if self.telemetry:
+            self._safe(f"dummy trade fills {t}", self.dummy.on_trades, self.con, t, rows, now)
+
+    def _markouts(self, t: str, book: L2, ts: dt.datetime) -> None:
+        super()._markouts(t, book, ts)
+        if self.telemetry:
+            self._safe(f"markouts {t}", self.tracker.on_book, self.con, t, book, ts)
+            self._safe(f"dummy markouts {t}", self.dummy.on_markouts, self.con, t, book, ts)
+
+    def order_lifecycle(self, now: dt.datetime) -> None:
+        before = {k: o.status for k, o in self.orders.items()}
+        super().order_lifecycle(now)
+        if not self.telemetry:
+            return
+        for k, o in self.orders.items():
+            if before.get(k) == "pulled" and o.status == "resting":
+                self._safe(f"depth {k}", self._depth, o, "repost", now)
+        self._safe("dummy lifecycle", self.dummy.lifecycle, self.con, now)
+
+    def _depth(self, o: mk.Order, event: str, now: dt.datetime) -> None:
+        tm.log_depth(self.con, "l2_depth_ahead", self.run_id, STRATEGY_ID, o, event, self.l2.get(o.ticker),
+                     self.book_ts.get(o.ticker), now)
+
+    def _track_fill(self, o: mk.Order, ts: dt.datetime, now: dt.datetime) -> None:
+        self._depth(o, "fill", now)
+        meta = self.order_meta.get(o.order_id)
+        self.tracker.add(tm.PendingFill(o.order_id, o.ticker, o.event_ticker, o.climate_date, o.local_hour, o.side,
+                                        meta[2] if meta else 1, o.post_yes_px, ts))
 
     # ---------------------------------------------------------------- settlement source metadata
     def refresh_markets(self, now: dt.datetime) -> None:
@@ -410,6 +481,8 @@ class CompAShadowDaemon(L2ShadowDaemon):
 
     def _fill(self, o: mk.Order, ts: dt.datetime, trigger: str, ref: str, now: dt.datetime) -> None:
         super()._fill(o, ts, trigger, ref, now)
+        if self.telemetry:
+            self._safe(f"fill telemetry {o.order_id}", self._track_fill, o, ts, now)
         meta = self.order_meta.get(o.order_id)
         if meta is None:
             return
@@ -493,6 +566,11 @@ class CompAShadowDaemon(L2ShadowDaemon):
                      ev, h, status, len(ms), n_orders, held_wc, cons, port)
         else:
             log.info("decision %s %02d:00 local: %s (%d markets, no orders)", ev, h, block, len(ms))
+        if self.telemetry:
+            # the control decides at this same instant on this same view; it needs no prediction, only the timing
+            skip = (pred.status if (pred.status or "").startswith("missed_anchor") else
+                    f"late: {latency:.0f}s after the anchor" if now - anchor > MAX_ENTRY_DELAY else None)
+            self._safe(f"dummy decision {ev}", self.dummy.decide, self.con, ev, ser, cd, h, anchor, ms, view, now, skip)
         return len(ms)
 
     def _paper_quote(self, q, size: int, j: int, did: str, m: dict, ev: str, cd: dt.date, h: int, pj: float,
@@ -517,6 +595,8 @@ class CompAShadowDaemon(L2ShadowDaemon):
                           + (" (pulled: cancel window)" if pulled else "")])
         log.info("paper post %s %s %s @ %s x%d p=%.4f r=%.4f edge=%.4f queue=%+d queue_ahead=%s", o.order_id, o.ticker,
                  action, o.post_yes_px, size, o.p, float(plan["r"][j]), q.edge, q.queue, qa)
+        if self.telemetry:
+            self._safe(f"depth {o.order_id}", self._depth, o, "post", now)
 
     # ---------------------------------------------------------------- reconciliation
     def reconcile(self, now: dt.datetime) -> list[dict]:
@@ -532,6 +612,8 @@ class CompAShadowDaemon(L2ShadowDaemon):
                 out.append(self._reconcile_day(cd, now))
             except Exception as e:  # noqa: BLE001
                 self._err(f"reconcile {cd}", e)
+        if self.telemetry:
+            self._safe("dummy reconcile", self.dummy.reconcile, self.con, now)
         return out
 
     def _reconcile_day(self, cd: dt.date, now: dt.datetime) -> dict:
@@ -656,6 +738,9 @@ class CompAShadowDaemon(L2ShadowDaemon):
         trades_new = self.poll_trades(now)
         decisions = self.anchors(self.now())
         self.order_lifecycle(self.now())
+        if self.telemetry:
+            self._safe("markout sweep", self.tracker.sweep, self.con, self.now())
+            self._safe("dummy markout sweep", self.dummy.tracker.sweep, self.con, self.now())
         if self._due(self.t_settle, now, pol.settlement_check_seconds):
             self.settlements(now)
             self.reconcile(now)
@@ -691,6 +776,11 @@ class CompAShadowDaemon(L2ShadowDaemon):
               "kill_switch": kill, "seconds": secs, "model": self.cfg.model.name,
               "model_status": self.predictor.status(), "paper_only": PAPER_ONLY, "recording": self.mode,
               "status": "ok" if n_err == 0 and not self.kalshi.circuit_open else "degraded"}
+        if self.telemetry:  # heartbeat.json / log only: the l2_heartbeat table keeps its columns
+            hb.update({"markouts_pending": len(self.tracker.pending), **self.dummy.stats(),
+                       "dummy_fills_total": self.con.execute(
+                           "SELECT count(*) FROM dummy_orders WHERE status = 'filled'").fetchone()[0],
+                       "dummy_strategy": DUMMY_ID})
         self.con.execute("INSERT INTO l2_heartbeat VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                          [naive(now), self.run_id, hb["cycle"], hb["markets"], polled, changed, levels, trades_new,
                           decisions, resting, pulled, fills_total, hb["requests"], hb["rate_limited"], hb["errors"],
@@ -711,6 +801,8 @@ class CompAShadowDaemon(L2ShadowDaemon):
                 getattr(self, k).pop(ev, None)
         for oid in [k for k, v in self.order_meta.items() if v[0] not in self.ev_tickers and k not in self.orders]:
             del self.order_meta[oid]
+        if self.telemetry:
+            self.dummy.forget(now, keep_days)
 
     def final_checkpoint(self) -> None:
         with self.db():
