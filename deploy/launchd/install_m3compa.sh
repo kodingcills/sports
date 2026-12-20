@@ -14,5 +14,9 @@ sed -e "s|__WORKTREE__|$WORKTREE|g" -e "s|__DATA_ROOT__|$DATA_ROOT|g" \
 plutil -lint "$PLIST.tmp"
 mv "$PLIST.tmp" "$PLIST"
 launchctl bootout "$DOMAIN/$LABEL" 2>/dev/null || true
+# bootout returns before the daemon finishes its graceful stop (ExitTimeOut 90 s); bootstrapping while the label is
+# still registered fails with "Bootstrap failed: 5: Input/output error"
+i=0
+while launchctl list | grep -qF "$LABEL" && [ "$i" -lt 120 ]; do sleep 1; i=$((i + 1)); done
 launchctl bootstrap "$DOMAIN" "$PLIST"
 launchctl list | grep -F "$LABEL" || true
