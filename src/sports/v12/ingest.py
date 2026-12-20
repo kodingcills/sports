@@ -46,7 +46,7 @@ import duckdb
 import numpy as np
 import pandas as pd
 
-from sports.ingest.cities import CITIES
+from sports.ingest.cities import CITIES, SPATIAL_OOS_CITIES
 
 from . import guard
 
@@ -85,6 +85,18 @@ IFS_DONE_DDL = "CREATE TABLE IF NOT EXISTS ifs_cycles (init_ts TIMESTAMP PRIMARY
 def dev_cities():
     out = [c for c in CITIES.values() if guard.station_allowed(c.station_id)]
     assert sorted(c.station_id for c in out) == sorted(guard.DEV_STATIONS)
+    return out
+
+
+def cities_for(stations: tuple[str, ...] = guard.DEV_STATIONS):
+    """The cities of ``stations`` (default: the five development stations), each passed through the guard."""
+    if tuple(stations) == guard.DEV_STATIONS:
+        return dev_cities()
+    pool = list(CITIES.values()) + (list(SPATIAL_OOS_CITIES.values()) if guard.unlock.active() else [])
+    out = [c for c in pool if c.station_id in stations]
+    assert sorted(c.station_id for c in out) == sorted(stations)
+    for c in out:
+        guard.assert_station(c.station_id)
     return out
 
 
@@ -140,8 +152,13 @@ class Fetcher:
 # --------------------------------------------------------------------------
 # LAMP
 # --------------------------------------------------------------------------
+def _hdr_re(stations: tuple[str, ...]) -> re.Pattern:
+    return re.compile(rb"^ (" + "|".join(stations).encode() + rb") +GFS LAMP GUIDANCE +(\d{1,2})/(\d{1,2})/(\d{4}) +(\d{4}) UTC",
+                      re.M)
+
+
 _STN_RE = "|".join(guard.DEV_STATIONS)
-_HDR = re.compile(rb"^ (" + _STN_RE.encode() + rb") +GFS LAMP GUIDANCE +(\d{1,2})/(\d{1,2})/(\d{4}) +(\d{4}) UTC", re.M)
+_HDR = _hdr_re(guard.DEV_STATIONS)
 _NEXT = re.compile(rb"GFS LAMP GUIDANCE")
 
 
@@ -168,10 +185,12 @@ def _cells(line: str, n: int) -> list[str]:
     return [line[5 + 3 * i: 8 + 3 * i].strip() for i in range(n)]
 
 
-def parse_lamp(text: bytes) -> list[dict]:
-    """Rows of the five development stations from one LAMP archive file (other stations never parsed)."""
+def parse_lamp(text: bytes, stations: tuple[str, ...] = guard.DEV_STATIONS) -> list[dict]:
+    """Rows of ``stations`` (default: the five development stations) from one LAMP archive file (other stations
+    never parsed)."""
     rows: list[dict] = []
-    for m in _HDR.finditer(text):
+    hdr = _HDR if tuple(stations) == guard.DEV_STATIONS else _hdr_re(tuple(stations))
+    for m in hdr.finditer(text):
         st = m.group(1).decode()
         mo, dd, yy, hhmm = int(m.group(2)), int(m.group(3)), int(m.group(4)), m.group(5).decode()
         day = dt.date(yy, mo, dd)
@@ -213,7 +232,9 @@ def clean_lamp_store(store: Path = LAMP_STORE) -> dict:
 
 
 def ingest_lamp(store: Path = LAMP_STORE, start: dt.date = guard.DATA_FIRST, end: dt.date = guard.DEV_END,
-                workers: int = 2, log=print) -> dict:
+                workers: int = 2, log=print, stations: tuple[str, ...] = guard.DEV_STATIONS) -> dict:
+    for st in stations:
+        guard.assert_station(st)
     guard.assert_date(start, "LAMP start")
     guard.assert_date(end, "LAMP end")
     store.parent.mkdir(parents=True, exist_ok=True)
@@ -235,7 +256,7 @@ def ingest_lamp(store: Path = LAMP_STORE, start: dt.date = guard.DATA_FIRST, end
         raw = gzip.decompress(gz)
         nbytes = len(gz)
         del gz
-        rows = parse_lamp(raw)
+        rows = parse_lamp(raw, stations)
         del raw
         return url, rows, nbytes, time.time() - t
 
@@ -295,7 +316,8 @@ def lamp_coverage(con, start: dt.date, end: dt.date) -> dict:
 class Grid:
     """Nearest 0.25 deg grid index of each development station (checked against eccodes on the first field)."""
 
-    def __init__(self):
+    def __init__(self, stations: tuple[str, ...] = guard.DEV_STATIONS):
+        self.stations = tuple(stations)
         self.idx: dict[str, int] | None = None
         self.latlon: dict[str, tuple[float, float]] = {}
         self._lock = threading.Lock()
@@ -310,7 +332,7 @@ class Grid:
             la0, lo0 = ec.codes_get(gid, "latitudeOfFirstGridPointInDegrees"), ec.codes_get(gid, "longitudeOfFirstGridPointInDegrees")
             di, dj = ec.codes_get(gid, "iDirectionIncrementInDegrees"), ec.codes_get(gid, "jDirectionIncrementInDegrees")
             idx = {}
-            for c in dev_cities():
+            for c in cities_for(self.stations):
                 j = int(round((la0 - c.lat) / dj))
                 i = int(round(((c.lon - lo0) % 360.0) / di)) % ni
                 k = j * ni + i
@@ -391,7 +413,10 @@ def fetch_ifs_cycle(day: dt.date, cyc: int, fe: Fetcher, grid: Grid, base: str =
 
 
 def ingest_ifs(store: Path = IFS_STORE, start: dt.date = guard.DATA_FIRST, end: dt.date = guard.DEV_END,
-               workers: int = 10, per_second: float = 25.0, log=print) -> dict:
+               workers: int = 10, per_second: float = 25.0, log=print,
+               stations: tuple[str, ...] = guard.DEV_STATIONS) -> dict:
+    for st in stations:
+        guard.assert_station(st)
     guard.assert_date(start, "IFS start")
     guard.assert_date(end, "IFS end")
     store.parent.mkdir(parents=True, exist_ok=True)
@@ -401,7 +426,7 @@ def ingest_ifs(store: Path = IFS_STORE, start: dt.date = guard.DATA_FIRST, end: 
     done = {pd.Timestamp(r[0]).to_pydatetime() for r in con.execute("SELECT init_ts FROM ifs_cycles WHERE status = 'ok'").fetchall()}
     jobs = [j for j in ifs_jobs(start, end) if dt.datetime.combine(j[0], dt.time(j[1])) not in done]
     fe = Fetcher(per_second=per_second)
-    grid = Grid()
+    grid = Grid(stations)
     t0 = time.time()
     with cf.ThreadPoolExecutor(workers) as ex:
         futs = {ex.submit(fetch_ifs_cycle, d, c, fe, grid): (d, c) for d, c in jobs}

@@ -99,3 +99,13 @@ def test_paper_gateway_still_refuses_spatial_tickers():
         gw = g2.PaperGateway()
         with pytest.raises(g2.DevGuardViolation):
             gw.submit(g2.OrderIntent("x1", "KXHIGHPHIL-25JUL01-B80.5", 1, 40, 1))
+
+
+def test_spatial_cities_resolve_only_inside_the_scope():
+    from sports.ingest.cities import resolve_cities
+
+    with pytest.raises(ValueError):
+        resolve_cities(["KXHIGHPHIL"])
+    with unlock.scope():
+        got = resolve_cities(["KXHIGHPHIL", "KLAX"])
+    assert [(c.station_id, c.lat, c.lon) for c in got] == [("KPHL", 39.8683, -75.2311), ("KLAX", 33.9382, -118.3866)]
