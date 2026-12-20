@@ -34,8 +34,9 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 SRC = REPO / "src"
 
-SHADOW_ENTRY_MODULES = ("sports.shadow.l2daemon", "sports.shadow.daemon", "sports.shadow.__main__")
-SHADOW_ENTRY_FUNCTIONS = ("sports.shadow.l2daemon:main", "sports.shadow.daemon:run")
+SHADOW_ENTRY_MODULES = ("sports.shadow.l2daemon", "sports.shadow.daemon", "sports.shadow.__main__",
+                        "sports.shadow.compa_daemon")
+SHADOW_ENTRY_FUNCTIONS = ("sports.shadow.l2daemon:main", "sports.shadow.daemon:run", "sports.shadow.compa_daemon:main")
 
 HTTP_MUTATORS = frozenset({"post", "put", "patch", "delete"})
 RAW_SENDS = frozenset({"send", "sendall", "send_json", "send_str", "send_bytes", "sendto"})

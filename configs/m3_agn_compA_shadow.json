@@ -1,0 +1,121 @@
+{
+ "name": "m3_agn_compA_shadow",
+ "role": "challenger",
+ "paper_only": true,
+ "frozen_on": "2026-12-20",
+ "description": "Side-by-side live L2 paper challenger to the M4 maker shadow: city-agnostic M3 hybrid stack (Challenger v1.2 step d1_m3_agn, no hourly LAMP / IFS signals) executed by Challenger v2 Component A (simplex-aware logit AMM, $3.00 worst-case event loss). Same universe, anchors, pull window, strict trade-through fill rule, rest window and polling cadence as the baseline. Paper only; read-only against Kalshi.",
+ "model": {
+  "name": "m3_agn_hybrid_stack",
+  "step": "d1_m3_agn",
+  "feature_set": "m3+agn",
+  "hurdle_feature_set": "m3+agn",
+  "agnostic": true,
+  "excluded_signals": ["lamp_hourly", "ifs_point"],
+  "model_config_sha256": "c2ff85cef0b9198cd3a3fbfec3c4f021d99b8656a7a574c3b3440a7a3b2c1ecc",
+  "m3_frozen_config": "configs/m3_frozen.json",
+  "m3_frozen_config_sha256": "fabd14a45037846fce3d63b58be8a6ca486e5526aab44aa09191063f65fca115",
+  "dev_end": "2026-08-20",
+  "spine": "fixed",
+  "lag": "25m",
+  "training": "frozen M3 hyperparameters with the m3+agn feature set (no city id, no station categorical, no EMOS+ city intercepts, station descriptors added); base models and stack weights fit on development climate dates <= 2026-08-20 only, reproducing the v1.2 d1_m3_agn walk-forward at the first holdout block exactly as the M4 artifact does for M3; never refit on 2026-08-21..2026-12-18",
+  "feature_build_delay_seconds": 60,
+  "iem_requests_per_second": 0.2
+ },
+ "universe": {
+  "series": ["KXHIGHNY", "KXHIGHCHI", "KXHIGHMIA", "KXHIGHAUS", "KXHIGHDEN"],
+  "excluded_series": ["KXHIGHPHIL", "KXHIGHLAX"],
+  "forward_start": "2026-12-19",
+  "burned_holdout": ["2026-08-21", "2026-12-18"]
+ },
+ "strategy": {
+  "type": "component_a_logit_amm",
+  "components": ["A"],
+  "entry_local_hours": [6, 10, 14],
+  "excluded_entry_local_hours": [17],
+  "rest_minutes": 60,
+  "probability_normalisation": "sum_to_one",
+  "hold_to_settlement": true,
+  "amm": {
+   "gamma": 0.02,
+   "half_spread_base": 0.01,
+   "half_spread_var": 0.04,
+   "min_edge": 0.02,
+   "improve_ticks": 1,
+   "max_depth_ticks": 3,
+   "prob_floor": 1e-06,
+   "logit_clip": 30.0,
+   "order_size": 1,
+   "max_bracket_contracts": 3,
+   "max_event_loss_cents": 300,
+   "portfolio_cap_cents": 1200,
+   "two_sided": true,
+   "use_jacobian": true,
+   "use_simplex_skew": false,
+   "use_router": false
+  },
+  "rule": "At each entry anchor of an event's own climate date: p = the normalised d1_m3_agn vector; reservation prices = softmax(log p - gamma J(p) q) with q the event's held net YES contracts; variance-scaled half-spread; post-only YES bids / NO bids (YES offers) at most 1 tick inside and 3 ticks behind the touch, each with model edge >= 0.02; admitted greedily by expected edge under amm.fits_caps (worst case of the held position plus any subset of the resting and new orders <= $3.00 per event, <= 3 contracts per bracket side, <= $12.00 over the climate date's events). One contract per order, held to settlement."
+ },
+ "execution": {
+  "fill_rule": "strict_trade_through",
+  "touch_fills": false,
+  "fill_triggers": ["trade_print", "book_cross"],
+  "fill_definition": "YES bid at b fills only on a trade print with yes_price < b or a book whose best YES ask < b; NO bid (YES offer at a) fills only on a print with yes_price > a or a book whose best YES bid > a. Equality (touch) never fills. Prints and books inside the cancel window are ignored.",
+  "cancel_window_minutes": [51, 52, 53, 54, 55, 56],
+  "cancel_window_rule": "resting quotes are pulled from hh:51:00 through hh:56:59 (ASOS / METAR observation drop) and re-posted at the same price at hh:57:00 if the rest window is still open",
+  "maker_fee_rate": 0.0,
+  "taker_orders": false
+ },
+ "risk": {
+  "enforcement": "pre-trade: every admitted order passes amm.fits_caps against the event's held position, its still-resting orders and the other same-date events' conservative worst case; post-fill: the held position's worst-case settlement loss is recomputed after every paper fill and written to l2_event_risk",
+  "kill_switch": "a held worst case above max_event_loss_cents (impossible by the Z3-proven caps) or a portfolio worst case above portfolio_cap_cents withdraws every resting paper order of the climate date, blocks new orders for it and records an error",
+  "max_book_age_seconds": 60
+ },
+ "telemetry": {
+  "markout_horizons_seconds": [60, 300, 900],
+  "markout_sign": "side * (mid_yes(t_fill + h) - post_yes_price), in dollars per contract; side = +1 for a YES bid, -1 for a NO bid; positive = the market moved in our favour, negative = adverse selection",
+  "mid_move_sign": "side * (mid_yes(t_fill + h) - mid_yes at posting)",
+  "heartbeat_every_cycle": true,
+  "daily_reconciliation": true
+ },
+ "polling": {
+  "cycle_seconds": 20,
+  "max_requests_per_second": 6.0,
+  "market_refresh_seconds": 300,
+  "trade_sweep_seconds": 120,
+  "settlement_check_seconds": 1800,
+  "request_timeout_seconds": 20
+ },
+ "recording": {
+  "levels_per_side": 10,
+  "levels_min_interval_seconds": 60,
+  "top_of_book_every_poll": true,
+  "min_free_gb_levels": 3.0,
+  "min_free_gb_any": 1.0
+ },
+ "storage": {
+  "db": "shadow_l2_m3_compA/shadow_l2.duckdb",
+  "log": "shadow_l2_m3_compA/daemon.log",
+  "heartbeat": "shadow_l2_m3_compA/heartbeat.json",
+  "lock": "shadow_l2_m3_compA/daemon.lock",
+  "model_dir": "shadow_l2_m3_compA/model",
+  "cache_dir": "shadow_l2_m3_compA/cache",
+  "history_dir": "shadow_l2_m3_compA/history"
+ },
+ "realism": {
+  "fill_rate_reference": 0.569,
+  "fill_rate_tolerance_pp": 10.0,
+  "edge_per_fill_tolerance_dollars": 0.02,
+  "edge_reference": "1-minute candle strict trade-through simulator (sports.analysis.dev_stats.maker_fills) replayed on the shadow's own orders and days",
+  "reference_source": "M3 + Component A development row m3_A (reports/candidate-v1-2-a-dev.json: 15,577 fills / 27,388 orders); d1_m3_agn + Component A itself was never scored on development data"
+ },
+ "settlement_source": {
+  "record": ["market rules_primary / rules_secondary", "event settlement_sources", "series settlement_sources"],
+  "development_label_source": "NWS Daily Climate Report (CLI) final maximum, as in every development label"
+ },
+ "comparison": {
+  "baseline_config": "configs/m4_maker_shadow_frozen.json",
+  "baseline_config_sha256": "85413ec3e2d89fcf7f2a17bb0959ae3d4e8a6a753e3d6ff3c903066e1e2120f0",
+  "rule": "Forward-only paper A/B on the same climate dates, books and prints as the baseline M4 maker shadow. Separate store, lock, heartbeat, caches and model; the baseline is never opened, signalled or written.",
+  "trials": "No development or holdout data are scored by this run, so the cumulative strategy-trial count stays at 1,370; a forward comparison that is later used to select a strategy is counted then."
+ }
+}
