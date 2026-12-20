@@ -16,6 +16,8 @@ that takes a ``feature_set`` name accepts them unchanged; ``m2`` and ``m3`` are 
 
 from __future__ import annotations
 
+from .v12_names import GROUPS as _V12_GROUPS
+
 INTRA_EVENT = [
     "tslope_30m", "tslope_1h", "tslope_2h", "tslope_3h", "tcurv_1h3h", "t_drop_15m", "min_since_tmax",
     "max_1h_minus_daymax", "peaked", "n_obs_1h", "dew_trend_3h", "wind_shift_3h", "wind_speed_trend_3h",
@@ -45,6 +47,9 @@ GROUPS = {
     "ens": {"event": ENS_EVENT, "bracket": ENS_BRACKET},
     "stn": {"event": STN_STATIC + STN_DYNAMIC, "bracket": []},
 }
+# Challenger v1.2 groups (hourly LAMP, ECMWF IFS), appended after the v1.1 groups
+GROUPS.update(_V12_GROUPS)
+GROUP_ORDER = ("intra", "afd", "ens", "stn", "lamp", "ifs")
 V11_EVENT_COLUMNS = INTRA_EVENT + AFD_EVENT + ENS_EVENT + STN_STATIC + STN_DYNAMIC
 V11_BRACKET_COLUMNS = ENS_BRACKET
 
@@ -59,7 +64,7 @@ def compose(name: str, base_sets: dict) -> dict:
     if unknown or len(set(groups)) != len(groups):
         raise KeyError(f"feature set {name!r}: unknown or repeated groups {unknown or groups}")
     agn = "agn" in groups
-    use = [g for g in ("intra", "afd", "ens", "stn") if g in groups or (g == "stn" and agn)]
+    use = [g for g in GROUP_ORDER if g in groups or (g == "stn" and agn)]
     ev = list(base_sets[base]["event"])
     br = list(base_sets[base]["bracket"])
     extra: list[str] = []

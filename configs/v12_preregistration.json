@@ -1,0 +1,94 @@
+{
+ "name": "Challenger v1.2 (orthogonal signals: hourly GFS LAMP, ECMWF IFS 0.25 deg open data)",
+ "registered": "2026-12-20, before any v1.2 step (s0 included) was scored",
+ "scope": {
+  "development_only": true,
+  "climate_dates_scored": ["2025-05-16", "2026-08-20"],
+  "train_from": "2024-12-19",
+  "max_date": "2026-08-20",
+  "max_timestamp_utc": "2026-08-21T04:00:00Z",
+  "stations": ["KNYC", "KMDW", "KMIA", "KAUS", "KDEN"],
+  "refused": ["KPHL", "KXHIGHPHIL", "KLAX", "KXHIGHLAX", "*holdout* files"],
+  "expected_snapshots": {"climate_dates": 462, "event_snapshots": 9161},
+  "spine": "fixed clock 06/10/14/17 local, HFMETAR + METAR lag 25 min (M3 primary)",
+  "folds": "frozen M3 weekly walk-forward (92-day warm-up, stack from +56 days, 1-day embargo)",
+  "hyperparameters": "frozen M3 (configs/m3_frozen.json sha256 fabd14a45037846fce3d63b58be8a6ca486e5526aab44aa09191063f65fca115); only feature sets / routing / the EMOS+ city-intercept switch change"
+ },
+ "sources": {
+  "lamp": {
+   "archive": "https://lamp.mdl.nws.noaa.gov/lamp/Data/archives/lmp_lavtxt.YYYYMM.HH30z.gz",
+   "cycles": "HH:30Z for HH in 08..23 (newest and second-newest bulletin at every fixed-clock decision hour 10..23Z, 00Z)",
+   "fields": ["TMP", "DPT", "CLD", "CIG"],
+   "available_at": "cycle + 10 min (HH:40Z; bulletin published HH:36Z)",
+   "max_age_h": 6
+  },
+  "ifs": {
+   "objects": "ecmwf-forecasts <YYYYMMDD>/<CC>z/ifs/0p25/oper/<YYYYMMDD><CC>0000-<S>h-oper-fc (read from the byte-identical Google Cloud mirror storage.googleapis.com/ecmwf-open-data; the AWS bucket answered 503 SlowDown to every request)",
+   "cycles": ["00Z", "12Z"],
+   "messages": {"00Z": "mx2t3 at steps 18, 21, 24; 2t, 2d at 21", "12Z": "day D: mx2t3 at 6, 9, 12; 2t, 2d at 9. day D+1: mx2t3 at 30, 33, 36; 2t, 2d at 33"},
+   "window": "3-h maxima covering 15Z..24Z of the target climate date",
+   "available_at": {"00Z": "08:45Z", "12Z": "19:45Z"},
+   "grid": "nearest 0.25 deg grid point"
+  }
+ },
+ "feature_groups": {
+  "lamp": {
+   "event": ["has_lamph", "lamph_age_h", "lamph_now_f", "lamph_rem_max_f", "lamph_imp_max_f", "lamph_up_f", "lamph_slope3_f", "lamph_h_to_peak", "lamph_dpd_peak_f", "lamph_cld_6h", "lamph_cig_6h", "lamph_rev_f", "lamph_minus_cons_f", "lamph_now_err_f"],
+   "bracket": ["b_lamph_dist_f"]
+  },
+  "ifs": {
+   "event": ["has_ifs", "ifs_age_h", "ifs_max_f", "ifs_up_f", "ifs_minus_nbm_f", "ifs_minus_cons_f", "ifs_dpd_f", "ifs_rev_f"],
+   "bracket": ["b_ifs_dist_f"]
+  },
+  "missing_data": "a snapshot with no admissible bulletin / cycle gets NaN features and has_lamph / has_ifs = 0 (trees and the MLX / hurdle input scalers treat NaN as in M3); no imputation from later data"
+ },
+ "heads": {
+  "trees": "route 'trees': the new group feeds LightGBM residual, CatBoost residual and the MLX distributional net (event features + bracket_extra); Hurdle-BQN keeps its M3 inputs (v1.1: the frozen hurdle degrades with every added input); EMOS+ inputs are fixed; the hybrid stack re-weights as in M3",
+  "hurdle": "route 'hurdle': the new group feeds every head that takes a feature set, Hurdle-BQN included"
+ },
+ "signals": {
+  "lamp": {"trees": "s1t_lamp", "hurdle": "s1h_lamp"},
+  "ifs": {"trees": "s2t_ifs", "hurdle": "s2h_ifs"}
+ },
+ "signal_groups": {"lamp": "lamp", "ifs": "ifs"},
+ "default_route": "trees",
+ "s0_name": "s0_m3",
+ "s3_name": "s3_lamp_ifs",
+ "s4_name": "s4_agn",
+ "steps": [
+  {"name": "s0_m3", "spec": "m3", "role": "frozen M3 baseline; must reproduce the published M3 development numbers exactly or scoring stops"},
+  {"name": "s1t_lamp", "spec": "m3+lamp:hurdle=m3", "reference": "s0_m3"},
+  {"name": "s1h_lamp", "spec": "m3+lamp", "reference": "s0_m3"},
+  {"name": "s2t_ifs", "spec": "m3+ifs:hurdle=m3", "reference": "s0_m3"},
+  {"name": "s2h_ifs", "spec": "m3+ifs", "reference": "s0_m3"},
+  {"name": "s3_lamp_ifs", "spec": "decided: m3+lamp+ifs, hurdle = m3 + every signal whose selected route is 'hurdle'", "reference": "s0_m3"},
+  {"name": "s4_agn", "spec": "decided: feature set (and hurdle set) of the best step among {selected s1, selected s2, s3} that passes the keep rule vs s0 (lowest paired event delta), else s0; plus +agn (no city id, no station categorical, no EMOS+ city intercepts, station descriptors added)", "reference": "s0_m3"}
+ ],
+ "s0_targets": {"event_dll": -0.0309, "middle_dll": -0.0091, "middle_gross_edge_c": 7.46, "taker_ex17": 294.20, "maker_ex17": 433.50},
+ "keep_rule": {
+  "text": "against s0 on the same 9,161 event snapshots: paired mean (step - s0) event log-loss < 0 AND paired mean 20-80c middle per-market log-loss <= 0 (point estimates). Route per signal: the passing route with the lower paired event delta; if neither passes the signal is DROPPED (s3 then uses the default 'trees' route). Bar-2 numbers are reported, never used to select.",
+  "event_ll_lt": 0.0,
+  "middle_ll_le": 0.0,
+  "significance": "a kept signal is called significant only if its paired 7-day block-bootstrap 95% CI of the event delta lies below 0"
+ },
+ "go_no_go": {
+  "text": "Combine with Challenger v2 Component A (logit market maker) for the KXHIGHPHIL / KXHIGHLAX one-shot spatial OOS: GO if at least one signal is kept and s4 has paired event delta vs s0 < 0 with 7-day block CI upper bound < 0; CONDITIONAL if a signal is kept and s4's point estimate vs s0 is <= 0 but its CI includes 0 (carry the signal as a hypothesis only); NO-GO otherwise (run Component A on the city-agnostic model without the new signals)."
+ },
+ "metrics": ["event delta log-loss vs market", "20-80c middle per-market delta log-loss vs market", "calibration slope (all, middle)", "20-80c middle gross edge per contract (flat taker theta 0.02, 17:00 excluded)", "flat taker net ex-17:00", "simple maker net ex-17:00 (join the touch, 60-min strict trade-through, :51-:56 ignored)", "flat taker net, all anchors"],
+ "bootstrap": {
+  "marginal": {"kind": "date-clustered (M3 / v1.1)", "B": 2000, "seed": 20261219},
+  "paired": {"kind": "7-day block bootstrap, consecutive calendar blocks from 2025-05-16, blocks resampled with replacement, one matrix shared by every paired statistic", "B": 2000, "seed": 20261220, "block_days": 7, "slope_B": 300}
+ },
+ "verification": {
+  "guard": "sports.v12.guard: date <= 2026-08-20, five development stations only (KPHL / KXHIGHPHIL / KLAX / KXHIGHLAX refused by name), *holdout* paths refused, feature rows with available_ts > decision_ts refused (assert_pit)",
+  "z3": "UNSAT proofs on the production predicates (date / station / point-in-time / LAMP and IFS lag functions)",
+  "hypothesis": "property tests that the concrete guard equals its specification and that the feature builder is invariant to future rows",
+  "g1_model_level": "real development store, cutoff 2026-06-19 23:00 UTC: randomise / delete every later row of every point-in-time table incl. lamp_hourly / ifs_point -> M3 + v1.1 + v1.2 features and every model's walk-forward predictions bit-identical; planted-leak negative controls (LAMP read 1 h early, IFS read 6 h early) must be caught"
+ },
+ "trials": {
+  "start": 1346,
+  "new_model_configurations": ["s1t_lamp", "s1h_lamp", "s2t_ifs", "s2h_ifs", "s3_lamp_ifs", "s4_agn"],
+  "new_strategy_rows": "6 configurations x {flat taker all anchors, flat taker ex-17:00, maker ex-17:00} = 18",
+  "end": 1364
+ }
+}
