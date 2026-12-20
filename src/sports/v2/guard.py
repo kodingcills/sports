@@ -37,9 +37,13 @@ class LiveOrderRefused(RuntimeError):
 
 
 # ---------------------------------------------------------------- dates
-def date_ordinal_allowed(ordinal: int) -> bool:
-    """Pure predicate on proleptic ordinals (used by the Z3 proof): DEV_START <= d <= DEV_END."""
-    return DEV_START_ORDINAL <= ordinal <= DEV_END_ORDINAL
+def _and(*xs):
+    return all(xs)
+
+
+def date_ordinal_allowed(ordinal, And=_and):
+    """Pure predicate on proleptic ordinals: ``DEV_START <= d <= DEV_END`` (``And`` lets Z3 execute it)."""
+    return And(DEV_START_ORDINAL <= ordinal, ordinal <= DEV_END_ORDINAL)
 
 
 def assert_dev_date(d: dt.date) -> dt.date:
@@ -70,20 +74,49 @@ def assert_frame_ts(df: pd.DataFrame, col: str, name: str = "frame") -> tuple:
 
 
 # ---------------------------------------------------------------- cities
+class _PyStr:
+    """Concrete string operations (the Z3 suite passes a symbolic twin with the same interface)."""
+
+    @staticmethod
+    def series_of(ticker):
+        return str(ticker).split("-", 1)[0]
+
+    @staticmethod
+    def eq(a, b):
+        return a == b
+
+    @staticmethod
+    def And(*xs):
+        return all(xs)
+
+    @staticmethod
+    def Or(*xs):
+        return any(xs)
+
+    @staticmethod
+    def Not(x):
+        return not x
+
+
 def series_of(ticker: str) -> str:
-    return str(ticker).split("-", 1)[0]
+    return _PyStr.series_of(ticker)
 
 
-def series_allowed(series: str) -> bool:
-    return series in DEV_SERIES and series not in FORBIDDEN_SERIES
+def series_allowed(series, ops=_PyStr):
+    """One of the five development series and none of the forbidden ones."""
+    member = ops.Or(*[ops.eq(series, s) for s in DEV_SERIES])
+    banned = ops.Or(*[ops.eq(series, s) for s in FORBIDDEN_SERIES])
+    return ops.And(member, ops.Not(banned))
 
 
-def ticker_allowed(ticker: str) -> bool:
-    return series_allowed(series_of(ticker))
+def ticker_allowed(ticker, ops=_PyStr):
+    return series_allowed(ops.series_of(ticker), ops)
 
 
-def station_allowed(station: str) -> bool:
-    return station in DEV_STATIONS and station not in FORBIDDEN_STATIONS
+def station_allowed(station, ops=_PyStr):
+    member = ops.Or(*[ops.eq(station, s) for s in DEV_STATIONS])
+    banned = ops.Or(*[ops.eq(station, s) for s in FORBIDDEN_STATIONS])
+    return ops.And(member, ops.Not(banned))
 
 
 def assert_frame_cities(df: pd.DataFrame, name: str = "frame") -> None:

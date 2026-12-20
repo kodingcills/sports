@@ -113,13 +113,14 @@ def initial_state(cfg: SMConfig) -> SMState:
 
 
 def _settle(s: SMState) -> SMState:
-    """Mode from the protective flags, in priority order."""
+    """Mode from the protective flags, in priority order: kill switch, stale book (its protective cancels drain
+    inside ``STALE_BOOK``), cancels in flight (toxic-window pulls and voluntary requotes), toxic window."""
     if s.killed:
         m = Mode.KILL_SWITCH
-    elif s.n_pending_cancel() > 0:
-        m = Mode.CANCEL_IN_FLIGHT
     elif s.stale:
         m = Mode.STALE_BOOK
+    elif s.n_pending_cancel() > 0:
+        m = Mode.CANCEL_IN_FLIGHT
     elif s.toxic:
         m = Mode.TOXIC_WINDOW
     elif s.orders:

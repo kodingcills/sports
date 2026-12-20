@@ -24,9 +24,10 @@ Z3 proofs execute this exact code on symbolic integers.
 Exposure
 --------
 Positions are held per bracket and side in integer cents. ``worst_case_loss_cents`` is the largest settlement
-loss over the n mutually exclusive outcomes. ``fits_caps`` adds a candidate order to the held position plus
-every resting order (resting orders count as filled: conservative) and accepts it only if the event worst
-case, the per-bracket net contract cap and the portfolio worst case all stay within their limits.
+loss over the n mutually exclusive outcomes. ``fits_caps`` bounds the loss of the held position plus **any
+subset** of the resting orders and the candidate (per outcome, each resting order adds only its loss-increasing
+part, so orders that hedge each other are never credited against each other) and accepts the candidate only if
+the event worst case, the per-bracket one-sided contract cap and the portfolio worst case stay within limits.
 
 Router
 ------
@@ -207,18 +208,50 @@ def worst_case_loss_cents(pos: Position, ops=IntOps):
     return w
 
 
+def order_loss_cents(order: tuple, k, ite=None):
+    """Settlement loss (cost - payout, cents) of one order ``(bracket, side, size, price_cents)`` if it fully fills
+    and bracket ``k`` settles YES."""
+    j, side, size, px = order
+    if side == 1:
+        return size * px - 100 * size * simplex.yes_payoff(k, j, ite)
+    return size * (100 - px) - 100 * size * simplex.no_payoff(k, j, ite)
+
+
+def conservative_losses_cents(held: Position, resting: Sequence[tuple], ops=IntOps) -> list:
+    """Per-outcome loss bound valid for **every** subset of the resting orders filling (fully or partly): the held
+    loss plus, for each resting order, only its loss-increasing part ``max(0, loss)``. Counting resting orders as
+    filled is not enough: two orders that hedge each other may not both fill."""
+    base = outcome_losses_cents(held)
+    out = []
+    for k in range(held.n):
+        tot = base[k]
+        for r in resting:
+            tot = tot + ops.imax(0, order_loss_cents(r, k))
+        out.append(tot)
+    return out
+
+
+def conservative_worst_case_cents(held: Position, resting: Sequence[tuple] = (), ops=IntOps):
+    ls = conservative_losses_cents(held, resting, ops)
+    w = ls[0]
+    for x in ls[1:]:
+        w = ops.imax(w, x)
+    return w
+
+
 def fits_caps(held: Position, resting: Sequence[tuple], order: tuple, cfg: AMMConfig, other_events_wc=0,
               portfolio_cap=None, ops=IntOps):
-    """Accept ``order = (bracket, side, size, price_cents)`` only if, with every resting order counted as
-    filled, the event worst-case loss, the per-bracket net cap and the portfolio worst case stay within limits.
+    """Accept ``order = (bracket, side, size, price_cents)`` only if, for every subset of the resting orders and the
+    new order that may fill, the event worst-case loss, the per-bracket one-sided cap and the portfolio worst case
+    stay within their limits (``conservative_worst_case_cents``).
 
-    Returns ``(ok, worst_case_after)``."""
+    Returns ``(ok, conservative_worst_case_after)``."""
     j, side, size, px = order
     pos = held
     for (jj, ss, zz, pp) in resting:
         pos = pos.add(jj, ss, zz, pp)
     after = pos.add(j, side, size, px)
-    wc = worst_case_loss_cents(after, ops)
+    wc = conservative_worst_case_cents(held, list(resting) + [order], ops)
     # per-bracket cap: |net YES| with resting orders counted on their own side (each side separately)
     long_j = after.yes_n[j]
     short_j = after.no_n[j]
@@ -368,7 +401,8 @@ def route_synthetic(quotes: list, center, h, bb, ba, cfg: AMMConfig, fill_table:
 
 def select_orders(quotes: Sequence[Quote], held: Position, cfg: AMMConfig, other_events_wc: int = 0,
                   portfolio_cap: int | None = None) -> list:
-    """Greedy, expected-edge-ordered admission under the exposure caps (resting orders count as filled)."""
+    """Greedy, expected-edge-ordered admission under the exposure caps (any subset of the admitted orders may
+    fill; ``fits_caps`` bounds every such subset)."""
     chosen: list[tuple] = []
     out = []
     for x in quotes:

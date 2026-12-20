@@ -24,7 +24,7 @@ Components:
   adverse-selection premium per local hour and walk-forward markout gating per (local hour, price zone),
   with the 17:00 anchor re-admitted under the gate.
 
-    PYTHONPATH=src python -m sports.v2.backtest --out reports/challenger-v2-dev.json
+    SPORTS_DATA_DIR=<checkout>/data PYTHONPATH=src python -m sports.v2.backtest --out reports/challenger-v2-dev.json
 """
 
 from __future__ import annotations
@@ -33,6 +33,7 @@ import argparse
 import dataclasses
 import json
 import math
+import os
 import subprocess
 import time
 from collections import defaultdict
@@ -45,7 +46,8 @@ from . import amm, guard, schedule, simplex
 from .config import (DEV_DATA_CUTOFF_UTC, DEV_END, DEV_START, DEV_STATIONS, SERIES_STATION, TRIALS_BEFORE_V2,
                      AMMConfig, ToxicityConfig, V2Config)
 
-ROOT_DATA = Path("/Users/tofuinparis/Projects/sports/data")
+# the research store and the frozen M3 development frames; set SPORTS_DATA_DIR to read them from another checkout
+ROOT_DATA = Path(os.environ.get("SPORTS_DATA_DIR", Path(__file__).resolve().parents[3] / "data"))
 EVAL_PARQUET = ROOT_DATA / "diagnosis" / "m3_dev_fixed25m_eval.parquet"
 CANDLES_PARQUET = ROOT_DATA / "diagnosis" / "m3_dev_candles_1m.parquet"
 STORE = ROOT_DATA / "sports.duckdb"
@@ -53,6 +55,7 @@ PCOL = "p_hybrid_stack"
 THETA = 0.02
 EX17 = (6, 10, 14)
 SEED = 20261220
+M3_VAR_SR = 0.03803  # cross-trial variance of the daily Sharpe recorded by Milestone 3
 ZONES = ("tails <10c / >90c", "shoulders 10-20c / 80-90c", "middle 20-80c")
 
 
@@ -238,6 +241,7 @@ def simulate(f: pd.DataFrame, ex_m3: pd.DataFrame, ex_v2: pd.DataFrame, componen
     g = g.sort_values(["climate_date", "as_of_ts", "event_ticker", "bracket_order"], kind="mergesort")
     wf = WalkForward(tox)
     held: dict = {}
+    rest: dict = {}
     rows = []
     cur_date, gate, prem, table = None, {}, {}, None
     pending_wf: list = []
@@ -266,8 +270,13 @@ def simulate(f: pd.DataFrame, ex_m3: pd.DataFrame, ex_v2: pd.DataFrame, componen
                             quotable, acfg, premium, table)
         else:
             qe = amm.quote_event(p, bb, ba, quotable, pos, acfg, premium, table)
-        others = sum(amm.worst_case_loss_cents(v) for k, v in held.items() if k != ev and _same_date(k, ev))
+        # portfolio: other events of the climate date, with their still-resting orders (windows overlap across
+        # cities), bounded conservatively
+        others = sum(amm.conservative_worst_case_cents(v, rest[k][1] if (k in rest and rest[k][0] > ts) else [])
+                     for k, v in held.items() if k != ev and _same_date(k, ev))
         chosen = amm.select_orders(qe["quotes"], pos, acfg, others, None if "A" in comps else 10**12)
+        rest[ev] = (ts + pd.Timedelta(minutes=cfg.window_min), [(q_.bracket, q_.side, z_, q_.price_cents)
+                                                                for q_, z_ in chosen])
         pm = e["p_market"].to_numpy(dtype="float64")
         y = e["y"].to_numpy()
         mid0 = (bb + ba) / 200.0
@@ -293,12 +302,13 @@ def simulate(f: pd.DataFrame, ex_m3: pd.DataFrame, ex_v2: pd.DataFrame, componen
             if filled and not gated:
                 new_pos = new_pos.add(j, qt.side, size, qt.price_cents)
         held[ev] = new_pos
+        if "A" in comps:  # runtime check of the cap guarantee on the realised fills
+            assert amm.worst_case_loss_cents(new_pos) <= acfg.max_event_loss_cents, (ev, ts)
     cols = ["snapshot_id", "event_ticker", "climate_date", "as_of_ts", "local_hour", "bracket", "side", "price_cents",
             "cost", "payoff", "filled", "gated", "zone", "p_market_row", "route", "queue", "edge", "contracts",
             "mid_move_our_side"]
     out = pd.DataFrame(rows, columns=cols)
     out["net1"] = out["payoff"] - out["cost"]
-    out.attrs["held"] = {k: v for k, v in held.items()}
     return out
 
 
@@ -498,6 +508,24 @@ def zone_breakdown(orders: pd.DataFrame) -> list:
     return rows
 
 
+def pull_diagnostic(f: pd.DataFrame, ex_m3: pd.DataFrame, ex_v2: pd.DataFrame, cfg: V2Config) -> dict:
+    """The same M3 maker orders under the M3 pull set and under the v2 schedule: which fills the wider schedule
+    removes, and what those removed fills earned (diagnostic, not a strategy)."""
+    a = simulate(f, ex_m3, ex_v2, "", cfg)
+    b = simulate(f, ex_v2, ex_v2, "", cfg)
+    assert len(a) == len(b) and (a["snapshot_id"].to_numpy() == b["snapshot_id"].to_numpy()).all()
+    lost = a["filled"].to_numpy() & ~b["filled"].to_numpy()
+    kept = a["filled"].to_numpy() & b["filled"].to_numpy()
+    gained = ~a["filled"].to_numpy() & b["filled"].to_numpy()
+    out = {}
+    for name, m in (("fills kept", kept), ("fills removed by the v2 schedule", lost), ("fills added", gained)):
+        g = a[m]
+        out[name] = {"n": int(m.sum()), "pnl": float(g["net1"].sum()),
+                     "net_c_per_fill": float(100 * g["net1"].mean()) if m.any() else None,
+                     "mid_move_c": float(100 * np.nanmean(g["mid_move_our_side"])) if m.any() else None}
+    return out
+
+
 # ---------------------------------------------------------------- driver
 VARIANTS = [
     # name, components, sub-switches, description
@@ -518,7 +546,13 @@ VARIANTS = [
 ]
 
 
-def run(out_path: Path, B: int = 2000, log=print) -> dict:
+# Rows whose rule changed when the exposure cap was corrected after the pre-registered run (resting orders had been
+# counted as filled, so a hedging pair could be admitted and fill one-sided past the cap); re-scored, so counted again.
+RESCORED_AFTER_CAP_FIX = ("A", "AB", "AC", "v2_full", "ABC_noJacobian", "ABC_skew_only", "ABC_router_only",
+                          "ABC_schedule_only", "ABC_ex17_gated")
+
+
+def run(out_path: Path, B: int = 2000, log=print, superseded: str | None = None) -> dict:
     t0 = time.time()
     cfg = V2Config()
     f, c1 = load_frames()
@@ -555,16 +589,37 @@ def run(out_path: Path, B: int = 2000, log=print) -> dict:
     t, fee = S.trade_setup(sub_f)
     pv = sub_f[PCOL].to_numpy(dtype="float64")
     tr = S.decorate(m3_score.flat_trades(t, pv, THETA, fee), sub_f, pv)
-    tr = tr.assign(gated=False, filled=True)
+    tr = tr.assign(gated=False, filled=True, climate_date=pd.to_datetime(tr["climate_date"]).dt.date)
     tarr = strategy_arrays(tr, bb)
     tarr["posted"] = tarr["fills"].copy()
     tarr["edge_posted"] = tarr["edge_filled"].copy()
     res["taker_ex17"] = metrics(tarr, bb)
     res["taker_ex17"]["trades"] = int(len(tr))
     res["paired_vs_taker"] = {"v2_full": paired(arrays["v2_full"], tarr, bb)}
+    # deflated Sharpe at the cumulative N, under the two M3 variance readings: the M3 cross-trial variance of the
+    # daily Sharpe (0.03803) and the null sampling variance 1 / (T - 1)
+    from sports.backtest import dsr
+
     n_new = len(VARIANTS) - 1
+    n_trials = TRIALS_BEFORE_V2 + n_new + len(RESCORED_AFTER_CAP_FIX)
+    T = len(bb.u)
+    for k in arrays:
+        res["variants"][k]["dsr"] = {
+            "cross_trial": dsr.deflated_sharpe(arrays[k]["pnl"], n_trials, M3_VAR_SR),
+            "null": dsr.deflated_sharpe(arrays[k]["pnl"], n_trials, 1.0 / (T - 1))}
+    res["diagnostics"] = {"pull_schedule_on_m3_orders": pull_diagnostic(f, ex_m3, ex_v2, cfg),
+                          "hour_17": {k: next((r for r in res["zones"][k] if r["slice"] == "17:00"), None)
+                                      for k in ("C", "AC", "BC", "v2_full")}}
     res["trials"] = {"before": TRIALS_BEFORE_V2, "new_strategy_rows": n_new,
-                     "rows": [v[0] for v in VARIANTS[1:]], "after": TRIALS_BEFORE_V2 + n_new}
+                     "rows": [v[0] for v in VARIANTS[1:]], "rescored_after_cap_fix": list(RESCORED_AFTER_CAP_FIX),
+                     "after": n_trials}
+    if superseded is not None:
+        old = json.loads(Path(superseded).read_text())
+        res["superseded_cap_bug_run"] = {
+            k: {"pnl": old["variants"][k]["pnl"]["est"], "fills": old["variants"][k]["fills"],
+                "orders": old["variants"][k]["orders"], "sharpe_daily": old["variants"][k]["sharpe_daily"]["est"],
+                "worst_event_loss": old["variants"][k]["worst_event_loss"]["est"]}
+            for k in ("m3_maker_ex17",) + RESCORED_AFTER_CAP_FIX}
     res["meta"] = {
         "git_head": subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(),
         "config": json.loads(json.dumps(dataclasses.asdict(cfg), default=list)),
@@ -582,8 +637,9 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="reports/challenger-v2-dev.json")
     ap.add_argument("--B", type=int, default=2000)
+    ap.add_argument("--superseded", default=None, help="results JSON of the pre-fix run, summarised for disclosure")
     a = ap.parse_args()
-    run(Path(a.out), a.B)
+    run(Path(a.out), a.B, superseded=a.superseded)
 
 
 if __name__ == "__main__":
