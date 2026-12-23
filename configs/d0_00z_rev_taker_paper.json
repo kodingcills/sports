@@ -1,0 +1,50 @@
+{
+ "name": "d0_00z_rev_taker_paper",
+ "status": "pre-registered paper policy (research/HOLDOUT_PREREG.md section 4); not live",
+ "paper_only": true,
+ "model": {
+  "name": "d0_00z_rev",
+  "stack": "h5_stack",
+  "artifact": "data/frozen_d0_00z_rev_model/",
+  "feature_set": "step2b_arm2_wn3_rev",
+  "train_end": "2026-12-16",
+  "heads": ["p_market", "emos_plus", "lgbm_residual", "catboost_residual", "mlx_dist_net", "hurdle_bqn (ACI-tempered, frozen tau)"]
+ },
+ "universe": {
+  "series_prefix": "KXHIGH",
+  "stations": ["KATL", "KAUS", "KBOS", "KDCA", "KDEN", "KDFW", "KEWR", "KHOU", "KLAS", "KLAX", "KMDW", "KMIA",
+               "KMSP", "KMSY", "KNYC", "KOKC", "KPHL", "KPHX", "KSAN", "KSAT", "KSDF", "KSEA", "KSFO", "KTTN"]
+ },
+ "policy": {
+  "hour_mode": "06h_10h",
+  "secondary_hour_mode": "06h_only",
+  "entry_local_hours": [6, 10],
+  "blocked_entry_local_hours": [14, 17],
+  "edge_tier": 0.08,
+  "secondary_edge_tier": 0.10,
+  "buffer": 0.03,
+  "kelly_fraction": 0.25,
+  "city_cap_frac": 0.05,
+  "day_cap_frac": 0.25,
+  "bankroll_usd": 5000.0,
+  "bankroll_compounding": false,
+  "max_contracts": 200,
+  "price_min": 0.20,
+  "price_max": 0.80,
+  "candidate_rule": "20-80c two-sided quotes, model_ev > 0 after taker fee, abs_edge >= edge_tier; first qualifying signal per market_ticker",
+  "sweep_rule": "largest N <= 200 such that marginal price at N + taker fee <= win probability - buffer",
+  "taker_fee": "ceil-to-cent 0.07*P*(1-P) per contract (1-lot convention)",
+  "execution": "IOC taker sweep of displayed WS L2 depth; partial fills accepted, remainder cancelled"
+ },
+ "feeds": {
+  "books": "ws_recorder orderbook_delta feed (no REST book polling)",
+  "rest_metadata_max_requests_per_second": 4.0,
+  "rest_429_backoff": "halve pace for 120 s after HTTP 429"
+ },
+ "weathernext": {
+  "runs": ["d0 00Z", "d-1 17Z"],
+  "arrival_rule": "use d0 00Z at an anchor only if observed arrival <= anchor time; otherwise skip that station-day 06h entry (no d-1 substitution)",
+  "dry_run_first": true,
+  "maximum_bytes_billed": "int(dry_run_bytes * 1.1) + 100 MB"
+ }
+}
