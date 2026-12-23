@@ -6,6 +6,7 @@ built by the test session from the read-only research loader (sources end 2026-1
 from __future__ import annotations
 
 import datetime as dt
+import gzip
 import json
 import os
 import subprocess
@@ -463,3 +464,248 @@ def test_model_loader_checks_feature_hash(tmp_path):
     from sports.shadow import d0_rev_model as M
 
     assert M.feature_set_sha256(M.FEATURE_SET) == json.loads((ARTIFACT / "manifest.json").read_text())["feature_sha256"]
+
+
+
+# ---------------------------------------------------------------------------------------------------
+# Live feature rows, WS tape books, dry-run paper runner
+# ---------------------------------------------------------------------------------------------------
+
+PT = Path("/Users/tofuinparis/.t3/worktrees/sports/diag-place-vs-time-96200d1a6e1f4146/data/placetime")
+OOS = Path("/Users/tofuinparis/.t3/worktrees/sports/spatial-oos-17-cities-8a784f356ea3f0ee/data/spatial_oos17")
+STORES = {"dev5": PT / "dev5" / "sports.duckdb", "p13": PT / "p13" / "sports.duckdb",
+          "phllax": PT / "phllax" / "sports.duckdb", "oos17": OOS / "sports_oos17.duckdb"}
+WN3_D0 = MAIN / "data" / "wn3_24stn_d0_00z.parquet"
+WN3_DM1 = MAIN / "data" / "wn3_24stn_d1.parquet"
+PARITY_END = dt.date(2026, 12, 18)
+
+
+def _stores_present() -> bool:
+    return all(p.exists() for p in STORES.values()) and WN3_D0.exists() and WN3_DM1.exists()
+
+
+@pytest.fixture(scope="module")
+def parity():
+    if not _stores_present():
+        pytest.skip("research stores not present")
+    import duckdb
+
+    from sports.shadow import d0_rev_features as F
+
+    ref = pd.read_parquet(_ensure_slice())
+    ref["climate_date"] = pd.to_datetime(ref["climate_date"]).dt.date
+    assert ref["climate_date"].max() <= DEV_CUTOFF <= PARITY_END, "holdout guard"
+    dates = sorted(set(ref["climate_date"]))
+    parts = []
+    for p in STORES.values():
+        con = duckdb.connect(str(p), read_only=True)
+        try:
+            b = F.build_base_rows(con)
+        finally:
+            con.close()
+        parts.append(b[b["climate_date"].isin(dates)])
+    base = pd.concat(parts, ignore_index=True)
+    base = base[base["snapshot_id"].isin(set(ref["snapshot_id"]))]
+    built, audit = F.attach_wn3(base, pd.read_parquet(WN3_D0), pd.read_parquet(WN3_DM1))
+    built = F.finalize_rows(built)
+    return built, ref, audit
+
+
+def test_feature_parity_103_event_24_bracket(parity):
+    from sports.shadow import d0_rev_features as F
+
+    built, ref, _ = parity
+    assert len(F.EVENT_FEATURES_REV) == 103 and len(F.BRACKET_FEATURES_REV) == 24
+    assert set(built["snapshot_id"]) == set(ref["snapshot_id"])
+    cols = F.EVENT_FEATURES_REV + F.BRACKET_FEATURES_REV + list(F.MARKET_EVENT_FEATURES) + list(F.BRACKET_MARKET_FEATURES)
+    cmp = F.compare_frames(built, ref, cols)
+    assert cmp["n_rows"] == len(ref) > 3000
+    assert cmp["nan_mismatch_total"] == 0
+    assert cmp["max_abs_diff"] <= 1e-12, {k: v for k, v in cmp["per_feature"].items()
+                                          if v.get("missing") or v.get("max_abs_diff", 0) > 1e-12
+                                          or v.get("nan_mismatch", 0)}
+    assert built["station_id"].nunique() == 24  # includes KSDF, absent from this tree's schemas.STATIONS
+
+
+def test_feature_parity_end_to_end_probabilities(parity):
+    from sports.shadow import d0_rev_model as M
+
+    built, ref, _ = parity
+    bundle = M.load_frozen_d0_rev(ARTIFACT)
+    a = M.predict_frozen_d0_rev(built, bundle=bundle)
+    b = M.predict_frozen_d0_rev(ref.sort_values(["climate_date", "station_id", "event_ticker", "as_of_ts",
+                                                 "snapshot_id"], kind="mergesort").reset_index(drop=True),
+                                bundle=bundle)
+    ib = built["snapshot_id"].to_numpy()
+    rb = ref.sort_values(["climate_date", "station_id", "event_ticker", "as_of_ts", "snapshot_id"],
+                         kind="mergesort").reset_index(drop=True)["snapshot_id"].to_numpy()
+    assert (ib == rb).all()
+    for c in a.columns:
+        x, y = a[c].to_numpy(float), b[c].to_numpy(float)
+        assert int((np.isfinite(x) != np.isfinite(y)).sum()) == 0, c
+        ok = np.isfinite(x) & np.isfinite(y)
+        assert float(np.max(np.abs(x[ok] - y[ok]))) <= 1e-12, c
+
+
+def test_missing_wn3_is_flagged_not_zero_filled(parity):
+    from sports.shadow import d0_rev_features as F
+
+    built, _, _ = parity
+    base = built.drop(columns=[c for c in built.columns if c.startswith("wn3_")])
+    d0 = pd.read_parquet(WN3_D0)
+    d0["climate_date"] = pd.to_datetime(d0["climate_date"]).dt.date
+    d0 = d0[d0["station_id"] != "KNYC"]
+    out, audit = F.attach_wn3(base, d0, pd.read_parquet(WN3_DM1))
+    assert audit["missing_d0_00z"] and all(s.startswith("KNYC@") for s in audit["missing_d0_00z"])
+    knyc = out[out["station_id"] == "KNYC"]
+    assert knyc["wn3_tmax_mean_f"].isna().all() and knyc["wn3_rev_mean"].isna().all()
+    assert not (knyc["wn3_tmax_mean_f"] == 0).any()
+    out2, audit2 = F.attach_wn3(base, None, None)
+    assert len(audit2["missing_d0_00z"]) == audit2["station_days"] > 0
+    assert out2["wn3_rev_prob"].isna().all()
+
+
+def test_missing_model_input_column_raises(parity):
+    from sports.shadow import d0_rev_features as F
+
+    built, _, _ = parity
+    with pytest.raises(F.FeatureInputError):
+        F.check_model_inputs(built.drop(columns=["nbm_tmax_f"]))
+
+
+def _tape_lines():
+    t0 = 1_000_000_000_000
+    L = []
+
+    def add(i, msg, d="in"):
+        L.append({"recv_ts_ns": t0 + i * 1_000_000, "dir": d, "msg": msg})
+
+    add(0, {"id": 1, "cmd": "subscribe", "params": {"channels": ["orderbook_delta"]}}, "out")
+    add(1, {"type": "subscribed", "msg": {"channel": "orderbook_delta", "sid": 1}})
+    add(2, {"type": "ok", "sid": 1, "seq": 1, "msg": {"market_tickers": ["A", "B"]}})
+    add(3, {"type": "orderbook_snapshot", "sid": 1, "seq": 2,
+            "msg": {"market_ticker": "A", "yes_dollars_fp": [["0.40", "10"], ["0.38", "50"]],
+                    "no_dollars_fp": [["0.55", "20"], ["0.50", "30"]]}})
+    add(4, {"type": "orderbook_snapshot", "sid": 1, "seq": 3,
+            "msg": {"market_ticker": "B", "yes_dollars_fp": [["0.30", "5"]], "no_dollars_fp": [["0.60", "5"]]}})
+    add(5, {"type": "orderbook_delta", "sid": 1, "seq": 4,
+            "msg": {"market_ticker": "A", "price_dollars": "0.55", "delta_fp": "-20", "side": "no"}})
+    add(7, {"type": "orderbook_delta", "sid": 1, "seq": 6,  # seq 5 missing -> gap
+            "msg": {"market_ticker": "A", "price_dollars": "0.41", "delta_fp": "5", "side": "yes"}})
+    add(8, {"type": "orderbook_snapshot", "sid": 1, "seq": 7,
+            "msg": {"market_ticker": "A", "yes_dollars_fp": [["0.42", "7"]], "no_dollars_fp": [["0.52", "9"]]}})
+    return L, t0
+
+
+def _write_tape(path: Path, lines):
+    opener = gzip.open if str(path).endswith(".gz") else open
+    with opener(path, "wt") as fh:
+        for l in lines:
+            fh.write(json.dumps(l) + "\n")
+        fh.write('{"recv_ts_ns": 1, "msg": {"trunc')  # partial trailing line while the recorder writes
+    return path
+
+
+def test_ws_tape_books_deltas_gap_and_gz(tmp_path):
+    from sports.shadow import d0_rev_paper_runner as R
+
+    lines, t0 = _tape_lines()
+    for name in ("raw_events.jsonl", "raw_events.jsonl.gz"):
+        rp = R.TapeReplayer([_write_tape(tmp_path / name, lines)])
+        at = lambda i: dt.datetime.fromtimestamp((t0 + i * 1_000_000) / 1e9, tz=dt.timezone.utc)  # noqa: E731
+        b = rp.books_at(at(5))
+        assert b["A"].best_yes_bid() == 0.40 and b["A"].best_yes_ask() == 0.50  # NO 0.55 level removed
+        assert b["A"].asks_for("yes") == [(0.5, 30.0)]
+        assert b["B"].best_yes_ask() == 0.40
+        b = rp.books_at(at(7))
+        assert rp.state.seq_gaps == 1
+        assert not b["A"].valid and not b["B"].valid  # gap invalidates until a fresh snapshot
+        b = rp.books_at(at(8))
+        assert b["A"].valid and b["A"].best_yes_bid() == 0.42 and b["A"].best_yes_ask() == 0.48
+        assert not b["B"].valid
+
+
+def test_ws_tape_reconnect_clears_books(tmp_path):
+    from sports.shadow import d0_rev_paper_runner as R
+
+    lines, t0 = _tape_lines()
+    lines = lines[:6] + [{"recv_ts_ns": t0 + 6_000_000, "dir": "out",
+                          "msg": {"id": 2, "cmd": "subscribe", "params": {"channels": ["orderbook_delta"]}}}]
+    rp = R.TapeReplayer([_write_tape(tmp_path / "t.jsonl", lines)])
+    b = rp.books_at(dt.datetime.fromtimestamp((t0 + 9_000_000) / 1e9, tz=dt.timezone.utc))
+    assert b == {} and rp.state.connections == 2
+
+
+def _synth_tape_for(feats: pd.DataFrame, path: Path) -> Path:
+    lines, seq = [], 0
+    ns = lambda t: int(pd.Timestamp(t).tz_localize("UTC").value)  # noqa: E731
+    lines.append({"recv_ts_ns": ns("2026-12-16 00:00"), "dir": "out",
+                  "msg": {"id": 1, "cmd": "subscribe", "params": {"channels": ["orderbook_delta"]}}})
+    lines.append({"recv_ts_ns": ns("2026-12-16 00:00:01"), "dir": "in",
+                  "msg": {"type": "subscribed", "msg": {"channel": "orderbook_delta", "sid": 1}}})
+    seq = 1
+    lines.append({"recv_ts_ns": ns("2026-12-16 00:00:02"), "dir": "in",
+                  "msg": {"type": "ok", "sid": 1, "seq": seq, "msg": {"market_tickers": sorted(feats.market_ticker.unique())}}})
+    for a, blk in feats.groupby("as_of_ts"):
+        t = int(pd.Timestamp(a).tz_localize("UTC").value) - 60 * 10**9
+        for r in blk.itertuples():
+            if pd.isna(r.yes_bid) or pd.isna(r.yes_ask):
+                continue
+            seq += 1
+            yb, ya = float(r.yes_bid), float(r.yes_ask)
+            yes = [[f"{yb:.4f}", "40"]] + ([[f"{yb - 0.02:.4f}", "100"]] if yb - 0.02 > 0 else [])
+            no = [[f"{1 - ya:.4f}", "25"], [f"{1 - ya - 0.02:.4f}", "100"]]
+            lines.append({"recv_ts_ns": t, "dir": "in", "msg": {"type": "orderbook_snapshot", "sid": 1, "seq": seq,
+                                                               "msg": {"market_ticker": r.market_ticker,
+                                                                       "yes_dollars_fp": yes, "no_dollars_fp": no}}})
+    with open(path, "w") as fh:
+        for l in lines:
+            fh.write(json.dumps(l) + "\n")
+    return path
+
+
+def test_dry_run_end_to_end(parity, tmp_path):
+    from sports.shadow import d0_rev_paper_runner as R
+
+    if not _stores_present():
+        pytest.skip("research stores not present")
+    D = dt.date(2026, 12, 16)
+    feats, audit = R.load_features_from_stores(STORES, D, WN3_D0, WN3_DM1)
+    assert len(feats) > 0 and feats["station_id"].nunique() == 24
+    assert set(feats["local_hour"]) == {6, 10}
+    tape = _synth_tape_for(feats, tmp_path / "tape.jsonl")
+    ledger = tmp_path / "ledger.jsonl"
+    rc = R.main(["--dry-run", "--climate-date", D.isoformat(), "--tape", str(tape), "--ledger", str(ledger)])
+    assert rc == 0
+    recs = [json.loads(l) for l in ledger.read_text().splitlines()]
+    assert recs[0]["record"] == "feature_audit"
+    dec = recs[1:]
+    assert len(dec) == len(feats)
+    assert all(r["paper_only"] is True and r["mode"] == "dry_run" for r in recs)
+    assert not any(r.get("reason") == "no_ws_book" for r in dec)
+    orders = [r for r in dec if r["decision"] == "paper_order"]
+    assert orders and all(o["filled"] <= o["requested"] <= 200 for o in orders)
+    # arrival gate: unknown arrival skips the station-day
+    led2 = tmp_path / "ledger2.jsonl"
+    arr = tmp_path / "arr.json"
+    arr.write_text("{}")
+    assert R.main(["--dry-run", "--climate-date", D.isoformat(), "--tape", str(tape), "--ledger", str(led2),
+                   "--arrivals-json", str(arr)]) == 0
+    dec2 = [json.loads(l) for l in led2.read_text().splitlines()][1:]
+    assert all(r["reason"] == "d0_00z_not_observed_by_anchor" for r in dec2)
+
+
+def test_runner_refuses_holdout_dates_and_live_modes(tmp_path):
+    from sports.shadow import d0_rev_paper_runner as R
+    from sports.shadow.d0_rev_taker import LiveExecutionRefused, load_policy_config
+
+    led = str(tmp_path / "l.jsonl")
+    assert R.main(["--dry-run", "--climate-date", "2026-12-19", "--ledger", led]) == 2
+    assert R.main(["--live-paper", "--climate-date", "2026-12-16", "--ledger", led]) == 2
+    assert not (tmp_path / "l.jsonl").exists()
+    cfg = load_policy_config(CONFIG)
+    with pytest.raises(LiveExecutionRefused):
+        R.PaperRunner(cfg, paper_only=False)
+    runner = R.PaperRunner(cfg, artifact_dir=ARTIFACT)
+    with pytest.raises(LiveExecutionRefused):
+        runner.submit_live()
