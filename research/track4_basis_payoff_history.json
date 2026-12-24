@@ -1,0 +1,131 @@
+{
+ "city_days": 220,
+ "bracket_basis": {
+  "ALL": {
+   "bracket_obs": 2420,
+   "poly_yes_rate": 0.0909,
+   "kalshi_yes_rate_same_label": 0.0909,
+   "K_yes_plus_P_no: payoff2": 72,
+   "payoff0": 72,
+   "mean_payoff_K_yes_plus_P_no": 1.0,
+   "mean_payoff_P_yes_plus_K_no": 1.0
+  },
+  "DIFF_STATION": {
+   "bracket_obs": 660,
+   "poly_yes_rate": 0.0909,
+   "kalshi_yes_rate_same_label": 0.0909,
+   "K_yes_plus_P_no: payoff2": 21,
+   "payoff0": 21,
+   "mean_payoff_K_yes_plus_P_no": 1.0,
+   "mean_payoff_P_yes_plus_K_no": 1.0
+  },
+  "SAME_STATION": {
+   "bracket_obs": 1760,
+   "poly_yes_rate": 0.0909,
+   "kalshi_yes_rate_same_label": 0.0909,
+   "K_yes_plus_P_no: payoff2": 51,
+   "payoff0": 51,
+   "mean_payoff_K_yes_plus_P_no": 1.0,
+   "mean_payoff_P_yes_plus_K_no": 1.0
+  },
+  "atlanta": {
+   "bracket_obs": 220,
+   "poly_yes_rate": 0.0909,
+   "kalshi_yes_rate_same_label": 0.0909,
+   "K_yes_plus_P_no: payoff2": 6,
+   "payoff0": 6,
+   "mean_payoff_K_yes_plus_P_no": 1.0,
+   "mean_payoff_P_yes_plus_K_no": 1.0
+  },
+  "austin": {
+   "bracket_obs": 220,
+   "poly_yes_rate": 0.0909,
+   "kalshi_yes_rate_same_label": 0.0909,
+   "K_yes_plus_P_no: payoff2": 8,
+   "payoff0": 8,
+   "mean_payoff_K_yes_plus_P_no": 1.0,
+   "mean_payoff_P_yes_plus_K_no": 1.0
+  },
+  "chicago": {
+   "bracket_obs": 220,
+   "poly_yes_rate": 0.0909,
+   "kalshi_yes_rate_same_label": 0.0909,
+   "K_yes_plus_P_no: payoff2": 6,
+   "payoff0": 6,
+   "mean_payoff_K_yes_plus_P_no": 1.0,
+   "mean_payoff_P_yes_plus_K_no": 1.0
+  },
+  "dallas": {
+   "bracket_obs": 220,
+   "poly_yes_rate": 0.0909,
+   "kalshi_yes_rate_same_label": 0.0909,
+   "K_yes_plus_P_no: payoff2": 5,
+   "payoff0": 5,
+   "mean_payoff_K_yes_plus_P_no": 1.0,
+   "mean_payoff_P_yes_plus_K_no": 1.0
+  },
+  "denver": {
+   "bracket_obs": 220,
+   "poly_yes_rate": 0.0909,
+   "kalshi_yes_rate_same_label": 0.0909,
+   "K_yes_plus_P_no: payoff2": 6,
+   "payoff0": 6,
+   "mean_payoff_K_yes_plus_P_no": 1.0,
+   "mean_payoff_P_yes_plus_K_no": 1.0
+  },
+  "houston": {
+   "bracket_obs": 220,
+   "poly_yes_rate": 0.0909,
+   "kalshi_yes_rate_same_label": 0.0909,
+   "K_yes_plus_P_no: payoff2": 7,
+   "payoff0": 7,
+   "mean_payoff_K_yes_plus_P_no": 1.0,
+   "mean_payoff_P_yes_plus_K_no": 1.0
+  },
+  "los angeles": {
+   "bracket_obs": 220,
+   "poly_yes_rate": 0.0909,
+   "kalshi_yes_rate_same_label": 0.0909,
+   "K_yes_plus_P_no: payoff2": 7,
+   "payoff0": 7,
+   "mean_payoff_K_yes_plus_P_no": 1.0,
+   "mean_payoff_P_yes_plus_K_no": 1.0
+  },
+  "miami": {
+   "bracket_obs": 220,
+   "poly_yes_rate": 0.0909,
+   "kalshi_yes_rate_same_label": 0.0909,
+   "K_yes_plus_P_no: payoff2": 5,
+   "payoff0": 5,
+   "mean_payoff_K_yes_plus_P_no": 1.0,
+   "mean_payoff_P_yes_plus_K_no": 1.0
+  },
+  "nyc": {
+   "bracket_obs": 220,
+   "poly_yes_rate": 0.0909,
+   "kalshi_yes_rate_same_label": 0.0909,
+   "K_yes_plus_P_no: payoff2": 10,
+   "payoff0": 10,
+   "mean_payoff_K_yes_plus_P_no": 1.0,
+   "mean_payoff_P_yes_plus_K_no": 1.0
+  },
+  "san francisco": {
+   "bracket_obs": 220,
+   "poly_yes_rate": 0.0909,
+   "kalshi_yes_rate_same_label": 0.0909,
+   "K_yes_plus_P_no: payoff2": 8,
+   "payoff0": 8,
+   "mean_payoff_K_yes_plus_P_no": 1.0,
+   "mean_payoff_P_yes_plus_K_no": 1.0
+  },
+  "seattle": {
+   "bracket_obs": 220,
+   "poly_yes_rate": 0.0909,
+   "kalshi_yes_rate_same_label": 0.0909,
+   "K_yes_plus_P_no: payoff2": 4,
+   "payoff0": 4,
+   "mean_payoff_K_yes_plus_P_no": 1.0,
+   "mean_payoff_P_yes_plus_K_no": 1.0
+  }
+ }
+}

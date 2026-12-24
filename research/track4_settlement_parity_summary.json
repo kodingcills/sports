@@ -1,0 +1,366 @@
+{
+ "highest|atlanta": {
+  "n_events": 20,
+  "kalshi_value_in_poly_winning_bracket": 14,
+  "poly_minus_kalshi_value_hist": {
+   "-2": 1,
+   "-1": 13,
+   "0": 4
+  },
+  "mean_poly_minus_kalshi": -0.83,
+  "mean_abs": 0.83,
+  "station_cli_diff_polyStation_minus_kalshiStation_hist": {
+   "0": 20
+  },
+  "source_diff_polyMETAR_minus_polyStationCLI_hist": {
+   "-2": 1,
+   "-1": 13,
+   "0": 4
+  }
+ },
+ "highest|austin": {
+  "n_events": 20,
+  "kalshi_value_in_poly_winning_bracket": 12,
+  "poly_minus_kalshi_value_hist": {
+   "-2": 2,
+   "-1": 9,
+   "0": 9
+  },
+  "mean_poly_minus_kalshi": -0.65,
+  "mean_abs": 0.65,
+  "station_cli_diff_polyStation_minus_kalshiStation_hist": {
+   "0": 20
+  },
+  "source_diff_polyMETAR_minus_polyStationCLI_hist": {
+   "-2": 2,
+   "-1": 9,
+   "0": 9
+  }
+ },
+ "highest|chicago": {
+  "n_events": 20,
+  "kalshi_value_in_poly_winning_bracket": 14,
+  "poly_minus_kalshi_value_hist": {
+   "-2": 2,
+   "-1": 5,
+   "0": 10,
+   "1": 1,
+   "2": 1
+  },
+  "mean_poly_minus_kalshi": -0.32,
+  "mean_abs": 0.63,
+  "station_cli_diff_polyStation_minus_kalshiStation_hist": {
+   "-2": 3,
+   "-1": 4,
+   "0": 11,
+   "2": 2
+  },
+  "source_diff_polyMETAR_minus_polyStationCLI_hist": {
+   "-1": 2,
+   "0": 17
+  }
+ },
+ "highest|dallas": {
+  "n_events": 20,
+  "kalshi_value_in_poly_winning_bracket": 15,
+  "poly_minus_kalshi_value_hist": {
+   "-4": 1,
+   "-2": 3,
+   "-1": 3,
+   "0": 11,
+   "1": 2
+  },
+  "mean_poly_minus_kalshi": -0.55,
+  "mean_abs": 0.75,
+  "station_cli_diff_polyStation_minus_kalshiStation_hist": {},
+  "source_diff_polyMETAR_minus_polyStationCLI_hist": {}
+ },
+ "highest|denver": {
+  "n_events": 20,
+  "kalshi_value_in_poly_winning_bracket": 14,
+  "poly_minus_kalshi_value_hist": {
+   "-2": 1,
+   "-1": 9,
+   "0": 10
+  },
+  "mean_poly_minus_kalshi": -0.55,
+  "mean_abs": 0.55,
+  "station_cli_diff_polyStation_minus_kalshiStation_hist": {
+   "0": 20
+  },
+  "source_diff_polyMETAR_minus_polyStationCLI_hist": {
+   "-2": 1,
+   "-1": 9,
+   "0": 10
+  }
+ },
+ "highest|houston": {
+  "n_events": 20,
+  "kalshi_value_in_poly_winning_bracket": 13,
+  "poly_minus_kalshi_value_hist": {
+   "-2": 2,
+   "-1": 13,
+   "0": 5
+  },
+  "mean_poly_minus_kalshi": -0.85,
+  "mean_abs": 0.85,
+  "station_cli_diff_polyStation_minus_kalshiStation_hist": {
+   "0": 20
+  },
+  "source_diff_polyMETAR_minus_polyStationCLI_hist": {
+   "-2": 2,
+   "-1": 13,
+   "0": 5
+  }
+ },
+ "highest|los angeles": {
+  "n_events": 20,
+  "kalshi_value_in_poly_winning_bracket": 13,
+  "poly_minus_kalshi_value_hist": {
+   "-2": 3,
+   "-1": 6,
+   "0": 11
+  },
+  "mean_poly_minus_kalshi": -0.6,
+  "mean_abs": 0.6,
+  "station_cli_diff_polyStation_minus_kalshiStation_hist": {
+   "0": 20
+  },
+  "source_diff_polyMETAR_minus_polyStationCLI_hist": {
+   "-2": 3,
+   "-1": 6,
+   "0": 11
+  }
+ },
+ "highest|miami": {
+  "n_events": 20,
+  "kalshi_value_in_poly_winning_bracket": 15,
+  "poly_minus_kalshi_value_hist": {
+   "-2": 1,
+   "-1": 11,
+   "0": 7
+  },
+  "mean_poly_minus_kalshi": -0.68,
+  "mean_abs": 0.68,
+  "station_cli_diff_polyStation_minus_kalshiStation_hist": {
+   "0": 20
+  },
+  "source_diff_polyMETAR_minus_polyStationCLI_hist": {
+   "-2": 1,
+   "-1": 11,
+   "0": 7
+  }
+ },
+ "highest|nyc": {
+  "n_events": 20,
+  "kalshi_value_in_poly_winning_bracket": 10,
+  "poly_minus_kalshi_value_hist": {
+   "-2": 2,
+   "-1": 3,
+   "0": 6,
+   "1": 6,
+   "2": 2
+  },
+  "mean_poly_minus_kalshi": 0.16,
+  "mean_abs": 0.89,
+  "station_cli_diff_polyStation_minus_kalshiStation_hist": {
+   "-3": 1,
+   "-2": 1,
+   "-1": 1,
+   "0": 7,
+   "1": 7,
+   "2": 3
+  },
+  "source_diff_polyMETAR_minus_polyStationCLI_hist": {
+   "-2": 1,
+   "-1": 5,
+   "0": 13
+  }
+ },
+ "highest|san francisco": {
+  "n_events": 20,
+  "kalshi_value_in_poly_winning_bracket": 12,
+  "poly_minus_kalshi_value_hist": {
+   "-4": 1,
+   "-2": 1,
+   "-1": 12,
+   "0": 6
+  },
+  "mean_poly_minus_kalshi": -0.9,
+  "mean_abs": 0.9,
+  "station_cli_diff_polyStation_minus_kalshiStation_hist": {
+   "0": 20
+  },
+  "source_diff_polyMETAR_minus_polyStationCLI_hist": {
+   "-4": 1,
+   "-2": 1,
+   "-1": 12,
+   "0": 6
+  }
+ },
+ "highest|seattle": {
+  "n_events": 20,
+  "kalshi_value_in_poly_winning_bracket": 16,
+  "poly_minus_kalshi_value_hist": {
+   "-2": 2,
+   "-1": 8,
+   "0": 10
+  },
+  "mean_poly_minus_kalshi": -0.6,
+  "mean_abs": 0.6,
+  "station_cli_diff_polyStation_minus_kalshiStation_hist": {
+   "0": 20
+  },
+  "source_diff_polyMETAR_minus_polyStationCLI_hist": {
+   "-2": 2,
+   "-1": 8,
+   "0": 10
+  }
+ },
+ "lowest|austin": {
+  "n_events": 19,
+  "kalshi_value_in_poly_winning_bracket": 11,
+  "poly_minus_kalshi_value_hist": {
+   "0": 9,
+   "1": 5,
+   "2": 4,
+   "3": 1
+  },
+  "mean_poly_minus_kalshi": 0.84,
+  "mean_abs": 0.84,
+  "station_cli_diff_polyStation_minus_kalshiStation_hist": {
+   "0": 19
+  },
+  "source_diff_polyMETAR_minus_polyStationCLI_hist": {
+   "0": 9,
+   "1": 5,
+   "2": 4,
+   "3": 1
+  }
+ },
+ "lowest|denver": {
+  "n_events": 15,
+  "kalshi_value_in_poly_winning_bracket": 11,
+  "poly_minus_kalshi_value_hist": {
+   "0": 8,
+   "1": 6,
+   "4": 1
+  },
+  "mean_poly_minus_kalshi": 0.67,
+  "mean_abs": 0.67,
+  "station_cli_diff_polyStation_minus_kalshiStation_hist": {
+   "0": 15
+  },
+  "source_diff_polyMETAR_minus_polyStationCLI_hist": {
+   "0": 8,
+   "1": 6,
+   "4": 1
+  }
+ },
+ "lowest|houston": {
+  "n_events": 15,
+  "kalshi_value_in_poly_winning_bracket": 9,
+  "poly_minus_kalshi_value_hist": {
+   "0": 6,
+   "1": 7,
+   "2": 2
+  },
+  "mean_poly_minus_kalshi": 0.73,
+  "mean_abs": 0.73,
+  "station_cli_diff_polyStation_minus_kalshiStation_hist": {
+   "0": 15
+  },
+  "source_diff_polyMETAR_minus_polyStationCLI_hist": {
+   "0": 6,
+   "1": 7,
+   "2": 2
+  }
+ },
+ "lowest|los angeles": {
+  "n_events": 20,
+  "kalshi_value_in_poly_winning_bracket": 12,
+  "poly_minus_kalshi_value_hist": {
+   "0": 6,
+   "1": 6,
+   "2": 5,
+   "3": 3
+  },
+  "mean_poly_minus_kalshi": 1.25,
+  "mean_abs": 1.25,
+  "station_cli_diff_polyStation_minus_kalshiStation_hist": {
+   "0": 20
+  },
+  "source_diff_polyMETAR_minus_polyStationCLI_hist": {
+   "0": 6,
+   "1": 6,
+   "2": 5,
+   "3": 3
+  }
+ },
+ "lowest|miami": {
+  "n_events": 19,
+  "kalshi_value_in_poly_winning_bracket": 14,
+  "poly_minus_kalshi_value_hist": {
+   "0": 11,
+   "1": 6,
+   "2": 2
+  },
+  "mean_poly_minus_kalshi": 0.53,
+  "mean_abs": 0.53,
+  "station_cli_diff_polyStation_minus_kalshiStation_hist": {
+   "0": 19
+  },
+  "source_diff_polyMETAR_minus_polyStationCLI_hist": {
+   "0": 11,
+   "1": 6,
+   "2": 2
+  }
+ },
+ "lowest|nyc": {
+  "n_events": 19,
+  "kalshi_value_in_poly_winning_bracket": 3,
+  "poly_minus_kalshi_value_hist": {
+   "-3": 1,
+   "-2": 1,
+   "0": 1,
+   "1": 3,
+   "2": 10,
+   "3": 2,
+   "4": 1
+  },
+  "mean_poly_minus_kalshi": 1.47,
+  "mean_abs": 2.0,
+  "station_cli_diff_polyStation_minus_kalshiStation_hist": {
+   "-8": 1,
+   "-3": 1,
+   "-2": 1,
+   "0": 2,
+   "1": 2,
+   "2": 10,
+   "3": 1,
+   "4": 1
+  },
+  "source_diff_polyMETAR_minus_polyStationCLI_hist": {
+   "0": 15,
+   "1": 3,
+   "9": 1
+  }
+ },
+ "lowest|seattle": {
+  "n_events": 15,
+  "kalshi_value_in_poly_winning_bracket": 12,
+  "poly_minus_kalshi_value_hist": {
+   "0": 11,
+   "1": 3
+  },
+  "mean_poly_minus_kalshi": 0.21,
+  "mean_abs": 0.21,
+  "station_cli_diff_polyStation_minus_kalshiStation_hist": {
+   "0": 15
+  },
+  "source_diff_polyMETAR_minus_polyStationCLI_hist": {
+   "0": 11,
+   "1": 3
+  }
+ }
+}

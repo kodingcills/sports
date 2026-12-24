@@ -1,0 +1,366 @@
+{
+ "poly_all_11_cities_6h": {
+  "brier": [
+   0.5206,
+   165
+  ],
+  "logloss": [
+   0.9629,
+   165
+  ],
+  "top_hit": [
+   0.5818,
+   165
+  ],
+  "top_prob": [
+   0.5893,
+   165
+  ]
+ },
+ "poly_5_kalshi_cities_6h": {
+  "brier": [
+   0.4996,
+   75
+  ],
+  "logloss": [
+   0.9062,
+   75
+  ],
+  "top_hit": [
+   0.6,
+   75
+  ],
+  "top_prob": [
+   0.612,
+   75
+  ]
+ },
+ "kalshi_5_cities_6h": {
+  "brier": [
+   0.5583,
+   75
+  ],
+  "logloss": [
+   0.9984,
+   75
+  ],
+  "top_hit": [
+   0.6,
+   75
+  ],
+  "top_prob": [
+   0.5825,
+   75
+  ]
+ },
+ "paired_brier_poly_minus_kalshi_6h": {
+  "mean": -0.0587,
+  "se": 0.042,
+  "n": 75
+ },
+ "by_city_6h": {
+  "atlanta": {
+   "poly_brier": [
+    0.5706,
+    15
+   ],
+   "kalshi_brier": [
+    null,
+    0
+   ]
+  },
+  "austin": {
+   "poly_brier": [
+    0.6222,
+    15
+   ],
+   "kalshi_brier": [
+    0.6864,
+    15
+   ]
+  },
+  "chicago": {
+   "poly_brier": [
+    0.4419,
+    15
+   ],
+   "kalshi_brier": [
+    0.5228,
+    15
+   ]
+  },
+  "dallas": {
+   "poly_brier": [
+    0.3716,
+    15
+   ],
+   "kalshi_brier": [
+    null,
+    0
+   ]
+  },
+  "denver": {
+   "poly_brier": [
+    0.7181,
+    15
+   ],
+   "kalshi_brier": [
+    0.6583,
+    15
+   ]
+  },
+  "houston": {
+   "poly_brier": [
+    0.5458,
+    15
+   ],
+   "kalshi_brier": [
+    null,
+    0
+   ]
+  },
+  "los angeles": {
+   "poly_brier": [
+    0.5944,
+    15
+   ],
+   "kalshi_brier": [
+    null,
+    0
+   ]
+  },
+  "miami": {
+   "poly_brier": [
+    0.3335,
+    15
+   ],
+   "kalshi_brier": [
+    0.5741,
+    15
+   ]
+  },
+  "nyc": {
+   "poly_brier": [
+    0.3822,
+    15
+   ],
+   "kalshi_brier": [
+    0.3498,
+    15
+   ]
+  },
+  "san francisco": {
+   "poly_brier": [
+    0.6266,
+    15
+   ],
+   "kalshi_brier": [
+    null,
+    0
+   ]
+  },
+  "seattle": {
+   "poly_brier": [
+    0.5195,
+    15
+   ],
+   "kalshi_brier": [
+    null,
+    0
+   ]
+  }
+ },
+ "exact_bracket_binary_6h": {
+  "n": 146,
+  "poly_brier_vs_poly_outcome": 0.1036,
+  "kalshi_brier_vs_kalshi_outcome": 0.1007,
+  "poly_brier_vs_kalshi_outcome": 0.1139,
+  "kalshi_brier_vs_poly_outcome": 0.1382,
+  "mean_abs_prob_diff": 0.0883,
+  "outcome_disagree_rate": 0.1301,
+  "contested_n": 74,
+  "contested_mean_abs_prob_diff": 0.1452
+ },
+ "poly_all_11_cities_10h": {
+  "brier": [
+   0.4664,
+   165
+  ],
+  "logloss": [
+   0.8561,
+   165
+  ],
+  "top_hit": [
+   0.6485,
+   165
+  ],
+  "top_prob": [
+   0.5928,
+   165
+  ]
+ },
+ "poly_5_kalshi_cities_10h": {
+  "brier": [
+   0.4507,
+   75
+  ],
+  "logloss": [
+   0.8034,
+   75
+  ],
+  "top_hit": [
+   0.6667,
+   75
+  ],
+  "top_prob": [
+   0.6145,
+   75
+  ]
+ },
+ "kalshi_5_cities_10h": {
+  "brier": [
+   0.4876,
+   75
+  ],
+  "logloss": [
+   0.8547,
+   75
+  ],
+  "top_hit": [
+   0.6133,
+   75
+  ],
+  "top_prob": [
+   0.6284,
+   75
+  ]
+ },
+ "paired_brier_poly_minus_kalshi_10h": {
+  "mean": -0.0369,
+  "se": 0.0452,
+  "n": 75
+ },
+ "by_city_10h": {
+  "atlanta": {
+   "poly_brier": [
+    0.4648,
+    15
+   ],
+   "kalshi_brier": [
+    null,
+    0
+   ]
+  },
+  "austin": {
+   "poly_brier": [
+    0.6235,
+    15
+   ],
+   "kalshi_brier": [
+    0.5821,
+    15
+   ]
+  },
+  "chicago": {
+   "poly_brier": [
+    0.4112,
+    15
+   ],
+   "kalshi_brier": [
+    0.4143,
+    15
+   ]
+  },
+  "dallas": {
+   "poly_brier": [
+    0.297,
+    15
+   ],
+   "kalshi_brier": [
+    null,
+    0
+   ]
+  },
+  "denver": {
+   "poly_brier": [
+    0.6301,
+    15
+   ],
+   "kalshi_brier": [
+    0.5951,
+    15
+   ]
+  },
+  "houston": {
+   "poly_brier": [
+    0.4887,
+    15
+   ],
+   "kalshi_brier": [
+    null,
+    0
+   ]
+  },
+  "los angeles": {
+   "poly_brier": [
+    0.5845,
+    15
+   ],
+   "kalshi_brier": [
+    null,
+    0
+   ]
+  },
+  "miami": {
+   "poly_brier": [
+    0.2437,
+    15
+   ],
+   "kalshi_brier": [
+    0.5447,
+    15
+   ]
+  },
+  "nyc": {
+   "poly_brier": [
+    0.3447,
+    15
+   ],
+   "kalshi_brier": [
+    0.3018,
+    15
+   ]
+  },
+  "san francisco": {
+   "poly_brier": [
+    0.6505,
+    15
+   ],
+   "kalshi_brier": [
+    null,
+    0
+   ]
+  },
+  "seattle": {
+   "poly_brier": [
+    0.3916,
+    15
+   ],
+   "kalshi_brier": [
+    null,
+    0
+   ]
+  }
+ },
+ "exact_bracket_binary_10h": {
+  "n": 146,
+  "poly_brier_vs_poly_outcome": 0.0892,
+  "kalshi_brier_vs_kalshi_outcome": 0.0963,
+  "poly_brier_vs_kalshi_outcome": 0.1207,
+  "kalshi_brier_vs_poly_outcome": 0.1261,
+  "mean_abs_prob_diff": 0.0894,
+  "outcome_disagree_rate": 0.1301,
+  "contested_n": 70,
+  "contested_mean_abs_prob_diff": 0.1382
+ }
+}

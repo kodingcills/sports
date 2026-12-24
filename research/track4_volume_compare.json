@@ -1,0 +1,80 @@
+{
+ "nyc": {
+  "poly_median_event_vol_usd_dec4_23": 34378,
+  "kalshi_cached_median_event_vol_contracts_dec4_18": 131378,
+  "kalshi_cached_sources": [
+   [
+    "KXHIGHNY",
+    15
+   ]
+  ],
+  "kalshi_candle_median_event_vol_contracts_dec4_18": 131378,
+  "poly_median_event_vol_usd_dec4_18": 36236
+ },
+ "chicago": {
+  "poly_median_event_vol_usd_dec4_23": 20496,
+  "kalshi_cached_median_event_vol_contracts_dec4_18": 30751,
+  "kalshi_cached_sources": [
+   [
+    "KXHIGHCHI",
+    15
+   ]
+  ],
+  "kalshi_candle_median_event_vol_contracts_dec4_18": 30751,
+  "poly_median_event_vol_usd_dec4_18": 18831
+ },
+ "miami": {
+  "poly_median_event_vol_usd_dec4_23": 29285,
+  "kalshi_cached_median_event_vol_contracts_dec4_18": 62660,
+  "kalshi_cached_sources": [
+   [
+    "KXHIGHMIA",
+    15
+   ]
+  ],
+  "kalshi_candle_median_event_vol_contracts_dec4_18": 62660,
+  "poly_median_event_vol_usd_dec4_18": 27568
+ },
+ "los angeles": {
+  "poly_median_event_vol_usd_dec4_23": 24692
+ },
+ "austin": {
+  "poly_median_event_vol_usd_dec4_23": 26343,
+  "kalshi_cached_median_event_vol_contracts_dec4_18": 35513,
+  "kalshi_cached_sources": [
+   [
+    "KXHIGHAUS",
+    15
+   ]
+  ],
+  "kalshi_candle_median_event_vol_contracts_dec4_18": 35513,
+  "poly_median_event_vol_usd_dec4_18": 25449
+ },
+ "denver": {
+  "poly_median_event_vol_usd_dec4_23": 9153,
+  "kalshi_cached_median_event_vol_contracts_dec4_18": 25863,
+  "kalshi_cached_sources": [
+   [
+    "KXHIGHDEN",
+    15
+   ]
+  ],
+  "kalshi_candle_median_event_vol_contracts_dec4_18": 25863,
+  "poly_median_event_vol_usd_dec4_18": 8612
+ },
+ "houston": {
+  "poly_median_event_vol_usd_dec4_23": 24768
+ },
+ "atlanta": {
+  "poly_median_event_vol_usd_dec4_23": 24384
+ },
+ "dallas": {
+  "poly_median_event_vol_usd_dec4_23": 26944
+ },
+ "seattle": {
+  "poly_median_event_vol_usd_dec4_23": 12635
+ },
+ "san francisco": {
+  "poly_median_event_vol_usd_dec4_23": 17872
+ }
+}
