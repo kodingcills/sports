@@ -1,6 +1,6 @@
 # Pre-holdout quant audit of frozen d0_00z_rev (dev data <= 2026-12-18 only)
 
-Written 2026-12-25 (ET). Script: `research/pre_holdout_quant_audit.py` (outputs gitignored under `data/spl81/`).
+Written 2026-12-25 (ET). Script: `research/pre_holdout_quant_audit.py` (outputs gitignored under `data/pre_holdout_audit/`).
 $0 BigQuery billed, $0 live capital, 0 Kalshi REST calls, no `src/` edits, no daemon touched.
 Holdout rows read: **0**. Dev predictions were read with a `climate_date <= 2026-12-18` predicate and asserted
 (139,440 rows, max climate_date 2026-12-18). L2 cost curves: the 4-day (Dec 21-24) curves

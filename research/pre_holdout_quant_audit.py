@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pre-holdout quant audit for frozen d0_00z_rev (SPL-81).
+"""Pre-holdout quant audit for frozen d0_00z_rev.
 
 Three $0 checks on dev data only (climate_date <= 2026-12-18):
   1. Zero-weather market-only placebo (p_temp) vs d0_00z_rev: log loss / Brier on all, contested and
@@ -8,7 +8,7 @@ Three $0 checks on dev data only (climate_date <= 2026-12-18):
   3. Edge-threshold / disjoint-bucket decomposition on the 4-day L2 curves.
 
 Hard rules: reads dev predictions with a climate_date <= 2026-12-18 predicate and asserts it; no holdout
-rows, no BigQuery, no Kalshi REST, no src/ edits. Outputs go to data/spl81/ (gitignored).
+rows, no BigQuery, no Kalshi REST, no src/ edits. Outputs go to data/pre_holdout_audit/ (gitignored).
 
 Usage: OMP_NUM_THREADS=1 nice -n 15 .venv/bin/python research/pre_holdout_quant_audit.py
 """
@@ -39,7 +39,7 @@ from sports.backtest import dsr as DSR  # noqa: E402  (read-only import)
 DEV_END = dt.date(2026, 12, 18)
 PCOL = "d0_rev_h5_stack"
 L2_4DAY = REPO / "data/spl78/sim_l2_book_walk_4day.json"
-OUT = REPO / "data/spl81"
+OUT = REPO / "data/pre_holdout_audit"
 WINDOWS = {"full_year": (dt.date(2026, 3, 6), DEV_END),
            "oct_dec": (dt.date(2026, 10, 1), DEV_END),
            "dec1_18": (dt.date(2026, 12, 1), DEV_END)}
