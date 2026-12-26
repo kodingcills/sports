@@ -8,7 +8,7 @@ serialized frozen artifact (infer_frozen_d0_rev). No fit, no recalibration. Ever
 happens only in research/eval_holdout_d0_rev.py. Climate dates before 2026-12-19 are built only as a feature
 reproduction check against the dev frames.
 
-Stages: m1 | m3 | frame | repro | wn3 --end D [--dry-only] | assemble --end D
+Stages: m1 | m3 | lamp_restore | frame | repro | wn3 --end D [--dry-only] | assemble --end D
 """
 from __future__ import annotations
 
@@ -41,8 +41,11 @@ SERIES_STATION = {
     "KXHIGHTNOLA": "KMSY", "KXHIGHTOKC": "KOKC", "KXHIGHTPHX": "KPHX", "KXHIGHTSAN": "KSAN",
     "KXHIGHTSATX": "KSAT", "KXHIGHTSDF": "KSDF", "KXHIGHTSEA": "KSEA", "KXHIGHTSFO": "KSFO", "KXHIGHTTTN": "KTTN",
 }
-BQ_BUDGET_BYTES = 320_000_000_000  # about USD 2.00 at USD 6.25/TB
-BQ_QUERY_CAP = 350_000_000_000
+BQ_BUDGET_BYTES = 300_000_000_000  # hard abort on cumulative ACTUAL billed bytes (about USD 1.88)
+BQ_DAY1_ABORT_BYTES = 50_000_000_000  # abort if the first day actually bills more than this
+# maximum_bytes_billed is checked against the dry-run UPPER bound (about 2.02 TB per 1-day query on this clustered view;
+# actual billing with literal ST_DWITHIN is a few GB), so the per-query ceiling follows the dev backfill pattern.
+BQ_QUERY_CAP = 2_500_000_000_000
 
 
 def log(*x):
@@ -64,6 +67,37 @@ def ingest(stage: str) -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     with C.all_scopes():
         PI.ingest(stage, store(), log)
+
+
+def lamp_restore() -> None:
+    """IEM serves hourly LAV runs only for roughly the last week and thins older days to 00/06/12/18Z. The dev frames were
+    built from a 2026-12-19/20 fetch that was still hourly through 12-18, so copy those cached dev LAMP rows
+    (init_ts is naive UTC, < 2026-12-19; dev stores opened read-only) into the holdout store. Holdout-date runs are not touched."""
+    import duckdb
+
+    dbs = sorted((PT_ROOT / "data/placetime").glob("*/sports.duckdb"))
+    dbs += sorted(Path("/Users/tofuinparis/.t3/worktrees/sports/spatial-oos-17-cities-8a784f356ea3f0ee/data").rglob("*.duckdb"))
+    con = duckdb.connect(str(store().db))
+    cols = [r[0] for r in con.execute("describe nwp_point_forecasts").fetchall()]
+    keys = [k for k in ("source", "member", "station_id", "init_ts", "fxx", "valid_ts", "var", "level") if k in cols]
+    on = " and ".join(f"t.{k} = d.{k}" for k in keys)
+    where = "d.source = 'LAMP' and d.init_ts >= TIMESTAMP '2026-12-01 00:00:00' and d.init_ts < TIMESTAMP '2026-12-19 00:00:00'"
+    out = {"keys": keys, "stores": []}
+    for i, path in enumerate(dbs):
+        con.execute(f"attach '{path}' as dev{i} (read_only)")
+        src = f"dev{i}.nwp_point_forecasts"
+        conflicts = con.execute(f"select count(*) from {src} d join nwp_point_forecasts t on {on} "
+                                f"where {where} and t.value is distinct from d.value").fetchone()[0]
+        before = con.execute("select count(*) from nwp_point_forecasts").fetchone()[0]
+        col_list = ", ".join(cols)
+        con.execute(f"insert into nwp_point_forecasts ({col_list}) select {', '.join('d.' + c for c in cols)} from {src} d "
+                    f"where {where} and not exists (select 1 from nwp_point_forecasts t where {on})")
+        added = con.execute("select count(*) from nwp_point_forecasts").fetchone()[0] - before
+        out["stores"].append({"db": str(path), "rows_added": added, "value_conflicts": conflicts})
+        con.execute(f"detach dev{i}")
+    con.close()
+    (OUT / "lamp_restore_info.json").write_text(json.dumps(out, indent=1))
+    log(json.dumps(out))
 
 
 def frame() -> None:
@@ -94,27 +128,40 @@ def frame() -> None:
 
 
 class GuardClient:
-    """BigQuery client wrapper: every real query carries maximum_bytes_billed <= BQ_QUERY_CAP and the run stays
-    inside BQ_BUDGET_BYTES of actually billed bytes."""
+    """BigQuery client wrapper: each query keeps the caller's dev-pattern cap (dry_est * 1.1 + 100 MB); actual billed
+    bytes are recorded after every job and the run aborts on the day-1 or cumulative limits."""
 
     def __init__(self, client):
-        self.c, self.billed, self.jobs = client, 0, []
+        self.c, self.billed, self.day1, self.jobs = client, 0, 0, []
+
+    def save(self):
+        (OUT / "bq_jobs.json").write_text(json.dumps(
+            {"bytes_billed": self.billed, "usd": round(self.billed / 1e12 * 6.25, 4), "jobs": self.jobs}, indent=1))
 
     def query(self, sql, job_config):
         if job_config.dry_run:
             return self.c.query(sql, job_config=job_config)
-        left = BQ_BUDGET_BYTES - self.billed
-        if left <= 0:
+        cap = job_config.maximum_bytes_billed
+        if not cap or cap > BQ_QUERY_CAP:
+            raise RuntimeError(f"per-query cap out of range: {cap}")
+        if self.billed > BQ_BUDGET_BYTES:
             raise RuntimeError("BigQuery budget exhausted")
-        job_config.maximum_bytes_billed = min(BQ_QUERY_CAP, left)
         if "ST_DWITHIN" not in sql or " JOIN " in sql.upper():
             raise RuntimeError("query shape not allowed")
         job = self.c.query(sql, job_config=job_config)
         job.result()
-        self.billed += int(job.total_bytes_billed or 0)
-        self.jobs.append({"job_id": job.job_id, "bytes_billed": int(job.total_bytes_billed or 0),
-                          "max_bytes_billed": job_config.maximum_bytes_billed})
-        log("bq job billed", job.total_bytes_billed, "cum", self.billed)
+        n = int(job.total_bytes_billed or 0)
+        self.billed += n
+        if len(self.jobs) < 2:
+            self.day1 += n
+        self.jobs.append({"job_id": job.job_id, "bytes_billed": n, "usd": round(n / 1e12 * 6.25, 4),
+                          "max_bytes_billed": cap, "cum_bytes_billed": self.billed})
+        self.save()
+        log("bq job billed", n, "cum", self.billed)
+        if self.day1 > BQ_DAY1_ABORT_BYTES:
+            raise RuntimeError(f"ABORT: day 1 billed {self.day1} bytes > {BQ_DAY1_ABORT_BYTES}")
+        if self.billed > BQ_BUDGET_BYTES:
+            raise RuntimeError(f"ABORT: cumulative billed {self.billed} bytes > {BQ_BUDGET_BYTES}")
         return job
 
 
@@ -128,17 +175,15 @@ def wn3(end: dt.date) -> None:
     stns = sorted(SERIES_STATION.values())
     d0, d1 = [], []
     out0, out1 = OUT / "wn3_d0_00z_holdout.parquet", OUT / "wn3_d1_holdout.parquet"
-    try:
-        for d in dates:  # one day per query keeps each job small
-            recs, _ = bfall.query_d0_batch(g, [d], stns, 0, f"h_{d}_00Z")
-            d0.extend(recs)
-            log("d0 00Z", d, len(recs), "stations")
-            bf.run_batches(g, [([d], stns)], init_hour=17, cum_billed=0, all_records=d1, job_log=[])
-            pd.DataFrame(d0).to_parquet(out0, index=False)
-            pd.DataFrame(d1).to_parquet(out1, index=False)
-    finally:
-        (OUT / "bq_jobs.json").write_text(json.dumps(
-            {"bytes_billed": g.billed, "usd": round(g.billed / 1e12 * 6.25, 4), "jobs": g.jobs}, indent=1))
+    if (OUT / "bq_jobs.json").exists() and json.loads((OUT / "bq_jobs.json").read_text())["jobs"]:
+        raise RuntimeError("bq_jobs.json already has billed jobs; refusing to re-bill without review")
+    for d in dates:  # one day per query keeps each job small
+        recs, _ = bfall.query_d0_batch(g, [d], stns, 0, f"h_{d}_00Z")
+        d0.extend(recs)
+        log("d0 00Z", d, len(recs), "stations")
+        bf.run_batches(g, [([d], stns)], init_hour=17, cum_billed=0, all_records=d1, job_log=[])
+        pd.DataFrame(d0).to_parquet(out0, index=False)
+        pd.DataFrame(d1).to_parquet(out1, index=False)
     log("BQ total bytes billed", g.billed, "USD", round(g.billed / 1e12 * 6.25, 4))
 
 
@@ -263,12 +308,14 @@ def repro() -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["m1", "m3", "frame", "repro", "wn3", "assemble"])
+    ap.add_argument("stage", choices=["m1", "m3", "lamp_restore", "frame", "repro", "wn3", "assemble"])
     ap.add_argument("--end", default="2026-12-25")
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     if a.stage in ("m1", "m3"):
         ingest(a.stage)
+    elif a.stage == "lamp_restore":
+        lamp_restore()
     elif a.stage == "frame":
         frame()
     elif a.stage == "repro":
